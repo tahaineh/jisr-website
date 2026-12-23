@@ -92,7 +92,7 @@
       se: isVideo,
       titolo: bi('Which video or 3D format fits best?', 'ما نوع وصيغة الإنتاج المطلوب؟'),
       opzioni: [
-        opt('reels', bi('Vertical Reels & monthly motion (9:16)', 'ريلز ومحتوى شهري عمودي (9:16)'), bi('TikTok, Instagram Reels & fast-paced social cuts', 'تيك توك، إنستغرام ريلز، وستوريز سريعة')),
+        opt('reels', bi('Vertical Reels & monthly motion (9:16)', 'ريلز ومحتوى شهري عمودي (9:16)'), bi('TikTok, YouTube Shorts & fast-paced vertical cuts', 'تيك توك، يوتيوب شورتس، وفيديوهات سريعة')),
         opt('launch_film', bi('Launch film / commercial (16:9 & Reels)', 'فيلم إطلاق منتج أو علامة (أفقي / شامل)'), bi('Hero brand film, script, motion graphics & sound design', 'كتابة سيناريو، تحريك إعلاني، وهندسة صوتية')),
         opt('full_motion', bi('Full multi-format campaign package', 'باقة فيديو وموشن متعددة المقاسات'), bi('Edited for screens, YouTube, website & social feeds', 'مخرجات مجهزة للشاشات والموقع ومنصات التواصل')),
         opt('pack_3d', bi('3D product & packaging visualisation', 'نمذجة 3D وتصوير منتجات وعبوات'), bi('Photorealistic 3D renders & AI-directed studio scenes', 'تصميم عبوات ولقطات استوديو ثلاثية الأبعاد عالية الدقة'))
@@ -182,8 +182,8 @@
           id: 'link',
           obbligatorio: false,
           max: 200,
-          label: bi('Website or Instagram (optional)', 'الموقع الإلكتروني أو إنستغرام (اختياري)'),
-          esempio: bi('yourbrand.com or @yourbrand', 'yourbrand.com أو @yourbrand')
+          label: bi('Website or project link (optional)', 'الموقع الإلكتروني أو رابط النشاط (اختياري)'),
+          esempio: bi('yourbrand.com', 'yourbrand.com')
         },
         {
           id: 'messaggio',
@@ -1103,7 +1103,7 @@
         Discipline: state.serviceSlug || '',
         Summary: buildNarrativeSummary(v.pulito.risposte, lang()),
         Project_Line: v.pulito.testi.riga || '',
-        Website_Or_IG: v.pulito.testi.link || '—',
+        Website_Link: v.pulito.testi.link || '—',
         Message: v.pulito.testi.messaggio || '—',
         ...readable,
         _honey: currentForm.querySelector('[data-miele]')?.value || ''
