@@ -1,5 +1,9 @@
 User-agent: *
 Allow: /
 Disallow: /manage-projects.html
+Disallow: /profile/DADSTERS
+Disallow: /profile/dadsters
+Disallow: /ar/profile/DADSTERS
+Disallow: /ar/profile/dadsters
 
 Sitemap: https://jisrjo.com/sitemap.xml

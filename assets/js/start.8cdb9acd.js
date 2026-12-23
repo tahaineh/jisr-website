@@ -468,8 +468,11 @@
   function buildWhatsAppText(stateObj, lang = 'ar') {
     const isAr = lang === 'ar';
     const r = sanitizeAnswers(stateObj.r || {});
+    const intro = stateObj.ref === 'dadsters'
+      ? 'مرحبا وكالة جسر، نحن من طرف السيد معتز نود الحديث عن مشروع جديد'
+      : (isAr ? 'مرحباً وكالة جسر، إليكم ملخص استبيان مشروعي:' : 'Hi JISR Agency, here is my project brief summary:');
     const lines = [
-      isAr ? 'مرحباً وكالة جسر، إليكم ملخص استبيان مشروعي:' : 'Hi JISR Agency, here is my project brief summary:',
+      intro,
       ''
     ];
     if (stateObj.serviceSlug && PROFILE_SERVICE_MAP[stateObj.serviceSlug]) {
@@ -513,6 +516,7 @@
     consenso: false,
     at: 'apertura',
     serviceSlug: null,
+    ref: null,
     fatto: null,
     t0: Date.now()
   });
@@ -809,6 +813,7 @@
       testi: state.testi,
       contatti: state.contatti,
       serviceSlug: state.serviceSlug,
+      ref: state.ref,
       backendSent: false
     };
     const firstName = String(doneData.nome || '').trim().split(' ')[0] || '';
@@ -822,7 +827,8 @@
       r: doneData.r,
       testi: doneData.testi || state.testi,
       contatti: doneData.contatti || state.contatti,
-      serviceSlug: doneData.serviceSlug || state.serviceSlug
+      serviceSlug: doneData.serviceSlug || state.serviceSlug,
+      ref: doneData.ref || state.ref
     }, lang());
     const waHref = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(waBody)}`;
 
@@ -1128,6 +1134,7 @@
         testi: { ...v.pulito.testi },
         contatti: { ...v.pulito.contatti },
         serviceSlug: state.serviceSlug,
+        ref: state.ref,
         backendSent,
         quando: Date.now()
       };
@@ -1244,6 +1251,7 @@
 
     const params = new URLSearchParams(location.search);
     const serviceParam = params.get('service');
+    const refParam = (params.get('ref') || '').toLowerCase();
     const saved = loadState();
     if (saved) state = { ...emptyState(), ...saved };
     if (state.fatto && Date.now() - (state.fatto.quando || 0) > 86400000) state = emptyState();
@@ -1259,6 +1267,15 @@
           ? (nextId(state.r, mapped.focus) || 'settore')
           : (nextId(state.r, 'servizio') || 'settore');
       }
+    }
+    if (refParam === 'dadsters') {
+      state.ref = 'dadsters';
+      if (state.fatto) state.fatto.ref = 'dadsters';
+      try {
+        const cleanUrl = new URL(location.href);
+        cleanUrl.searchParams.delete('ref');
+        history.replaceState(history.state, '', cleanUrl.pathname + (cleanUrl.search || '') + cleanUrl.hash);
+      } catch {}
     }
 
     state.r = sanitizeAnswers(state.r || {});
