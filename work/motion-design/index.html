@@ -7,8 +7,8 @@
 <meta name="description" content="Motion direction, commercial animation films, product reels, and interactive digital experiences by JISR.">
 <meta name="keywords" content="التصميم الحركي شركة جسر, موشن جرافيك الأردن, JISR Jordan Motion Design, إنتاج فيديو إعلاني جسر">
 <link rel="canonical" href="https://jisrjo.com/work/motion-design/">
-<link rel="alternate" hreflang="ar" href="https://jisrjo.com/work/motion-design/?lang=ar">
-<link rel="alternate" hreflang="en" href="https://jisrjo.com/work/motion-design/?lang=en">
+<link rel="alternate" hreflang="ar" href="https://jisrjo.com/ar/work/motion-design/">
+<link rel="alternate" hreflang="en" href="https://jisrjo.com/work/motion-design/">
 <link rel="alternate" hreflang="x-default" href="https://jisrjo.com/work/motion-design/">
 <meta name="theme-color" content="#04223a">
 <link rel="icon" href="/favicon.ico" sizes="any">
@@ -44,8 +44,22 @@ document.documentElement.classList.add('js');
     var x=document.createElement('canvas').getContext('2d');x.font='100px sans-serif';var k=s.getBoundingClientRect().width/x.measureText('MMMMMMMMMM').width;s.remove();
     if(k>0.5&&k<4&&Math.abs(k-1)>0.02)h.style.setProperty('--tz',k.toFixed(4));
   }catch(e){}
-  try{ var q=new URLSearchParams(location.search).get('lang'); if(q&&L.indexOf(q)>=0){ l=q; localStorage.setItem('radez-lang',q); } }catch(e){}
-  if(!l||L.indexOf(l)<0){ try{ l=localStorage.getItem('radez-lang'); }catch(e){} }
+  var arPath=/^\/ar(\/|$)/i.test(location.pathname);
+  try{
+    var sp=new URLSearchParams(location.search),q=sp.get('lang');
+    if(q!==null){
+      sp.delete('lang');
+      var qs=sp.toString(),np=location.pathname;
+      if(!arPath&&q==='ar'){np='/ar'+(np.replace(/^\/ar(?=\/|$)/i,'')||'/');arPath=true;}
+      else if(arPath&&q==='en'){np=np.replace(/^\/ar(?=\/|$)/i,'')||'/';arPath=false;}
+      history.replaceState(history.state,'',np+(qs?'?'+qs:'')+location.hash);
+    }
+    if(arPath){l='ar';localStorage.setItem('radez-lang','ar');}
+    else if(q&&L.indexOf(q)>=0){l=q;localStorage.setItem('radez-lang',q);}
+  }catch(e){}
+  window.__jisrArPath=arPath;
+  if(arPath){try{var cn=document.querySelector('link[rel="canonical"]');if(cn)cn.href='https://jisrjo.com/ar/work/motion-design/';}catch(e){}}
+  if(!l||L.indexOf(l)<0){try{l=localStorage.getItem('radez-lang')}catch(e){}}
   if(!l||L.indexOf(l)<0){
     try{
       var nav=(navigator.language||navigator.userLanguage||'').toLowerCase();
@@ -79,10 +93,10 @@ document.documentElement.classList.add('js');
       <div class="bar__menu" data-menu>
       <button type="button" class="bar__work" aria-expanded="false" aria-controls="bar-lavori" data-menu-work>Work<span class="bar__piu" aria-hidden="true"><i></i><i></i></span></button>
       <div class="bar__drop" id="bar-lavori"><ul><li><a href="/work/">Brand Identities</a></li><li><a href="/work/motion-design/" aria-current="page">Motion Design</a></li></ul></div></div>
-      <a href="/profile/?lang=en">Agency Profile</a>
+      <a href="/profile/">Agency Profile</a>
       <a href="/#contact">Contact</a>
-      <a class="bar__lavora" href="/start/?lang=en" data-start>Start a project</a>
-      <p class="bar__lang" role="group" aria-label="Language"><a class="gr" data-t="ENGLISH" href="?lang=en" lang="en" data-lang-go="en">ENGLISH</a><a class="gr" data-t="العربية" href="?lang=ar" lang="ar" data-lang-go="ar">العربية</a></p>
+      <a class="bar__lavora" href="/start/" data-start>Start a project</a>
+      <p class="bar__lang" role="group" aria-label="Language"><a class="gr" data-t="ENGLISH" href="/work/motion-design/" lang="en" data-lang-go="en">ENGLISH</a><a class="gr" data-t="العربية" href="/ar/work/motion-design/" lang="ar" data-lang-go="ar">العربية</a></p>
     </nav>
   </div>
 </header>
@@ -401,7 +415,7 @@ document.documentElement.classList.add('js');
         <p class="wk-pezzo mono">إنتاج حركي حي</p>
         <h2 class="wk-titolo">أفلام وتد الإعلانية — فيلم ٠١ · بيانات الزراعة والتربة</h2>
         <p class="wk-testo">خمسة أفلام وحملات مرئية إقليمية عابرة للحدود لصالح مجموعة وتد بين الأردن والإمارات والسعودية، تمزج التصوير الميداني السينمائي والرسوم ثلاثية الأبعاد والبيانات الحركية.</p>
-        <p style="margin-top:8px;"><a class="gr mono" href="/work/watad-films/?lang=ar">استعراض المشروع ←</a></p>
+        <p style="margin-top:8px;"><a class="gr mono" href="/work/watad-films/">استعراض المشروع ←</a></p>
       </div>
     </li>
 <li class="sz-voce wk-voce" id="watad-films-watad-film-02" data-voce="watad-films-watad-film-02" style="--r:1.7778;">
@@ -410,7 +424,7 @@ document.documentElement.classList.add('js');
         <p class="wk-pezzo mono">إنتاج حركي حي</p>
         <h2 class="wk-titolo">أفلام وتد الإعلانية — فيلم ٠٢ · استراتيجية وتد العالمية</h2>
         <p class="wk-testo">خمسة أفلام وحملات مرئية إقليمية عابرة للحدود لصالح مجموعة وتد بين الأردن والإمارات والسعودية، تمزج التصوير الميداني السينمائي والرسوم ثلاثية الأبعاد والبيانات الحركية.</p>
-        <p style="margin-top:8px;"><a class="gr mono" href="/work/watad-films/?lang=ar">استعراض المشروع ←</a></p>
+        <p style="margin-top:8px;"><a class="gr mono" href="/work/watad-films/">استعراض المشروع ←</a></p>
       </div>
     </li>
 <li class="sz-voce wk-voce" id="watad-films-watad-film-03" data-voce="watad-films-watad-film-03" style="--r:1.7778;">
@@ -419,7 +433,7 @@ document.documentElement.classList.add('js');
         <p class="wk-pezzo mono">إنتاج حركي حي</p>
         <h2 class="wk-titolo">أفلام وتد الإعلانية — فيلم ٠٣ · عيد الاستقلال الأردني ٧٩</h2>
         <p class="wk-testo">خمسة أفلام وحملات مرئية إقليمية عابرة للحدود لصالح مجموعة وتد بين الأردن والإمارات والسعودية، تمزج التصوير الميداني السينمائي والرسوم ثلاثية الأبعاد والبيانات الحركية.</p>
-        <p style="margin-top:8px;"><a class="gr mono" href="/work/watad-films/?lang=ar">استعراض المشروع ←</a></p>
+        <p style="margin-top:8px;"><a class="gr mono" href="/work/watad-films/">استعراض المشروع ←</a></p>
       </div>
     </li>
 <li class="sz-voce wk-voce" id="watad-films-watad-film-04" data-voce="watad-films-watad-film-04" style="--r:1.7778;">
@@ -428,7 +442,7 @@ document.documentElement.classList.add('js');
         <p class="wk-pezzo mono">إنتاج حركي حي</p>
         <h2 class="wk-titolo">أفلام وتد الإعلانية — فيلم ٠٤ · التوسع في دولة الإمارات</h2>
         <p class="wk-testo">خمسة أفلام وحملات مرئية إقليمية عابرة للحدود لصالح مجموعة وتد بين الأردن والإمارات والسعودية، تمزج التصوير الميداني السينمائي والرسوم ثلاثية الأبعاد والبيانات الحركية.</p>
-        <p style="margin-top:8px;"><a class="gr mono" href="/work/watad-films/?lang=ar">استعراض المشروع ←</a></p>
+        <p style="margin-top:8px;"><a class="gr mono" href="/work/watad-films/">استعراض المشروع ←</a></p>
       </div>
     </li>
 <li class="sz-voce wk-voce" id="watad-films-watad-film-05" data-voce="watad-films-watad-film-05" style="--r:1.7778;">
@@ -437,7 +451,7 @@ document.documentElement.classList.add('js');
         <p class="wk-pezzo mono">إنتاج حركي حي</p>
         <h2 class="wk-titolo">أفلام وتد الإعلانية — فيلم ٠٥ · اليوم الوطني السعودي ٩٥</h2>
         <p class="wk-testo">خمسة أفلام وحملات مرئية إقليمية عابرة للحدود لصالح مجموعة وتد بين الأردن والإمارات والسعودية، تمزج التصوير الميداني السينمائي والرسوم ثلاثية الأبعاد والبيانات الحركية.</p>
-        <p style="margin-top:8px;"><a class="gr mono" href="/work/watad-films/?lang=ar">استعراض المشروع ←</a></p>
+        <p style="margin-top:8px;"><a class="gr mono" href="/work/watad-films/">استعراض المشروع ←</a></p>
       </div>
     </li>
 <li class="sz-voce wk-voce" id="watad-reels-watad-ep-01" data-voce="watad-reels-watad-ep-01" style="--r:1.7778;">
@@ -446,7 +460,7 @@ document.documentElement.classList.add('js');
         <p class="wk-pezzo mono">إنتاج حركي حي</p>
         <h2 class="wk-titolo">ريلز وتد التوعوية — حلقة ٠١ · التربة الصح</h2>
         <p class="wk-testo">سلسلة من ست حلقات فيديو عمودية بمعدل خمسين إطاراً في الثانية، تقدم الإرشاد الزراعي وعلم التربة بأسلوب ميداني مبسط وجذاب للمنصات القصيرة.</p>
-        <p style="margin-top:8px;"><a class="gr mono" href="/work/watad-reels/?lang=ar">استعراض المشروع ←</a></p>
+        <p style="margin-top:8px;"><a class="gr mono" href="/work/watad-reels/">استعراض المشروع ←</a></p>
       </div>
     </li>
 <li class="sz-voce wk-voce" id="watad-reels-watad-ep-02" data-voce="watad-reels-watad-ep-02" style="--r:1.7778;">
@@ -455,7 +469,7 @@ document.documentElement.classList.add('js');
         <p class="wk-pezzo mono">إنتاج حركي حي</p>
         <h2 class="wk-titolo">ريلز وتد التوعوية — حلقة ٠٢ · تغذية التربة</h2>
         <p class="wk-testo">سلسلة من ست حلقات فيديو عمودية بمعدل خمسين إطاراً في الثانية، تقدم الإرشاد الزراعي وعلم التربة بأسلوب ميداني مبسط وجذاب للمنصات القصيرة.</p>
-        <p style="margin-top:8px;"><a class="gr mono" href="/work/watad-reels/?lang=ar">استعراض المشروع ←</a></p>
+        <p style="margin-top:8px;"><a class="gr mono" href="/work/watad-reels/">استعراض المشروع ←</a></p>
       </div>
     </li>
 <li class="sz-voce wk-voce" id="watad-reels-watad-ep-03" data-voce="watad-reels-watad-ep-03" style="--r:1.7778;">
@@ -464,7 +478,7 @@ document.documentElement.classList.add('js');
         <p class="wk-pezzo mono">إنتاج حركي حي</p>
         <h2 class="wk-titolo">ريلز وتد التوعوية — حلقة ٠٣ · تربة وتد البركانية</h2>
         <p class="wk-testo">سلسلة من ست حلقات فيديو عمودية بمعدل خمسين إطاراً في الثانية، تقدم الإرشاد الزراعي وعلم التربة بأسلوب ميداني مبسط وجذاب للمنصات القصيرة.</p>
-        <p style="margin-top:8px;"><a class="gr mono" href="/work/watad-reels/?lang=ar">استعراض المشروع ←</a></p>
+        <p style="margin-top:8px;"><a class="gr mono" href="/work/watad-reels/">استعراض المشروع ←</a></p>
       </div>
     </li>
 <li class="sz-voce wk-voce" id="watad-reels-watad-ep-04" data-voce="watad-reels-watad-ep-04" style="--r:1.7778;">
@@ -473,7 +487,7 @@ document.documentElement.classList.add('js');
         <p class="wk-pezzo mono">إنتاج حركي حي</p>
         <h2 class="wk-titolo">ريلز وتد التوعوية — حلقة ٠٤ · العناية بالبيوت البلاستيكية</h2>
         <p class="wk-testo">سلسلة من ست حلقات فيديو عمودية بمعدل خمسين إطاراً في الثانية، تقدم الإرشاد الزراعي وعلم التربة بأسلوب ميداني مبسط وجذاب للمنصات القصيرة.</p>
-        <p style="margin-top:8px;"><a class="gr mono" href="/work/watad-reels/?lang=ar">استعراض المشروع ←</a></p>
+        <p style="margin-top:8px;"><a class="gr mono" href="/work/watad-reels/">استعراض المشروع ←</a></p>
       </div>
     </li>
 <li class="sz-voce wk-voce" id="watad-reels-watad-ep-05" data-voce="watad-reels-watad-ep-05" style="--r:1.7778;">
@@ -482,7 +496,7 @@ document.documentElement.classList.add('js');
         <p class="wk-pezzo mono">إنتاج حركي حي</p>
         <h2 class="wk-titolo">ريلز وتد التوعوية — حلقة ٠٥ · زراعة العصفر</h2>
         <p class="wk-testo">سلسلة من ست حلقات فيديو عمودية بمعدل خمسين إطاراً في الثانية، تقدم الإرشاد الزراعي وعلم التربة بأسلوب ميداني مبسط وجذاب للمنصات القصيرة.</p>
-        <p style="margin-top:8px;"><a class="gr mono" href="/work/watad-reels/?lang=ar">استعراض المشروع ←</a></p>
+        <p style="margin-top:8px;"><a class="gr mono" href="/work/watad-reels/">استعراض المشروع ←</a></p>
       </div>
     </li>
 <li class="sz-voce wk-voce" id="watad-reels-watad-ep-06" data-voce="watad-reels-watad-ep-06" style="--r:1.7778;">
@@ -491,7 +505,7 @@ document.documentElement.classList.add('js');
         <p class="wk-pezzo mono">إنتاج حركي حي</p>
         <h2 class="wk-titolo">ريلز وتد التوعوية — حلقة ٠٦ · حلقة رمضان الخاصة</h2>
         <p class="wk-testo">سلسلة من ست حلقات فيديو عمودية بمعدل خمسين إطاراً في الثانية، تقدم الإرشاد الزراعي وعلم التربة بأسلوب ميداني مبسط وجذاب للمنصات القصيرة.</p>
-        <p style="margin-top:8px;"><a class="gr mono" href="/work/watad-reels/?lang=ar">استعراض المشروع ←</a></p>
+        <p style="margin-top:8px;"><a class="gr mono" href="/work/watad-reels/">استعراض المشروع ←</a></p>
       </div>
     </li>
 <li class="sz-voce wk-voce" id="bag-app-reel-bag-promo-teaser" data-voce="bag-app-reel-bag-promo-teaser" style="--r:1.7778;">
@@ -500,7 +514,7 @@ document.documentElement.classList.add('js');
         <p class="wk-pezzo mono">مقطع تعريفي حركي</p>
         <h2 class="wk-titolo">تطبيق باغ للسيارات — برومو تطبيق باغ للسيارات</h2>
         <p class="wk-testo">تصميم وتطوير منظومة تطبيق متكاملة لخدمات السيارات في الأردن والمنطقة: غسيل متنقل أمام المنزل، حجز صيانة دورية معتمدة، وطلب إنقاذ وسطحات طوارئ مع لوحة تحكم تشغيلية للأساطيل.</p>
-        <p style="margin-top:8px;"><a class="gr mono" href="/work/bag-app/?lang=ar">استعراض المشروع ←</a></p>
+        <p style="margin-top:8px;"><a class="gr mono" href="/work/bag-app/">استعراض المشروع ←</a></p>
       </div>
     </li>
 <li class="sz-voce wk-voce" id="kaffa-saas-reel-kaffa-promo-teaser" data-voce="kaffa-saas-reel-kaffa-promo-teaser" style="--r:1.7778;">
@@ -509,7 +523,7 @@ document.documentElement.classList.add('js');
         <p class="wk-pezzo mono">مقطع تعريفي حركي</p>
         <h2 class="wk-titolo">كافا لأنظمة المقاهي — برومو نظام كافا السحابي</h2>
         <p class="wk-testo">منصة تشغيل سحابية متكاملة لمقاهي القهوة المختصة، تربط نقاط بيع الباريستا اللوحية مع موازين البلوتوث لقياس الاستخلاص لحظياً، ولوحة إدارة المحمصة والطلبات التلقائية.</p>
-        <p style="margin-top:8px;"><a class="gr mono" href="/work/kaffa-saas/?lang=ar">استعراض المشروع ←</a></p>
+        <p style="margin-top:8px;"><a class="gr mono" href="/work/kaffa-saas/">استعراض المشروع ←</a></p>
       </div>
     </li>
 <li class="sz-voce wk-voce" id="pearl-dental-reel-pearl-promo-teaser" data-voce="pearl-dental-reel-pearl-promo-teaser" style="--r:1.7778;">
@@ -518,7 +532,7 @@ document.documentElement.classList.add('js');
         <p class="wk-pezzo mono">مقطع تعريفي حركي</p>
         <h2 class="wk-titolo">عيادات بيرل — برومو هوية عيادات بيرل</h2>
         <p class="wk-testo">هوية بصرية راقية لعيادات بيرل تتخلى عن الأزرق الطبي التقليدي لصالح الزمرد العميق والأبيض السكري ولمسة النعناع، وتمتد إلى أطقم العناية الفاخرة والبيئة المعمارية وتطبيق المرضى.</p>
-        <p style="margin-top:8px;"><a class="gr mono" href="/work/pearl-dental/?lang=ar">استعراض المشروع ←</a></p>
+        <p style="margin-top:8px;"><a class="gr mono" href="/work/pearl-dental/">استعراض المشروع ←</a></p>
       </div>
     </li>
 <li class="sz-voce wk-voce" id="ur-destination-reel-ur-dest-banner-01" data-voce="ur-destination-reel-ur-dest-banner-01" style="--r:2.5090;">
@@ -527,7 +541,7 @@ document.documentElement.classList.add('js');
         <p class="wk-pezzo mono">مقطع تعريفي حركي</p>
         <h2 class="wk-titolo">وجهتك العقارية — بانر الحملة المتحرك ٠١ · مرحباً بكم دبي</h2>
         <p class="wk-testo">توجيه بصري متكامل لحسابات التواصل الاجتماعي لعلامة UR Destination للاستشارات العقارية في الإمارات (بيع وتأجير وإدارة العقارات في أبوظبي والعين ودبي)، يجمع بين الدرجات الذهبية والزيتونية العميقة والعمارة الإماراتية والخطوط العربية الأنيقة وعناصر المفاتيح والخرائط ثلاثية الأبعاد.</p>
-        <p style="margin-top:8px;"><a class="gr mono" href="/work/ur-destination/?lang=ar">استعراض المشروع ←</a></p>
+        <p style="margin-top:8px;"><a class="gr mono" href="/work/ur-destination/">استعراض المشروع ←</a></p>
       </div>
     </li>
 <li class="sz-voce wk-voce" id="ur-destination-reel-ur-dest-banner-02" data-voce="ur-destination-reel-ur-dest-banner-02" style="--r:2.5090;">
@@ -536,7 +550,7 @@ document.documentElement.classList.add('js');
         <p class="wk-pezzo mono">مقطع تعريفي حركي</p>
         <h2 class="wk-titolo">وجهتك العقارية — بانر الحملة المتحرك ٠٢ · برواز دبي ووجهتك القادمة</h2>
         <p class="wk-testo">توجيه بصري متكامل لحسابات التواصل الاجتماعي لعلامة UR Destination للاستشارات العقارية في الإمارات (بيع وتأجير وإدارة العقارات في أبوظبي والعين ودبي)، يجمع بين الدرجات الذهبية والزيتونية العميقة والعمارة الإماراتية والخطوط العربية الأنيقة وعناصر المفاتيح والخرائط ثلاثية الأبعاد.</p>
-        <p style="margin-top:8px;"><a class="gr mono" href="/work/ur-destination/?lang=ar">استعراض المشروع ←</a></p>
+        <p style="margin-top:8px;"><a class="gr mono" href="/work/ur-destination/">استعراض المشروع ←</a></p>
       </div>
     </li>
 <li class="sz-voce wk-voce" id="ur-destination-reel-ur-dest-banner-03" data-voce="ur-destination-reel-ur-dest-banner-03" style="--r:2.5090;">
@@ -545,7 +559,7 @@ document.documentElement.classList.add('js');
         <p class="wk-pezzo mono">مقطع تعريفي حركي</p>
         <h2 class="wk-titolo">وجهتك العقارية — بانر الحملة المتحرك ٠٣ · تفاصيل تُشبهك ومساحات تحتويك</h2>
         <p class="wk-testo">توجيه بصري متكامل لحسابات التواصل الاجتماعي لعلامة UR Destination للاستشارات العقارية في الإمارات (بيع وتأجير وإدارة العقارات في أبوظبي والعين ودبي)، يجمع بين الدرجات الذهبية والزيتونية العميقة والعمارة الإماراتية والخطوط العربية الأنيقة وعناصر المفاتيح والخرائط ثلاثية الأبعاد.</p>
-        <p style="margin-top:8px;"><a class="gr mono" href="/work/ur-destination/?lang=ar">استعراض المشروع ←</a></p>
+        <p style="margin-top:8px;"><a class="gr mono" href="/work/ur-destination/">استعراض المشروع ←</a></p>
       </div>
     </li>
 <li class="sz-voce wk-voce" id="ur-destination-reel-ur-dest-motion-01" data-voce="ur-destination-reel-ur-dest-motion-01" style="--r:0.8000;">
@@ -554,7 +568,7 @@ document.documentElement.classList.add('js');
         <p class="wk-pezzo mono">مقطع تعريفي حركي</p>
         <h2 class="wk-titolo">وجهتك العقارية — موشن ٠١ · إدارة عقارك بإضاءة معمارية</h2>
         <p class="wk-testo">توجيه بصري متكامل لحسابات التواصل الاجتماعي لعلامة UR Destination للاستشارات العقارية في الإمارات (بيع وتأجير وإدارة العقارات في أبوظبي والعين ودبي)، يجمع بين الدرجات الذهبية والزيتونية العميقة والعمارة الإماراتية والخطوط العربية الأنيقة وعناصر المفاتيح والخرائط ثلاثية الأبعاد.</p>
-        <p style="margin-top:8px;"><a class="gr mono" href="/work/ur-destination/?lang=ar">استعراض المشروع ←</a></p>
+        <p style="margin-top:8px;"><a class="gr mono" href="/work/ur-destination/">استعراض المشروع ←</a></p>
       </div>
     </li>
 <li class="sz-voce wk-voce" id="ur-destination-reel-ur-dest-motion-02" data-voce="ur-destination-reel-ur-dest-motion-02" style="--r:0.8000;">
@@ -563,7 +577,7 @@ document.documentElement.classList.add('js');
         <p class="wk-pezzo mono">مقطع تعريفي حركي</p>
         <h2 class="wk-titolo">وجهتك العقارية — موشن ٠٢ · ليش تختار UR Destination؟</h2>
         <p class="wk-testo">توجيه بصري متكامل لحسابات التواصل الاجتماعي لعلامة UR Destination للاستشارات العقارية في الإمارات (بيع وتأجير وإدارة العقارات في أبوظبي والعين ودبي)، يجمع بين الدرجات الذهبية والزيتونية العميقة والعمارة الإماراتية والخطوط العربية الأنيقة وعناصر المفاتيح والخرائط ثلاثية الأبعاد.</p>
-        <p style="margin-top:8px;"><a class="gr mono" href="/work/ur-destination/?lang=ar">استعراض المشروع ←</a></p>
+        <p style="margin-top:8px;"><a class="gr mono" href="/work/ur-destination/">استعراض المشروع ←</a></p>
       </div>
     </li>
 <li class="sz-voce wk-voce" id="ur-destination-reel-ur-dest-motion-03" data-voce="ur-destination-reel-ur-dest-motion-03" style="--r:0.8000;">
@@ -572,7 +586,7 @@ document.documentElement.classList.add('js');
         <p class="wk-pezzo mono">مقطع تعريفي حركي</p>
         <h2 class="wk-titolo">وجهتك العقارية — موشن ٠٣ · وثّق عقدك بكل أمان</h2>
         <p class="wk-testo">توجيه بصري متكامل لحسابات التواصل الاجتماعي لعلامة UR Destination للاستشارات العقارية في الإمارات (بيع وتأجير وإدارة العقارات في أبوظبي والعين ودبي)، يجمع بين الدرجات الذهبية والزيتونية العميقة والعمارة الإماراتية والخطوط العربية الأنيقة وعناصر المفاتيح والخرائط ثلاثية الأبعاد.</p>
-        <p style="margin-top:8px;"><a class="gr mono" href="/work/ur-destination/?lang=ar">استعراض المشروع ←</a></p>
+        <p style="margin-top:8px;"><a class="gr mono" href="/work/ur-destination/">استعراض المشروع ←</a></p>
       </div>
     </li>
 <li class="sz-voce wk-voce" id="ur-destination-reel-ur-dest-motion-04" data-voce="ur-destination-reel-ur-dest-motion-04" style="--r:0.8000;">
@@ -581,7 +595,7 @@ document.documentElement.classList.add('js');
         <p class="wk-pezzo mono">مقطع تعريفي حركي</p>
         <h2 class="wk-titolo">وجهتك العقارية — موشن ٠٤ · نجاحنا الحقيقي هو رضا عملائنا</h2>
         <p class="wk-testo">توجيه بصري متكامل لحسابات التواصل الاجتماعي لعلامة UR Destination للاستشارات العقارية في الإمارات (بيع وتأجير وإدارة العقارات في أبوظبي والعين ودبي)، يجمع بين الدرجات الذهبية والزيتونية العميقة والعمارة الإماراتية والخطوط العربية الأنيقة وعناصر المفاتيح والخرائط ثلاثية الأبعاد.</p>
-        <p style="margin-top:8px;"><a class="gr mono" href="/work/ur-destination/?lang=ar">استعراض المشروع ←</a></p>
+        <p style="margin-top:8px;"><a class="gr mono" href="/work/ur-destination/">استعراض المشروع ←</a></p>
       </div>
     </li>
 <li class="sz-voce wk-voce" id="ur-destination-reel-ur-dest-motion-05" data-voce="ur-destination-reel-ur-dest-motion-05" style="--r:0.8000;">
@@ -590,7 +604,7 @@ document.documentElement.classList.add('js');
         <p class="wk-pezzo mono">مقطع تعريفي حركي</p>
         <h2 class="wk-titolo">وجهتك العقارية — موشن ٠٥ · عقارك معنا في أيادٍ أمينة</h2>
         <p class="wk-testo">توجيه بصري متكامل لحسابات التواصل الاجتماعي لعلامة UR Destination للاستشارات العقارية في الإمارات (بيع وتأجير وإدارة العقارات في أبوظبي والعين ودبي)، يجمع بين الدرجات الذهبية والزيتونية العميقة والعمارة الإماراتية والخطوط العربية الأنيقة وعناصر المفاتيح والخرائط ثلاثية الأبعاد.</p>
-        <p style="margin-top:8px;"><a class="gr mono" href="/work/ur-destination/?lang=ar">استعراض المشروع ←</a></p>
+        <p style="margin-top:8px;"><a class="gr mono" href="/work/ur-destination/">استعراض المشروع ←</a></p>
       </div>
     </li>
 <li class="sz-voce wk-voce" id="ur-destination-reel-ur-dest-motion-06" data-voce="ur-destination-reel-ur-dest-motion-06" style="--r:0.8000;">
@@ -599,7 +613,7 @@ document.documentElement.classList.add('js');
         <p class="wk-pezzo mono">مقطع تعريفي حركي</p>
         <h2 class="wk-titolo">وجهتك العقارية — موشن ٠٦ · ما عندك وقت لمعاينة العملاء؟</h2>
         <p class="wk-testo">توجيه بصري متكامل لحسابات التواصل الاجتماعي لعلامة UR Destination للاستشارات العقارية في الإمارات (بيع وتأجير وإدارة العقارات في أبوظبي والعين ودبي)، يجمع بين الدرجات الذهبية والزيتونية العميقة والعمارة الإماراتية والخطوط العربية الأنيقة وعناصر المفاتيح والخرائط ثلاثية الأبعاد.</p>
-        <p style="margin-top:8px;"><a class="gr mono" href="/work/ur-destination/?lang=ar">استعراض المشروع ←</a></p>
+        <p style="margin-top:8px;"><a class="gr mono" href="/work/ur-destination/">استعراض المشروع ←</a></p>
       </div>
     </li>
 <li class="sz-voce wk-voce" id="ur-destination-reel-ur-dest-motion-07" data-voce="ur-destination-reel-ur-dest-motion-07" style="--r:0.8000;">
@@ -608,7 +622,7 @@ document.documentElement.classList.add('js');
         <p class="wk-pezzo mono">مقطع تعريفي حركي</p>
         <h2 class="wk-titolo">وجهتك العقارية — موشن ٠٧ · حصلت شقتك؟ احجز معاينتك الحين</h2>
         <p class="wk-testo">توجيه بصري متكامل لحسابات التواصل الاجتماعي لعلامة UR Destination للاستشارات العقارية في الإمارات (بيع وتأجير وإدارة العقارات في أبوظبي والعين ودبي)، يجمع بين الدرجات الذهبية والزيتونية العميقة والعمارة الإماراتية والخطوط العربية الأنيقة وعناصر المفاتيح والخرائط ثلاثية الأبعاد.</p>
-        <p style="margin-top:8px;"><a class="gr mono" href="/work/ur-destination/?lang=ar">استعراض المشروع ←</a></p>
+        <p style="margin-top:8px;"><a class="gr mono" href="/work/ur-destination/">استعراض المشروع ←</a></p>
       </div>
     </li>
 <li class="sz-voce wk-voce" id="ur-destination-reel-ur-dest-motion-08" data-voce="ur-destination-reel-ur-dest-motion-08" style="--r:0.8000;">
@@ -617,7 +631,7 @@ document.documentElement.classList.add('js');
         <p class="wk-pezzo mono">مقطع تعريفي حركي</p>
         <h2 class="wk-titolo">وجهتك العقارية — موشن ٠٨ · تدور سكن قريب من المدارس والخدمات؟</h2>
         <p class="wk-testo">توجيه بصري متكامل لحسابات التواصل الاجتماعي لعلامة UR Destination للاستشارات العقارية في الإمارات (بيع وتأجير وإدارة العقارات في أبوظبي والعين ودبي)، يجمع بين الدرجات الذهبية والزيتونية العميقة والعمارة الإماراتية والخطوط العربية الأنيقة وعناصر المفاتيح والخرائط ثلاثية الأبعاد.</p>
-        <p style="margin-top:8px;"><a class="gr mono" href="/work/ur-destination/?lang=ar">استعراض المشروع ←</a></p>
+        <p style="margin-top:8px;"><a class="gr mono" href="/work/ur-destination/">استعراض المشروع ←</a></p>
       </div>
     </li>
 <li class="sz-voce wk-voce" id="sukkar-reel-sukkar-motion-01" data-voce="sukkar-reel-sukkar-motion-01" style="--r:1.4545;">
@@ -626,7 +640,7 @@ document.documentElement.classList.add('js');
         <p class="wk-pezzo mono">مقطع تعريفي حركي</p>
         <h2 class="wk-titolo">سُكّر — الهوية المتحفية — موشن ٠١ · قصة معرض اسمه سُكّر</h2>
         <p class="wk-testo">هوية بصرية كاملة ومبتكرة لمخبز «سُكّر» المصري المعاصر تتعامل مع الحلويات كأعمال فنية خالدة داخل متحف؛ من البراويز الذهبية والإضاءة المسرحية والتغليف الفاخر، وصولاً إلى حكاية «سرقة داخل المعرض» ومنصة «الخزنة» الرقمية للطلب عبر الويب والموبايل.</p>
-        <p style="margin-top:8px;"><a class="gr mono" href="/work/sukkar/?lang=ar">استعراض المشروع ←</a></p>
+        <p style="margin-top:8px;"><a class="gr mono" href="/work/sukkar/">استعراض المشروع ←</a></p>
       </div>
     </li>
 <li class="sz-voce wk-voce" id="sukkar-reel-sukkar-motion-02" data-voce="sukkar-reel-sukkar-motion-02" style="--r:1.5894;">
@@ -635,7 +649,7 @@ document.documentElement.classList.add('js');
         <p class="wk-pezzo mono">مقطع تعريفي حركي</p>
         <h2 class="wk-titolo">سُكّر — الهوية المتحفية — موشن ٠٢ · آلة التذاكر والبطاقات المتحفية</h2>
         <p class="wk-testo">هوية بصرية كاملة ومبتكرة لمخبز «سُكّر» المصري المعاصر تتعامل مع الحلويات كأعمال فنية خالدة داخل متحف؛ من البراويز الذهبية والإضاءة المسرحية والتغليف الفاخر، وصولاً إلى حكاية «سرقة داخل المعرض» ومنصة «الخزنة» الرقمية للطلب عبر الويب والموبايل.</p>
-        <p style="margin-top:8px;"><a class="gr mono" href="/work/sukkar/?lang=ar">استعراض المشروع ←</a></p>
+        <p style="margin-top:8px;"><a class="gr mono" href="/work/sukkar/">استعراض المشروع ←</a></p>
       </div>
     </li>
 <li class="sz-voce wk-voce" id="sukkar-reel-sukkar-motion-03" data-voce="sukkar-reel-sukkar-motion-03" style="--r:1.4545;">
@@ -644,7 +658,7 @@ document.documentElement.classList.add('js');
         <p class="wk-pezzo mono">مقطع تعريفي حركي</p>
         <h2 class="wk-titolo">سُكّر — الهوية المتحفية — موشن ٠٣ · الفصل الختامي وحل القضية</h2>
         <p class="wk-testo">هوية بصرية كاملة ومبتكرة لمخبز «سُكّر» المصري المعاصر تتعامل مع الحلويات كأعمال فنية خالدة داخل متحف؛ من البراويز الذهبية والإضاءة المسرحية والتغليف الفاخر، وصولاً إلى حكاية «سرقة داخل المعرض» ومنصة «الخزنة» الرقمية للطلب عبر الويب والموبايل.</p>
-        <p style="margin-top:8px;"><a class="gr mono" href="/work/sukkar/?lang=ar">استعراض المشروع ←</a></p>
+        <p style="margin-top:8px;"><a class="gr mono" href="/work/sukkar/">استعراض المشروع ←</a></p>
       </div>
     </li>
 <li class="sz-voce wk-voce" id="nasj-motion" data-voce="nasj-motion" style="--r:0.5625;">
@@ -653,7 +667,7 @@ document.documentElement.classList.add('js');
         <p class="wk-pezzo mono">الأزياء العربية التفصيلية الراقية</p>
         <h2 class="wk-titolo">نسج كوتور (FORMA)</h2>
         <p class="wk-testo">دار أزياء عربية متخصصة في تفصيل البشوت النجدية والأثواب المعمارية من صوف الأحساء والحرير الطبيعي، مع منصة حجز رقمية للمقاسات الفردية بألوان الطين الدافئ والحجر الرملي وفق قاعدة 60-30-10 وخط أميري الفاخر.</p>
-        <p style="margin-top:8px;"><a class="gr mono" href="/work/nasj/?lang=ar">استعراض المشروع ←</a></p>
+        <p style="margin-top:8px;"><a class="gr mono" href="/work/nasj/">استعراض المشروع ←</a></p>
       </div>
     </li>
 <li class="sz-voce wk-voce" id="tiraz-motion" data-voce="tiraz-motion" style="--r:0.5625;">
@@ -662,7 +676,7 @@ document.documentElement.classList.add('js');
         <p class="wk-pezzo mono">أزياء الشارع العربية والتصميم التجريبي</p>
         <h2 class="wk-titolo">طراز (FORMA)</h2>
         <p class="wk-testo">دار أزياء معاصرة تستلهم أشرطة التطريز التاريخية في قوالب شارع جريئة وملابس معيارية. تتبنى لوحة السبعينيات الريترو من كلور هانت بخرسانة دافئة 60%، وأردواز رمادي وأخضر 30%، ولمسة برتقالي صارخ 10% مع خطوط البوسترات الجريئة.</p>
-        <p style="margin-top:8px;"><a class="gr mono" href="/work/tiraz/?lang=ar">استعراض المشروع ←</a></p>
+        <p style="margin-top:8px;"><a class="gr mono" href="/work/tiraz/">استعراض المشروع ←</a></p>
       </div>
     </li>
 <li class="sz-voce wk-voce" id="qantara-motion" data-voce="qantara-motion" style="--r:0.5625;">
@@ -671,7 +685,7 @@ document.documentElement.classList.add('js');
         <p class="wk-pezzo mono">مختبر استراتيجية وهندسة العلامات</p>
         <h2 class="wk-titolo">قنطرة (JISR Agency)</h2>
         <p class="wk-testo">استوديو ومختبر جماعي لهندسة العلامات التجارية العربية، يعتمد لوحة الحجر النباتي والكتّان من كلور هانت بتوزيع 60-30-10، مع خطوط كايرو وتجول العصرية النظيفة وقوس القنطرة الهندسي.</p>
-        <p style="margin-top:8px;"><a class="gr mono" href="/work/qantara/?lang=ar">استعراض المشروع ←</a></p>
+        <p style="margin-top:8px;"><a class="gr mono" href="/work/qantara/">استعراض المشروع ←</a></p>
       </div>
     </li>
 <li class="sz-voce wk-voce" id="madar-motion" data-voce="madar-motion" style="--r:0.5625;">
@@ -680,13 +694,13 @@ document.documentElement.classList.add('js');
         <p class="wk-pezzo mono">التوجيه الحركي والخط العربي ثلاثي الأبعاد</p>
         <h2 class="wk-titolo">مدار (JISR Agency)</h2>
         <p class="wk-testo">استوديو متخصص في الموشن جرافيك، إسقاطات المتاحف، وتطويع الخط العربي ثلاثي الأبعاد للمعارض الكبرى. يعتمد لوحة الغروب التراكوتية الجريئة من كلور هانت مع خطوط البوسترات القوية لإبراز الحركة الحية.</p>
-        <p style="margin-top:8px;"><a class="gr mono" href="/work/madar/?lang=ar">استعراض المشروع ←</a></p>
+        <p style="margin-top:8px;"><a class="gr mono" href="/work/madar/">استعراض المشروع ←</a></p>
       </div>
     </li></ul>
   </article>
   <footer class="wk-coda">
-    <a class="btn" href="/start/?lang=ar" data-start><span>ابدأ مشروعك</span></a>
-    <p class="wk-coda__links mono"><a class="gr" href="/work/?lang=ar" data-t="الهويات البصرية">الهويات البصرية</a></p>
+    <a class="btn" href="/start/" data-start><span>ابدأ مشروعك</span></a>
+    <p class="wk-coda__links mono"><a class="gr" href="/work/" data-t="الهويات البصرية">الهويات البصرية</a></p>
   </footer>
 </template>
 
@@ -705,20 +719,33 @@ document.documentElement.classList.add('js');
     var t = document.querySelector('template[data-lang="ar"]'), s = document.querySelector('[data-wk]');
     if(t && s){ s.innerHTML = t.innerHTML; }
     if(navEl){
-      navEl.innerHTML = '<a href="/?lang=ar#vision">رؤيتنا ومنجزاتنا</a><a href="/?lang=ar#disciplines">ماذا نقدم</a><a href="/?lang=ar#methodology">منهجية عملنا</a><div class="bar__menu" data-menu><button type="button" class="bar__work" aria-expanded="false" aria-controls="bar-lavori" data-menu-work>معرض المشاريع<span class="bar__piu" aria-hidden="true"><i></i><i></i></span></button><div class="bar__drop" id="bar-lavori"><ul><li><a href="/work/?lang=ar">الهويات التجارية</a></li><li><a href="/work/motion-design/?lang=ar">تصميم الحركة</a></li></ul></div></div><a href="/profile/?lang=ar">الملف التعريفي</a><a href="/?lang=ar#contact">تواصل معنا</a><a class="bar__lavora" href="/start/?lang=ar" data-start>ابدأ مشروعك معنا</a><p class="bar__lang" role="group" aria-label="اللغة"><a class="gr" data-t="ENGLISH" href="?lang=en" lang="en" data-lang-go="en">ENGLISH</a><a class="gr" data-t="العربية" href="?lang=ar" lang="ar" aria-current="page" data-lang-go="ar">العربية</a></p>';
+      navEl.innerHTML = '<a href="/#vision">رؤيتنا ومنجزاتنا</a><a href="/#disciplines">ماذا نقدم</a><a href="/#methodology">منهجية عملنا</a><div class="bar__menu" data-menu><button type="button" class="bar__work" aria-expanded="false" aria-controls="bar-lavori" data-menu-work>معرض المشاريع<span class="bar__piu" aria-hidden="true"><i></i><i></i></span></button><div class="bar__drop" id="bar-lavori"><ul><li><a href="/work/">الهويات التجارية</a></li><li><a href="/work/motion-design/">تصميم الحركة</a></li></ul></div></div><a href="/profile/">الملف التعريفي</a><a href="/#contact">تواصل معنا</a><a class="bar__lavora" href="/start/" data-start>ابدأ مشروعك معنا</a><p class="bar__lang" role="group" aria-label="اللغة"><a class="gr" data-t="ENGLISH" href="/work/motion-design/" lang="en" data-lang-go="en">ENGLISH</a><a class="gr" data-t="العربية" href="/ar/work/motion-design/" lang="ar" aria-current="page" data-lang-go="ar">العربية</a></p>';
     }
     var xBtn = document.querySelector('[data-wk-x] .wk-x__t');
     if(xBtn) xBtn.textContent = "إغلاق";
     document.querySelector('.skip')&&(document.querySelector('.skip').textContent='تخطي إلى المحتوى');
-    var hm=document.querySelector('.bar__name'); if(hm){hm.setAttribute('href','/?lang=ar');hm.setAttribute('aria-label','وكالة جسر');}
+    var hm=document.querySelector('.bar__name'); if(hm){hm.setAttribute('href','/');hm.setAttribute('aria-label','وكالة جسر');}
     var sn=document.querySelector('.bar__sound'); if(sn){sn.setAttribute('data-on','كتم الصوت');sn.setAttribute('data-off','تشغيل الصوت');sn.dataset.soundLocalized='1';}
     var snt=document.querySelector('.bar__sound-t'); if(snt) snt.textContent='تشغيل الصوت';
     var bg=document.querySelector('.bar__burger'); if(bg){bg.setAttribute('aria-label','القائمة');bg.setAttribute('data-open','القائمة');bg.setAttribute('data-close','إغلاق القائمة');}
-    var wx=document.querySelector('[data-wk-x]'); if(wx&&wx.getAttribute('href')==='/') wx.setAttribute('href','/?lang=ar'); if(wx&&wx.getAttribute('href')==='/work/') wx.setAttribute('href','/work/?lang=ar');
+    var wx=document.querySelector('[data-wk-x]'); // wk-x clean href handled below
     var lbP=document.querySelector('[data-lb-go="-1"]'), lbN=document.querySelector('[data-lb-go="1"]'); if(lbP)lbP.setAttribute('aria-label','السابق'); if(lbN)lbN.setAttribute('aria-label','التالي');
     var lbX = document.querySelector('[data-lb-x]');
     if(lbX) lbX.textContent = 'إغلاق';
   }
+  if (window.__jisrArPath) {
+    document.querySelectorAll('a[href^="/"]').forEach(function(a){
+      var raw = a.getAttribute('href');
+      if (!raw || /^\/(ar|assets|favicon|projects\.data\.js)(\/|$)/i.test(raw)) return;
+      a.setAttribute('href', raw === '/' ? '/ar' : '/ar' + raw);
+    });
+  }
+  document.querySelectorAll('[data-lang-go]').forEach(function(a){
+    var tgt = a.getAttribute('data-lang-go');
+    if (!tgt) return;
+    var cleanP = location.pathname.replace(/^\/ar(?=\/|$)/i, '') || '/';
+    a.setAttribute('href', tgt === 'ar' ? (cleanP === '/' ? '/ar' : '/ar' + cleanP) : cleanP);
+  });
   document.addEventListener('click', function(e){
     var a = e.target.closest('[data-lang-go]');
     if(!a) return;
@@ -726,7 +753,9 @@ document.documentElement.classList.add('js');
     var target = a.getAttribute('data-lang-go');
     try{ localStorage.setItem('radez-lang', target); }catch(err){}
     var u = new URL(location.href);
-    u.searchParams.set('lang', target);
+    u.searchParams.delete('lang');
+    var p = u.pathname.replace(/^\/ar(?=\/|$)/i, '') || '/';
+    u.pathname = (target === 'ar') ? (p === '/' ? '/ar' : '/ar' + p) : p;
     location.href = u.toString();
   });
 })();

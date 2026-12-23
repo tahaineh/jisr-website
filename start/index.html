@@ -14,8 +14,8 @@
 <link rel="icon" href="/assets/img/icon-jisr-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon-jisr.png">
 <link rel="canonical" href="https://jisrjo.com/start/">
-<link rel="alternate" hreflang="ar" href="https://jisrjo.com/start/?lang=ar">
-<link rel="alternate" hreflang="en" href="https://jisrjo.com/start/?lang=en">
+<link rel="alternate" hreflang="ar" href="https://jisrjo.com/ar/start/">
+<link rel="alternate" hreflang="en" href="https://jisrjo.com/start/">
 <link rel="alternate" hreflang="x-default" href="https://jisrjo.com/start/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="شركة جسر للإعلانات — وكالة جسر | JISR Jordan">
@@ -40,18 +40,31 @@
 <script>(function(){
   var L=["en","ar"],
       Z={"ar":["Asia/Riyadh","Asia/Dubai","Asia/Kuwait","Asia/Qatar","Asia/Bahrain","Africa/Cairo","Asia/Amman","Asia/Beirut","Asia/Baghdad","Asia/Muscat","Africa/Casablanca","Africa/Algiers","Africa/Tunis","Africa/Khartoum"]},
-      l=null,z='',h=document.documentElement;
-  try{l=new URLSearchParams(location.search).get('lang')}catch(e){}
-  if(l&&L.indexOf(l)>=0){try{localStorage.setItem('radez-lang',l)}catch(e){}}
+      l=null,z='',h=document.documentElement,arPath=/^\/ar(\/|$)/i.test(location.pathname);
+  try{
+    var sp=new URLSearchParams(location.search),q=sp.get('lang');
+    if(q!==null){
+      sp.delete('lang');
+      var qs=sp.toString(),np=location.pathname;
+      if(!arPath&&q==='ar'){np='/ar'+(np.replace(/^\/ar(?=\/|$)/i,'')||'/');arPath=true;}
+      else if(arPath&&q==='en'){np=np.replace(/^\/ar(?=\/|$)/i,'')||'/';arPath=false;}
+      history.replaceState(history.state,'',np+(qs?'?'+qs:'')+location.hash);
+    }
+    if(arPath){l='ar';localStorage.setItem('radez-lang','ar');}
+    else if(q&&L.indexOf(q)>=0){l=q;localStorage.setItem('radez-lang',l);}
+  }catch(e){}
+  window.__jisrArPath=arPath;
+  if(arPath){try{var cn=document.querySelector('link[rel="canonical"]');if(cn)cn.href='https://jisrjo.com/ar/start/';}catch(e){}}
   if(!l||L.indexOf(l)<0){try{l=localStorage.getItem('radez-lang')}catch(e){}}
   if(!l||L.indexOf(l)<0){
     try{
       z=Intl.DateTimeFormat().resolvedOptions().timeZone||'';
       var navLang=(navigator.language||navigator.userLanguage||'').toLowerCase();
       if(navLang.startsWith('ar')) l='ar';
+      else if(navLang.startsWith('en')&&Z.ar.indexOf(z)<0) l='en';
     }catch(e){}
     if(!l){for(var k in Z)if(Z[k].indexOf(z)>=0){l=k;break;}}
-    if(!l) l='ar'; // Default to Arabic for JISR Agency
+    if(!l) l='ar';
   }
   h.lang=l;window.__radezLang=l;
   if(l==="ar"){h.dir="rtl";}else{h.dir="ltr";}

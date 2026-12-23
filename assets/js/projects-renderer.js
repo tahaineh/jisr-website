@@ -16,10 +16,15 @@
     return n < 10 ? "0" + n : String(n);
   }
 
+  var arPrefix = /^\/ar(\/|$)/i.test(location.pathname) ? "/ar" : "";
+  function withArPrefix(p) {
+    if (!arPrefix || !p || p.charAt(0) !== "/") return p;
+    if (/^\/ar(\/|$)/i.test(p)) return p;
+    return p === "/" ? "/ar" : (arPrefix + p);
+  }
   function projectUrl(p) {
     var base = (p.customUrl && p.customUrl.trim()) ? p.customUrl.trim() : ("/work/view/?id=" + encodeURIComponent(p.id));
-    var sep = base.indexOf("?") >= 0 ? "&" : "?";
-    return base + sep + "lang=" + lang;
+    return withArPrefix(base);
   }
 
   // 1) Render Homepage 3D Gallery (#work) synchronously before main.05e339d1.js boots
@@ -113,7 +118,7 @@
         wkCards.innerHTML =
           '<li style="grid-column:1/-1;border:1px solid rgba(4,34,58,.18);padding:32px;background:rgba(255,255,255,.65)">' +
           '<p style="margin:0 0 18px;font-size:17px;line-height:1.7">' + emptyMsg + '</p>' +
-          '<a class="btn" href="/start/?lang=' + lang + '"><span>' + emptyCta + '</span></a>' +
+          '<a class="btn" href="' + withArPrefix('/start/') + '"><span>' + emptyCta + '</span></a>' +
           '</li>';
       } else {
         wkCards.innerHTML = filtered.map(function (p) {

@@ -868,7 +868,7 @@
       el('div', { class: 'st__dopo' },
         el('a', { href: waHref, target: '_blank', rel: 'noopener', class: 'btn st__cta-wa', text: txt(UI.waSend) }),
         copyBtn,
-        el('a', { href: `/?lang=${lang()}`, class: 'mono', text: txt(UI.sito) }),
+        el('a', { href: (lang() === 'ar' && /^\/ar(\/|$)/i.test(location.pathname)) ? '/ar' : '/', class: 'mono', text: txt(UI.sito) }),
         el('button', { type: 'button', class: 'mono', 'data-ricomincia': true, text: txt(UI.ricomincia), onclick: resetAll })
       ),
       el('p', { class: 'st__firma' },
@@ -1208,6 +1208,11 @@
   });
 
   function setupLangButtons() {
+    const arPath = /^\/ar(\/|$)/i.test(location.pathname);
+    const homeEl = document.querySelector('.st__name');
+    if (homeEl) homeEl.setAttribute('href', arPath ? '/ar' : '/');
+    const canonicalEl = document.querySelector('link[rel="canonical"]');
+    if (canonicalEl) canonicalEl.setAttribute('href', arPath ? 'https://jisrjo.com/ar/start/' : 'https://jisrjo.com/start/');
     document.querySelectorAll('[data-lang-set]').forEach((btn) => {
       const active = btn.dataset.langSet === lang();
       btn.toggleAttribute('aria-current', active);
@@ -1217,6 +1222,13 @@
         docEl.lang = lang();
         docEl.dir = lang() === 'ar' ? 'rtl' : 'ltr';
         try { localStorage.setItem('radez-lang', lang()); } catch {}
+        try {
+          const u = new URL(location.href);
+          u.searchParams.delete('lang');
+          const cleanP = u.pathname.replace(/^\/ar(?=\/|$)/i, '') || '/';
+          u.pathname = (lang() === 'ar') ? ('/ar' + cleanP) : cleanP;
+          history.replaceState(history.state, '', u.pathname + u.search + u.hash);
+        } catch {}
         setupLangButtons();
         showScreen(state.at, 1, { historyMode: 'none', animate: false });
       };

@@ -531,7 +531,9 @@
       if (!target) return;
       try { localStorage.setItem('radez-lang', target); } catch (err) {}
       var u = new URL(location.href);
-      u.searchParams.set('lang', target);
+      u.searchParams.delete('lang');
+      var p = u.pathname.replace(/^\/ar(?=\/|$)/i, '') || '/';
+      u.pathname = (target === 'ar') ? (p === '/' ? '/ar' : '/ar' + p) : p;
       location.href = u.toString();
     });
   }
@@ -550,8 +552,9 @@
     host.innerHTML = items.map(function (p, i) {
       var meta = p[lang] || p.en || p.ar || {};
       var base = (p.customUrl && p.customUrl.trim()) ? p.customUrl.trim() : ('/work/view/?id=' + encodeURIComponent(p.id));
-      var sep = base.indexOf('?') >= 0 ? '&' : '?';
-      var href = base + sep + 'lang=' + lang;
+      var href = (/^\/ar(\/|$)/i.test(location.pathname) && base.charAt(0) === '/' && !/^\/ar(\/|$)/i.test(base))
+        ? (base === '/' ? '/ar' : '/ar' + base)
+        : base;
       var num = i < 9 ? '0' + (i + 1) : String(i + 1);
       return (
         '<a class="pr-work-tile" href="' + esc(href) + '">' +

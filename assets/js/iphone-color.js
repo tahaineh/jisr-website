@@ -126,7 +126,7 @@
   function initSiteGuideAndScrollCue() {
     var path = (window.location.pathname || '/').toLowerCase();
     var isStratoFrame = window.parent !== window || /[?&]strato\b/i.test(window.location.search || '');
-    if (isStratoFrame || path.indexOf('/start') === 0 || (document.body && document.body.classList.contains('start'))) {
+    if (isStratoFrame || /^\/(?:ar\/)?start(?:\/|$)/.test(path) || (document.body && document.body.classList.contains('start'))) {
       return;
     }
 

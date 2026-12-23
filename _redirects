@@ -1,0 +1,64 @@
+# Clean Arabic (/ar) 200 internal rewrites — zero duplicate folders
+/ar /index.html 200
+/ar/ /index.html 200
+/ar/profile /profile/index.html 200
+/ar/profile/ /profile/index.html 200
+/ar/start /start/index.html 200
+/ar/start/ /start/index.html 200
+/ar/work /work/index.html 200
+/ar/work/ /work/index.html 200
+/ar/work/motion-design /work/motion-design/index.html 200
+/ar/work/motion-design/ /work/motion-design/index.html 200
+/ar/work/view /work/view/index.html 200
+/ar/work/view/ /work/view/index.html 200
+
+# Case studies (static exact lookups)
+/ar/work/adrenaline /work/adrenaline/index.html 200
+/ar/work/adrenaline/ /work/adrenaline/index.html 200
+/ar/work/bag-app /work/bag-app/index.html 200
+/ar/work/bag-app/ /work/bag-app/index.html 200
+/ar/work/eyoun /work/eyoun/index.html 200
+/ar/work/eyoun/ /work/eyoun/index.html 200
+/ar/work/flyadeal /work/flyadeal/index.html 200
+/ar/work/flyadeal/ /work/flyadeal/index.html 200
+/ar/work/iman-dental /work/iman-dental/index.html 200
+/ar/work/iman-dental/ /work/iman-dental/index.html 200
+/ar/work/jisr-identity /work/jisr-identity/index.html 200
+/ar/work/jisr-identity/ /work/jisr-identity/index.html 200
+/ar/work/kaffa-saas /work/kaffa-saas/index.html 200
+/ar/work/kaffa-saas/ /work/kaffa-saas/index.html 200
+/ar/work/madar /work/madar/index.html 200
+/ar/work/madar/ /work/madar/index.html 200
+/ar/work/nasj /work/nasj/index.html 200
+/ar/work/nasj/ /work/nasj/index.html 200
+/ar/work/pearl-dental /work/pearl-dental/index.html 200
+/ar/work/pearl-dental/ /work/pearl-dental/index.html 200
+/ar/work/qamar /work/qamar/index.html 200
+/ar/work/qamar/ /work/qamar/index.html 200
+/ar/work/qantara /work/qantara/index.html 200
+/ar/work/qantara/ /work/qantara/index.html 200
+/ar/work/red-velvet /work/red-velvet/index.html 200
+/ar/work/red-velvet/ /work/red-velvet/index.html 200
+/ar/work/sukkar /work/sukkar/index.html 200
+/ar/work/sukkar/ /work/sukkar/index.html 200
+/ar/work/tasko /work/tasko/index.html 200
+/ar/work/tasko/ /work/tasko/index.html 200
+/ar/work/tiraz /work/tiraz/index.html 200
+/ar/work/tiraz/ /work/tiraz/index.html 200
+/ar/work/ur-destination /work/ur-destination/index.html 200
+/ar/work/ur-destination/ /work/ur-destination/index.html 200
+/ar/work/watad-agro /work/watad-agro/index.html 200
+/ar/work/watad-agro/ /work/watad-agro/index.html 200
+/ar/work/watad-booth /work/watad-booth/index.html 200
+/ar/work/watad-booth/ /work/watad-booth/index.html 200
+/ar/work/watad-films /work/watad-films/index.html 200
+/ar/work/watad-films/ /work/watad-films/index.html 200
+/ar/work/watad-reels /work/watad-reels/index.html 200
+/ar/work/watad-reels/ /work/watad-reels/index.html 200
+
+# Dynamic fallback for future slugs & shared assets
+/ar/work/:slug/ /work/:slug/index.html 200
+/ar/work/:slug /work/:slug/index.html 200
+/ar/assets/* /assets/:splat 200
+/ar/projects.data.js /projects.data.js 200
+/ar/favicon.ico /favicon.ico 200

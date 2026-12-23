@@ -14,8 +14,8 @@
 <meta name="keywords" content="شركة جسر, جسر للإعلانات, JISR Jordan, وكالة جسر, ملف تعريفي شركة جسر, تصميم هويات الأردن, تصميم مواقع الأردن">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://jisrjo.com/profile/">
-<link rel="alternate" hreflang="ar" href="https://jisrjo.com/profile/?lang=ar">
-<link rel="alternate" hreflang="en" href="https://jisrjo.com/profile/?lang=en">
+<link rel="alternate" hreflang="ar" href="https://jisrjo.com/ar/profile/">
+<link rel="alternate" hreflang="en" href="https://jisrjo.com/profile/">
 <link rel="alternate" hreflang="x-default" href="https://jisrjo.com/profile/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="شركة جسر للإعلانات — وكالة جسر | JISR Jordan">
@@ -50,9 +50,21 @@
 <script>(function(){
   var L=["en","ar"],
       Z={"ar":["Asia/Riyadh","Asia/Dubai","Asia/Kuwait","Asia/Qatar","Asia/Bahrain","Africa/Cairo","Asia/Amman","Asia/Beirut","Asia/Baghdad","Asia/Muscat","Africa/Casablanca","Africa/Algiers","Africa/Tunis","Africa/Khartoum"]},
-      l=null,z='',h=document.documentElement;
-  try{l=new URLSearchParams(location.search).get('lang')}catch(e){}
-  if(l&&L.indexOf(l)>=0){try{localStorage.setItem('radez-lang',l)}catch(e){}}
+      l=null,z='',h=document.documentElement,arPath=/^\/ar(\/|$)/i.test(location.pathname);
+  try{
+    var sp=new URLSearchParams(location.search),q=sp.get('lang');
+    if(q!==null){
+      sp.delete('lang');
+      var qs=sp.toString(),np=location.pathname;
+      if(!arPath&&q==='ar'){np='/ar'+(np.replace(/^\/ar(?=\/|$)/i,'')||'/');arPath=true;}
+      else if(arPath&&q==='en'){np=np.replace(/^\/ar(?=\/|$)/i,'')||'/';arPath=false;}
+      history.replaceState(history.state,'',np+(qs?'?'+qs:'')+location.hash);
+    }
+    if(arPath){l='ar';localStorage.setItem('radez-lang','ar');}
+    else if(q&&L.indexOf(q)>=0){l=q;localStorage.setItem('radez-lang',l);}
+  }catch(e){}
+  window.__jisrArPath=arPath;
+  if(arPath){try{var cn=document.querySelector('link[rel="canonical"]');if(cn)cn.href='https://jisrjo.com/ar/profile/';}catch(e){}}
   if(!l||L.indexOf(l)<0){try{l=localStorage.getItem('radez-lang')}catch(e){}}
   if(!l||L.indexOf(l)<0){
     try{
@@ -77,7 +89,7 @@
 <a class="skip mono" href="#services">تخطي إلى ماذا نقدم</a>
 
 <header class="bar wk-bar" data-bar>
-  <a class="bar__name" href="/?lang=ar" aria-label="وكالة جسر"><span class="bar__logo" aria-hidden="true"></span></a>
+  <a class="bar__name" href="/" aria-label="وكالة جسر"><span class="bar__logo" aria-hidden="true"></span></a>
   <div class="bar__tools">
     <button type="button" class="pr-bar-lang mono" data-lang-go="en" aria-label="Switch to English">ENGLISH</button>
     <button class="bar__sound" type="button" data-sound data-on="كتم الصوت" data-off="تشغيل الصوت" aria-pressed="false"><svg class="vol" viewBox="0 0 24 24" aria-hidden="true"><path class="vol__corpo" d="M11 5 6.5 9H3v6h3.5l4.5 4z"/><path class="vol__on" d="M15.5 8.6a5 5 0 0 1 0 6.8M18.6 5.6a9.2 9.2 0 0 1 0 12.8"/><path class="vol__off" d="m16 9.5 5 5m0-5-5 5"/></svg><span class="bar__sound-t vh">تشغيل الصوت</span></button>
@@ -86,16 +98,16 @@
   <div class="bar__velo" data-velo aria-hidden="true"></div>
   <div class="bar__tenda">
     <nav class="bar__nav mono" id="bar-nav" aria-label="الأقسام">
-      <a href="/?lang=ar">الرئيسية</a>
+      <a href="/">الرئيسية</a>
       <a href="#services">ماذا نقدم</a>
       <a href="#portfolio">معرض الأعمال</a>
       <a href="#approach">منهجية عملنا</a>
       <div class="bar__menu" data-menu>
         <button type="button" class="bar__work" aria-expanded="false" aria-controls="bar-lavori" data-menu-work>معرض المشاريع<span class="bar__piu" aria-hidden="true"><i></i><i></i></span></button>
-        <div class="bar__drop" id="bar-lavori"><ul><li><a href="/work/?lang=ar">الهويات التجارية</a></li><li><a href="/work/motion-design/?lang=ar">تصميم الحركة</a></li></ul></div>
+        <div class="bar__drop" id="bar-lavori"><ul><li><a href="/work/">الهويات التجارية</a></li><li><a href="/work/motion-design/">تصميم الحركة</a></li></ul></div>
       </div>
       <a href="#contact">طرق التواصل</a>
-      <a class="bar__lavora" href="/start/?lang=ar" data-start>ابدأ مشروعك معنا</a>
+      <a class="bar__lavora" href="/start/" data-start>ابدأ مشروعك معنا</a>
       <p class="bar__lang" role="group" aria-label="اللغة"><a class="gr" data-t="العربية" href="#" lang="ar" aria-current="page" data-lang-go="ar">العربية</a><a class="gr" data-t="ENGLISH" href="#" lang="en" data-lang-go="en">ENGLISH</a></p>
     </nav>
   </div>
@@ -160,8 +172,8 @@
           <li><span>04</span>الإشراف الفني والمراجعة</li>
         </ul>
         <div class="pr-card__foot">
-          <a class="pr-card__wa" href="/start/?lang=ar&amp;service=creative-direction">استبيان ابدأ مشروعك</a>
-          <a class="pr-card__work" href="/work/?lang=ar">شاهد الأعمال ←</a>
+          <a class="pr-card__wa" href="/start/?service=creative-direction">استبيان ابدأ مشروعك</a>
+          <a class="pr-card__work" href="/work/">شاهد الأعمال ←</a>
         </div>
       </li>
 
@@ -178,7 +190,7 @@
           <li><span>04</span>الإشراف التنفيذي وخطة الإطلاق</li>
         </ul>
         <div class="pr-card__foot">
-          <a class="pr-card__wa" href="/start/?lang=ar&amp;service=brand-strategy">استبيان ابدأ مشروعك</a>
+          <a class="pr-card__wa" href="/start/?service=brand-strategy">استبيان ابدأ مشروعك</a>
         </div>
       </li>
 
@@ -195,8 +207,8 @@
           <li><span>04</span>الملفات التعريفية والتقارير السنوية</li>
         </ul>
         <div class="pr-card__foot">
-          <a class="pr-card__wa" href="/start/?lang=ar&amp;service=brand-identity">استبيان ابدأ مشروعك</a>
-          <a class="pr-card__work" href="/work/?lang=ar">شاهد الأعمال ←</a>
+          <a class="pr-card__wa" href="/start/?service=brand-identity">استبيان ابدأ مشروعك</a>
+          <a class="pr-card__work" href="/work/">شاهد الأعمال ←</a>
         </div>
       </li>
 
@@ -213,7 +225,7 @@
           <li><span>04</span>تنفيذ الخطط التواصلية الشاملة</li>
         </ul>
         <div class="pr-card__foot">
-          <a class="pr-card__wa" href="/start/?lang=ar&amp;service=content-creation">استبيان ابدأ مشروعك</a>
+          <a class="pr-card__wa" href="/start/?service=content-creation">استبيان ابدأ مشروعك</a>
         </div>
       </li>
 
@@ -230,7 +242,7 @@
           <li><span>04</span>كتالوجات المنتجات والمتاجر</li>
         </ul>
         <div class="pr-card__foot">
-          <a class="pr-card__wa" href="/start/?lang=ar&amp;service=product-3d">استبيان ابدأ مشروعك</a>
+          <a class="pr-card__wa" href="/start/?service=product-3d">استبيان ابدأ مشروعك</a>
         </div>
       </li>
 
@@ -247,8 +259,8 @@
           <li><span>04</span>الهندسة الصوتية والترجمة</li>
         </ul>
         <div class="pr-card__foot">
-          <a class="pr-card__wa" href="/start/?lang=ar&amp;service=video-motion">استبيان ابدأ مشروعك</a>
-          <a class="pr-card__work" href="/work/motion-design/?lang=ar">أعمال الموشن ←</a>
+          <a class="pr-card__wa" href="/start/?service=video-motion">استبيان ابدأ مشروعك</a>
+          <a class="pr-card__work" href="/work/motion-design/">أعمال الموشن ←</a>
         </div>
       </li>
 
@@ -265,7 +277,7 @@
           <li><span>04</span>متابعة الأداء ومعايير القياس</li>
         </ul>
         <div class="pr-card__foot">
-          <a class="pr-card__wa" href="/start/?lang=ar&amp;service=social-campaigns">استبيان ابدأ مشروعك</a>
+          <a class="pr-card__wa" href="/start/?service=social-campaigns">استبيان ابدأ مشروعك</a>
         </div>
       </li>
 
@@ -282,7 +294,7 @@
           <li><span>04</span>تصميم المخرجات والتوثيق المرئي</li>
         </ul>
         <div class="pr-card__foot">
-          <a class="pr-card__wa" href="/start/?lang=ar&amp;service=event-content">استبيان ابدأ مشروعك</a>
+          <a class="pr-card__wa" href="/start/?service=event-content">استبيان ابدأ مشروعك</a>
         </div>
       </li>
 
@@ -299,7 +311,7 @@
           <li><span>04</span>الحركة والتفاعل الدقيق (UX/UI)</li>
         </ul>
         <div class="pr-card__foot">
-          <a class="pr-card__wa" href="/start/?lang=ar&amp;service=web-design">استبيان ابدأ مشروعك</a>
+          <a class="pr-card__wa" href="/start/?service=web-design">استبيان ابدأ مشروعك</a>
         </div>
       </li>
 
@@ -316,7 +328,7 @@
           <li><span>04</span>الربط البرمجي المتكامل (APIs)</li>
         </ul>
         <div class="pr-card__foot">
-          <a class="pr-card__wa" href="/start/?lang=ar&amp;service=custom-apps">استبيان ابدأ مشروعك</a>
+          <a class="pr-card__wa" href="/start/?service=custom-apps">استبيان ابدأ مشروعك</a>
         </div>
       </li>
 
@@ -333,7 +345,7 @@
           <li><span>04</span>التنبيهات والتقارير التشغيلية</li>
         </ul>
         <div class="pr-card__foot">
-          <a class="pr-card__wa" href="/start/?lang=ar&amp;service=ai-automations">استبيان ابدأ مشروعك</a>
+          <a class="pr-card__wa" href="/start/?service=ai-automations">استبيان ابدأ مشروعك</a>
         </div>
       </li>
 
@@ -350,7 +362,7 @@
           <li><span>04</span>التكامل مع أنظمة CRM والتقارير</li>
         </ul>
         <div class="pr-card__foot">
-          <a class="pr-card__wa" href="/start/?lang=ar&amp;service=b2b-brain">استبيان ابدأ مشروعك</a>
+          <a class="pr-card__wa" href="/start/?service=b2b-brain">استبيان ابدأ مشروعك</a>
         </div>
       </li>
     </ol>
@@ -367,35 +379,35 @@
     </header>
 
     <div class="pr-work-grid" data-pr-work-grid data-reveal>
-      <a class="pr-work-tile" href="/work/jisr-identity/?lang=ar">
+      <a class="pr-work-tile" href="/work/jisr-identity/">
         <span class="pr-work-tile__img"><img src="/assets/work/img/jisr-id-01.webp" width="720" height="900" alt="هوية جسر المؤسسية" loading="lazy" decoding="async"></span>
         <span class="pr-work-tile__meta"><span class="pr-work-tile__name">هوية جسر المؤسسية</span><span class="pr-work-tile__tag mono">01</span></span>
       </a>
-      <a class="pr-work-tile" href="/work/watad-agro/?lang=ar">
+      <a class="pr-work-tile" href="/work/watad-agro/">
         <span class="pr-work-tile__img"><img src="/assets/work/img/watad-agro-01.webp" width="720" height="900" alt="وتد الزراعية" loading="lazy" decoding="async"></span>
         <span class="pr-work-tile__meta"><span class="pr-work-tile__name">وتد الزراعية</span><span class="pr-work-tile__tag mono">02</span></span>
       </a>
-      <a class="pr-work-tile" href="/work/bag-app/?lang=ar">
+      <a class="pr-work-tile" href="/work/bag-app/">
         <span class="pr-work-tile__img"><img src="/assets/work/img/bag-01.webp" width="720" height="900" alt="تطبيق باغ للسيارات" loading="lazy" decoding="async"></span>
         <span class="pr-work-tile__meta"><span class="pr-work-tile__name">تطبيق باغ للسيارات</span><span class="pr-work-tile__tag mono">03</span></span>
       </a>
-      <a class="pr-work-tile" href="/work/kaffa-saas/?lang=ar">
+      <a class="pr-work-tile" href="/work/kaffa-saas/">
         <span class="pr-work-tile__img"><img src="/assets/work/img/kaffa-01.webp" width="720" height="900" alt="كافا لأنظمة المقاهي" loading="lazy" decoding="async"></span>
         <span class="pr-work-tile__meta"><span class="pr-work-tile__name">كافا لأنظمة المقاهي</span><span class="pr-work-tile__tag mono">04</span></span>
       </a>
-      <a class="pr-work-tile" href="/work/flyadeal/?lang=ar">
+      <a class="pr-work-tile" href="/work/flyadeal/">
         <span class="pr-work-tile__img"><img src="/assets/work/img/flyadeal-05.webp" width="720" height="900" alt="حملة فلاي أديل ليوم التأسيس" loading="lazy" decoding="async"></span>
         <span class="pr-work-tile__meta"><span class="pr-work-tile__name">فلاي أديل — يوم التأسيس</span><span class="pr-work-tile__tag mono">05</span></span>
       </a>
-      <a class="pr-work-tile" href="/work/sukkar/?lang=ar">
+      <a class="pr-work-tile" href="/work/sukkar/">
         <span class="pr-work-tile__img"><img src="/assets/work/img/sukkar-cover.webp" width="720" height="900" alt="هوية سُكّر الإبداعية" loading="lazy" decoding="async"></span>
         <span class="pr-work-tile__meta"><span class="pr-work-tile__name">سُكّر — الهوية المتحفية</span><span class="pr-work-tile__tag mono">06</span></span>
       </a>
     </div>
 
     <div class="pr-work-strip mono" data-reveal>
-      <a class="pr-work-strip__link" href="/work/?lang=ar"><span>الهويات التجارية والملفات</span><span>←</span></a>
-      <a class="pr-work-strip__link" href="/work/motion-design/?lang=ar"><span>تصميم الحركة (Motion Design)</span><span>←</span></a>
+      <a class="pr-work-strip__link" href="/work/"><span>الهويات التجارية والملفات</span><span>←</span></a>
+      <a class="pr-work-strip__link" href="/work/motion-design/"><span>تصميم الحركة (Motion Design)</span><span>←</span></a>
     </div>
   </section>
 
@@ -498,12 +510,12 @@
       <article class="pr-cbox">
         <div>
           <p class="pr-cbox__label mono">04 · معرض الأعمال الكامل</p>
-          <a class="pr-cbox__val" href="/work/?lang=ar">مشاريع جسر الإبداعية</a>
+          <a class="pr-cbox__val" href="/work/">مشاريع جسر الإبداعية</a>
           <p class="pr-cbox__note">استعراض الهويات التجارية، الحملات والموشن جرافيك.</p>
         </div>
         <div class="pr-cbox__actions">
-          <a class="pr-cbtn" href="/work/?lang=ar">معرض الموقع</a>
-          <a class="pr-cbtn pr-cbtn--outline" href="/work/motion-design/?lang=ar">أعمال الموشن</a>
+          <a class="pr-cbtn" href="/work/">معرض الموقع</a>
+          <a class="pr-cbtn pr-cbtn--outline" href="/work/motion-design/">أعمال الموشن</a>
         </div>
       </article>
 
@@ -525,14 +537,14 @@
           <p class="pr-cbox__note">تصفح الموقع التفاعلي الكامل أو ابدأ استبيان مشروعك مباشرة.</p>
         </div>
         <div class="pr-cbox__actions">
-          <a class="pr-cbtn" href="/?lang=ar">الموقع الرئيسي</a>
-          <a class="pr-cbtn pr-cbtn--outline" href="/start/?lang=ar">ابدأ مشروعك</a>
+          <a class="pr-cbtn" href="/">الموقع الرئيسي</a>
+          <a class="pr-cbtn pr-cbtn--outline" href="/start/">ابدأ مشروعك</a>
         </div>
       </article>
     </div>
 
     <div class="contact__cta" data-reveal>
-      <a class="btn" href="/start/?lang=ar" data-start><span>ابدأ مشروعك معنا</span></a>
+      <a class="btn" href="/start/" data-start><span>ابدأ مشروعك معنا</span></a>
     </div>
 
     <footer class="foot mono">
@@ -548,7 +560,7 @@
 <a class="skip mono" href="#services">Skip to deliverables</a>
 
 <header class="bar wk-bar" data-bar>
-  <a class="bar__name" href="/?lang=en" aria-label="JISR Agency"><span class="bar__logo" aria-hidden="true"></span></a>
+  <a class="bar__name" href="/" aria-label="JISR Agency"><span class="bar__logo" aria-hidden="true"></span></a>
   <div class="bar__tools">
     <button type="button" class="pr-bar-lang mono" data-lang-go="ar" aria-label="التحويل للعربية">العربية</button>
     <button class="bar__sound" type="button" data-sound data-on="Sound on" data-off="Sound off" aria-pressed="false"><svg class="vol" viewBox="0 0 24 24" aria-hidden="true"><path class="vol__corpo" d="M11 5 6.5 9H3v6h3.5l4.5 4z"/><path class="vol__on" d="M15.5 8.6a5 5 0 0 1 0 6.8M18.6 5.6a9.2 9.2 0 0 1 0 12.8"/><path class="vol__off" d="m16 9.5 5 5m0-5-5 5"/></svg><span class="bar__sound-t vh">Sound off</span></button>
@@ -557,16 +569,16 @@
   <div class="bar__velo" data-velo aria-hidden="true"></div>
   <div class="bar__tenda">
     <nav class="bar__nav mono" id="bar-nav" aria-label="Sections">
-      <a href="/?lang=en">Home</a>
+      <a href="/">Home</a>
       <a href="#services">Our Deliverables</a>
       <a href="#portfolio">Portfolio</a>
       <a href="#approach">Our Approach</a>
       <div class="bar__menu" data-menu>
         <button type="button" class="bar__work" aria-expanded="false" aria-controls="bar-lavori" data-menu-work>Case Studies<span class="bar__piu" aria-hidden="true"><i></i><i></i></span></button>
-        <div class="bar__drop" id="bar-lavori"><ul><li><a href="/work/?lang=en">Brand Identities</a></li><li><a href="/work/motion-design/?lang=en">Motion Design</a></li></ul></div>
+        <div class="bar__drop" id="bar-lavori"><ul><li><a href="/work/">Brand Identities</a></li><li><a href="/work/motion-design/">Motion Design</a></li></ul></div>
       </div>
       <a href="#contact">Direct Contact</a>
-      <a class="bar__lavora" href="/start/?lang=en" data-start>Work with us</a>
+      <a class="bar__lavora" href="/start/" data-start>Work with us</a>
       <p class="bar__lang" role="group" aria-label="Language"><a class="gr" data-t="ENGLISH" href="#" lang="en" aria-current="page" data-lang-go="en">ENGLISH</a><a class="gr" data-t="AR" href="#" lang="ar" data-lang-go="ar">العربية</a></p>
     </nav>
   </div>
@@ -631,8 +643,8 @@
           <li><span>04</span>Executive Quality Supervision</li>
         </ul>
         <div class="pr-card__foot">
-          <a class="pr-card__wa" href="/start/?lang=en&amp;service=creative-direction">Start Project Brief</a>
-          <a class="pr-card__work" href="/work/?lang=en">See work →</a>
+          <a class="pr-card__wa" href="/start/?service=creative-direction">Start Project Brief</a>
+          <a class="pr-card__work" href="/work/">See work →</a>
         </div>
       </li>
 
@@ -649,7 +661,7 @@
           <li><span>04</span>Go-to-Market Execution Plan</li>
         </ul>
         <div class="pr-card__foot">
-          <a class="pr-card__wa" href="/start/?lang=en&amp;service=brand-strategy">Start Project Brief</a>
+          <a class="pr-card__wa" href="/start/?service=brand-strategy">Start Project Brief</a>
         </div>
       </li>
 
@@ -666,8 +678,8 @@
           <li><span>04</span>Company Profiles &amp; Annual Reports</li>
         </ul>
         <div class="pr-card__foot">
-          <a class="pr-card__wa" href="/start/?lang=en&amp;service=brand-identity">Start Project Brief</a>
-          <a class="pr-card__work" href="/work/?lang=en">See work →</a>
+          <a class="pr-card__wa" href="/start/?service=brand-identity">Start Project Brief</a>
+          <a class="pr-card__work" href="/work/">See work →</a>
         </div>
       </li>
 
@@ -684,7 +696,7 @@
           <li><span>04</span>Integrated Communications Plans</li>
         </ul>
         <div class="pr-card__foot">
-          <a class="pr-card__wa" href="/start/?lang=en&amp;service=content-creation">Start Project Brief</a>
+          <a class="pr-card__wa" href="/start/?service=content-creation">Start Project Brief</a>
         </div>
       </li>
 
@@ -701,7 +713,7 @@
           <li><span>04</span>E-commerce &amp; Product Catalogs</li>
         </ul>
         <div class="pr-card__foot">
-          <a class="pr-card__wa" href="/start/?lang=en&amp;service=product-3d">Start Project Brief</a>
+          <a class="pr-card__wa" href="/start/?service=product-3d">Start Project Brief</a>
         </div>
       </li>
 
@@ -718,8 +730,8 @@
           <li><span>04</span>Sound Engineering &amp; Subtitles</li>
         </ul>
         <div class="pr-card__foot">
-          <a class="pr-card__wa" href="/start/?lang=en&amp;service=video-motion">Start Project Brief</a>
-          <a class="pr-card__work" href="/work/motion-design/?lang=en">See motion work →</a>
+          <a class="pr-card__wa" href="/start/?service=video-motion">Start Project Brief</a>
+          <a class="pr-card__work" href="/work/motion-design/">See motion work →</a>
         </div>
       </li>
 
@@ -736,7 +748,7 @@
           <li><span>04</span>Analytics &amp; KPI Reporting</li>
         </ul>
         <div class="pr-card__foot">
-          <a class="pr-card__wa" href="/start/?lang=en&amp;service=social-campaigns">Start Project Brief</a>
+          <a class="pr-card__wa" href="/start/?service=social-campaigns">Start Project Brief</a>
         </div>
       </li>
 
@@ -753,7 +765,7 @@
           <li><span>04</span>Visual Documentation &amp; Recaps</li>
         </ul>
         <div class="pr-card__foot">
-          <a class="pr-card__wa" href="/start/?lang=en&amp;service=event-content">Start Project Brief</a>
+          <a class="pr-card__wa" href="/start/?service=event-content">Start Project Brief</a>
         </div>
       </li>
 
@@ -770,7 +782,7 @@
           <li><span>04</span>Precision Motion &amp; UI Engineering</li>
         </ul>
         <div class="pr-card__foot">
-          <a class="pr-card__wa" href="/start/?lang=en&amp;service=web-design">Start Project Brief</a>
+          <a class="pr-card__wa" href="/start/?service=web-design">Start Project Brief</a>
         </div>
       </li>
 
@@ -787,7 +799,7 @@
           <li><span>04</span>Full API &amp; CRM Integrations</li>
         </ul>
         <div class="pr-card__foot">
-          <a class="pr-card__wa" href="/start/?lang=en&amp;service=custom-apps">Start Project Brief</a>
+          <a class="pr-card__wa" href="/start/?service=custom-apps">Start Project Brief</a>
         </div>
       </li>
 
@@ -804,7 +816,7 @@
           <li><span>04</span>Real-time Alerts &amp; Operations Reports</li>
         </ul>
         <div class="pr-card__foot">
-          <a class="pr-card__wa" href="/start/?lang=en&amp;service=ai-automations">Start Project Brief</a>
+          <a class="pr-card__wa" href="/start/?service=ai-automations">Start Project Brief</a>
         </div>
       </li>
 
@@ -821,7 +833,7 @@
           <li><span>04</span>CRM Sync &amp; Campaign Reporting</li>
         </ul>
         <div class="pr-card__foot">
-          <a class="pr-card__wa" href="/start/?lang=en&amp;service=b2b-brain">Start Project Brief</a>
+          <a class="pr-card__wa" href="/start/?service=b2b-brain">Start Project Brief</a>
         </div>
       </li>
     </ol>
@@ -838,35 +850,35 @@
     </header>
 
     <div class="pr-work-grid" data-pr-work-grid data-reveal>
-      <a class="pr-work-tile" href="/work/jisr-identity/?lang=en">
+      <a class="pr-work-tile" href="/work/jisr-identity/">
         <span class="pr-work-tile__img"><img src="/assets/work/img/jisr-id-01.webp" width="720" height="900" alt="JISR Flagship Identity" loading="lazy" decoding="async"></span>
         <span class="pr-work-tile__meta"><span class="pr-work-tile__name">JISR Identity</span><span class="pr-work-tile__tag mono">01</span></span>
       </a>
-      <a class="pr-work-tile" href="/work/watad-agro/?lang=en">
+      <a class="pr-work-tile" href="/work/watad-agro/">
         <span class="pr-work-tile__img"><img src="/assets/work/img/watad-agro-01.webp" width="720" height="900" alt="Watad Agro" loading="lazy" decoding="async"></span>
         <span class="pr-work-tile__meta"><span class="pr-work-tile__name">Watad Agro</span><span class="pr-work-tile__tag mono">02</span></span>
       </a>
-      <a class="pr-work-tile" href="/work/bag-app/?lang=en">
+      <a class="pr-work-tile" href="/work/bag-app/">
         <span class="pr-work-tile__img"><img src="/assets/work/img/bag-01.webp" width="720" height="900" alt="BAG Automotive App" loading="lazy" decoding="async"></span>
         <span class="pr-work-tile__meta"><span class="pr-work-tile__name">BAG App</span><span class="pr-work-tile__tag mono">03</span></span>
       </a>
-      <a class="pr-work-tile" href="/work/kaffa-saas/?lang=en">
+      <a class="pr-work-tile" href="/work/kaffa-saas/">
         <span class="pr-work-tile__img"><img src="/assets/work/img/kaffa-01.webp" width="720" height="900" alt="KAFFA Coffee OS" loading="lazy" decoding="async"></span>
         <span class="pr-work-tile__meta"><span class="pr-work-tile__name">KAFFA OS</span><span class="pr-work-tile__tag mono">04</span></span>
       </a>
-      <a class="pr-work-tile" href="/work/flyadeal/?lang=en">
+      <a class="pr-work-tile" href="/work/flyadeal/">
         <span class="pr-work-tile__img"><img src="/assets/work/img/flyadeal-05.webp" width="720" height="900" alt="Flyadeal Founding Day Campaign" loading="lazy" decoding="async"></span>
         <span class="pr-work-tile__meta"><span class="pr-work-tile__name">Flyadeal Founding Day</span><span class="pr-work-tile__tag mono">05</span></span>
       </a>
-      <a class="pr-work-tile" href="/work/sukkar/?lang=en">
+      <a class="pr-work-tile" href="/work/sukkar/">
         <span class="pr-work-tile__img"><img src="/assets/work/img/sukkar-cover.webp" width="720" height="900" alt="SUKKAR Brand Identity" loading="lazy" decoding="async"></span>
         <span class="pr-work-tile__meta"><span class="pr-work-tile__name">SUKKAR Identity</span><span class="pr-work-tile__tag mono">06</span></span>
       </a>
     </div>
 
     <div class="pr-work-strip mono" data-reveal>
-      <a class="pr-work-strip__link" href="/work/?lang=en"><span>Brand Identities &amp; Profiles</span><span>→</span></a>
-      <a class="pr-work-strip__link" href="/work/motion-design/?lang=en"><span>Motion Design &amp; Reels</span><span>→</span></a>
+      <a class="pr-work-strip__link" href="/work/"><span>Brand Identities &amp; Profiles</span><span>→</span></a>
+      <a class="pr-work-strip__link" href="/work/motion-design/"><span>Motion Design &amp; Reels</span><span>→</span></a>
     </div>
   </section>
 
@@ -969,12 +981,12 @@
       <article class="pr-cbox">
         <div>
           <p class="pr-cbox__label mono">04 · Full Portfolio</p>
-          <a class="pr-cbox__val" href="/work/?lang=en">JISR Creative Work</a>
+          <a class="pr-cbox__val" href="/work/">JISR Creative Work</a>
           <p class="pr-cbox__note">Explore JISR’s brand identities, campaigns, and motion case studies.</p>
         </div>
         <div class="pr-cbox__actions">
-          <a class="pr-cbtn" href="/work/?lang=en">Site Work</a>
-          <a class="pr-cbtn pr-cbtn--outline" href="/work/motion-design/?lang=en">Motion Design</a>
+          <a class="pr-cbtn" href="/work/">Site Work</a>
+          <a class="pr-cbtn pr-cbtn--outline" href="/work/motion-design/">Motion Design</a>
         </div>
       </article>
 
@@ -996,14 +1008,14 @@
           <p class="pr-cbox__note">Explore our full interactive homepage or launch your project brief directly.</p>
         </div>
         <div class="pr-cbox__actions">
-          <a class="pr-cbtn" href="/?lang=en">Full Website</a>
-          <a class="pr-cbtn pr-cbtn--outline" href="/start/?lang=en">Start a Project</a>
+          <a class="pr-cbtn" href="/">Full Website</a>
+          <a class="pr-cbtn pr-cbtn--outline" href="/start/">Start a Project</a>
         </div>
       </article>
     </div>
 
     <div class="contact__cta" data-reveal>
-      <a class="btn" href="/start/?lang=en" data-start><span>Start a project</span></a>
+      <a class="btn" href="/start/" data-start><span>Start a project</span></a>
     </div>
 
     <footer class="foot mono">
@@ -1034,6 +1046,17 @@
     h.dir = 'rtl';
     h.lang = 'ar';
   }
+  if (window.__jisrArPath) {
+    document.querySelectorAll('a[href^="/"]').forEach(function (a) {
+      var raw = a.getAttribute('href');
+      if (!raw || /^\/(ar|assets|favicon|projects\.data\.js)(\/|$)/i.test(raw)) return;
+      a.setAttribute('href', raw === '/' ? '/ar' : '/ar' + raw);
+    });
+  }
+  document.querySelectorAll('[data-lang-go]').forEach(function (el) {
+    var tgt = el.getAttribute('data-lang-go');
+    if (el.tagName === 'A' && tgt) el.setAttribute('href', tgt === 'ar' ? '/ar/profile/' : '/profile/');
+  });
   h.classList.remove('lang-swap');
 })();
 </script>

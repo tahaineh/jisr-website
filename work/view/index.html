@@ -39,8 +39,22 @@ document.documentElement.classList.add('js');
     var x=document.createElement('canvas').getContext('2d');x.font='100px sans-serif';var k=s.getBoundingClientRect().width/x.measureText('MMMMMMMMMM').width;s.remove();
     if(k>0.5&&k<4&&Math.abs(k-1)>0.02)h.style.setProperty('--tz',k.toFixed(4));
   }catch(e){}
-  try{ var q=new URLSearchParams(location.search).get('lang'); if(q&&L.indexOf(q)>=0){ l=q; localStorage.setItem('radez-lang',q); } }catch(e){}
-  if(!l||L.indexOf(l)<0){ try{ l=localStorage.getItem('radez-lang'); }catch(e){} }
+  var arPath=/^\/ar(\/|$)/i.test(location.pathname);
+  try{
+    var sp=new URLSearchParams(location.search),q=sp.get('lang');
+    if(q!==null){
+      sp.delete('lang');
+      var qs=sp.toString(),np=location.pathname;
+      if(!arPath&&q==='ar'){np='/ar'+(np.replace(/^\/ar(?=\/|$)/i,'')||'/');arPath=true;}
+      else if(arPath&&q==='en'){np=np.replace(/^\/ar(?=\/|$)/i,'')||'/';arPath=false;}
+      history.replaceState(history.state,'',np+(qs?'?'+qs:'')+location.hash);
+    }
+    if(arPath){l='ar';localStorage.setItem('radez-lang','ar');}
+    else if(q&&L.indexOf(q)>=0){l=q;localStorage.setItem('radez-lang',q);}
+  }catch(e){}
+  window.__jisrArPath=arPath;
+  if(arPath){try{var cn=document.querySelector('link[rel="canonical"]');if(cn)cn.href='https://jisrjo.com/ar/work/view/';}catch(e){}}
+  if(!l||L.indexOf(l)<0){try{l=localStorage.getItem('radez-lang')}catch(e){}}
   if(!l||L.indexOf(l)<0){
     try{
       var nav=(navigator.language||navigator.userLanguage||'').toLowerCase();
@@ -73,10 +87,10 @@ document.documentElement.classList.add('js');
       <div class="bar__menu" data-menu>
       <button type="button" class="bar__work" aria-expanded="false" aria-controls="bar-lavori" data-menu-work>Work<span class="bar__piu" aria-hidden="true"><i></i><i></i></span></button>
       <div class="bar__drop" id="bar-lavori"><ul><li><a href="/work/" aria-current="page">Brand Identities</a></li><li><a href="/work/motion-design/">Motion Design</a></li></ul></div></div>
-      <a href="/profile/?lang=en">Agency Profile</a>
+      <a href="/profile/">Agency Profile</a>
       <a href="/#contact">Contact</a>
-      <a class="bar__lavora" href="/start/?lang=en" data-start>Start a project</a>
-      <p class="bar__lang" role="group" aria-label="Language"><a class="gr" data-t="ENGLISH" href="?lang=en" lang="en" data-lang-go="en">ENGLISH</a><a class="gr" data-t="العربية" href="?lang=ar" lang="ar" data-lang-go="ar">العربية</a></p>
+      <a class="bar__lavora" href="/start/" data-start>Start a project</a>
+      <p class="bar__lang" role="group" aria-label="Language"><a class="gr" data-t="ENGLISH" href="/work/view/" lang="en" data-lang-go="en">ENGLISH</a><a class="gr" data-t="العربية" href="/ar/work/view/" lang="ar" data-lang-go="ar">العربية</a></p>
     </nav>
   </div>
 </header>
@@ -93,9 +107,9 @@ document.documentElement.classList.add('js');
   if(!proj) return;
   if(lang === 'ar') {
     var cBtn = document.getElementById('vw-close'); if(cBtn) cBtn.textContent = 'إغلاق';
-    location.replace(proj.customUrl + '?lang=ar');
+    location.replace((window.__jisrArPath && proj.customUrl.charAt(0)==='/' && !/^\/ar(\/|$)/i.test(proj.customUrl)) ? '/ar' + proj.customUrl : proj.customUrl);
   } else {
-    location.replace(proj.customUrl + '?lang=en');
+    location.replace(proj.customUrl);
   }
 })();
 </script>

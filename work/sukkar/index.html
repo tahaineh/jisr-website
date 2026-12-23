@@ -7,8 +7,8 @@
 <meta name="description" content="A gallery-inspired Egyptian bakery identity treating every pastry as museum-worthy fine art. Built in deep burgundy and cream with ornate gilded frames, packaging, velvet gift boxes, custom Playfair + Alexandria typography, an interactive “Gallery Heist” storytelling narrative, digital web vault UI, and three motion pieces.">
 <meta name="keywords" content="SUKKAR Brand Identity, JISR, JISR Jordan, شركة جسر, جسر للإعلانات, دراسة حالة">
 <link rel="canonical" href="https://jisrjo.com/work/sukkar/">
-<link rel="alternate" hreflang="ar" href="https://jisrjo.com/work/sukkar/?lang=ar">
-<link rel="alternate" hreflang="en" href="https://jisrjo.com/work/sukkar/?lang=en">
+<link rel="alternate" hreflang="ar" href="https://jisrjo.com/ar/work/sukkar/">
+<link rel="alternate" hreflang="en" href="https://jisrjo.com/work/sukkar/">
 <link rel="alternate" hreflang="x-default" href="https://jisrjo.com/work/sukkar/">
 <meta name="theme-color" content="#04223a">
 <link rel="icon" href="/favicon.ico" sizes="any">
@@ -44,8 +44,22 @@ document.documentElement.classList.add('js');
     var x=document.createElement('canvas').getContext('2d');x.font='100px sans-serif';var k=s.getBoundingClientRect().width/x.measureText('MMMMMMMMMM').width;s.remove();
     if(k>0.5&&k<4&&Math.abs(k-1)>0.02)h.style.setProperty('--tz',k.toFixed(4));
   }catch(e){}
-  try{ var q=new URLSearchParams(location.search).get('lang'); if(q&&L.indexOf(q)>=0){ l=q; localStorage.setItem('radez-lang',q); } }catch(e){}
-  if(!l||L.indexOf(l)<0){ try{ l=localStorage.getItem('radez-lang'); }catch(e){} }
+  var arPath=/^\/ar(\/|$)/i.test(location.pathname);
+  try{
+    var sp=new URLSearchParams(location.search),q=sp.get('lang');
+    if(q!==null){
+      sp.delete('lang');
+      var qs=sp.toString(),np=location.pathname;
+      if(!arPath&&q==='ar'){np='/ar'+(np.replace(/^\/ar(?=\/|$)/i,'')||'/');arPath=true;}
+      else if(arPath&&q==='en'){np=np.replace(/^\/ar(?=\/|$)/i,'')||'/';arPath=false;}
+      history.replaceState(history.state,'',np+(qs?'?'+qs:'')+location.hash);
+    }
+    if(arPath){l='ar';localStorage.setItem('radez-lang','ar');}
+    else if(q&&L.indexOf(q)>=0){l=q;localStorage.setItem('radez-lang',q);}
+  }catch(e){}
+  window.__jisrArPath=arPath;
+  if(arPath){try{var cn=document.querySelector('link[rel="canonical"]');if(cn)cn.href='https://jisrjo.com/ar/work/sukkar/';}catch(e){}}
+  if(!l||L.indexOf(l)<0){try{l=localStorage.getItem('radez-lang')}catch(e){}}
   if(!l||L.indexOf(l)<0){
     try{
       var nav=(navigator.language||navigator.userLanguage||'').toLowerCase();
@@ -79,10 +93,10 @@ document.documentElement.classList.add('js');
       <div class="bar__menu" data-menu>
       <button type="button" class="bar__work" aria-expanded="false" aria-controls="bar-lavori" data-menu-work>Work<span class="bar__piu" aria-hidden="true"><i></i><i></i></span></button>
       <div class="bar__drop" id="bar-lavori"><ul><li><a href="/work/" aria-current="page">Brand Identities</a></li><li><a href="/work/motion-design/">Motion Design</a></li></ul></div></div>
-      <a href="/profile/?lang=en">Agency Profile</a>
+      <a href="/profile/">Agency Profile</a>
       <a href="/#contact">Contact</a>
-      <a class="bar__lavora" href="/start/?lang=en" data-start>Start a project</a>
-      <p class="bar__lang" role="group" aria-label="Language"><a class="gr" data-t="ENGLISH" href="?lang=en" lang="en" data-lang-go="en">ENGLISH</a><a class="gr" data-t="العربية" href="?lang=ar" lang="ar" data-lang-go="ar">العربية</a></p>
+      <a class="bar__lavora" href="/start/" data-start>Start a project</a>
+      <p class="bar__lang" role="group" aria-label="Language"><a class="gr" data-t="ENGLISH" href="/work/sukkar/" lang="en" data-lang-go="en">ENGLISH</a><a class="gr" data-t="العربية" href="/ar/work/sukkar/" lang="ar" data-lang-go="ar">العربية</a></p>
     </nav>
   </div>
 </header>
@@ -916,12 +930,12 @@ document.documentElement.classList.add('js');
     </div>
     <section class="bp-next" aria-labelledby="bp-next-h-ar">
       <h2 class="bp-next__h mono" id="bp-next-h-ar">مشاريع أخرى</h2>
-      <ul class="bp-next__row"><li><a class="bp-next__card" href="/work/eyoun/?lang=ar"><span class="bp-next__img"><img src="/assets/work/img/eyoun-cover.webp" width="720" height="900" alt="عيون — تطبيق ومتجر النظارات" loading="lazy" decoding="async"></span><span class="bp-next__lab mono"><span>01</span> عيون — تطبيق ومتجر النظارات</span></a></li><li><a class="bp-next__card" href="/work/tasko/?lang=ar"><span class="bp-next__img"><img src="/assets/work/img/tasko-cover.webp" width="720" height="900" alt="تاسكو — منصة الصيانة المنزلية" loading="lazy" decoding="async"></span><span class="bp-next__lab mono"><span>02</span> تاسكو — منصة الصيانة المنزلية</span></a></li><li><a class="bp-next__card" href="/work/qamar/?lang=ar"><span class="bp-next__img"><img src="/assets/work/img/qamar-copertina-720.webp" width="720" height="900" alt="قمر الدين (Quartier)" loading="lazy" decoding="async"></span><span class="bp-next__lab mono"><span>03</span> قمر الدين (Quartier)</span></a></li><li><a class="bp-next__card" href="/work/nasj/?lang=ar"><span class="bp-next__img"><img src="/assets/work/img/nasj-coming-soon.webp" width="720" height="900" alt="نسج كوتور (FORMA)" loading="lazy" decoding="async"></span><span class="bp-next__lab mono"><span>04</span> نسج كوتور (FORMA)</span></a></li></ul>
+      <ul class="bp-next__row"><li><a class="bp-next__card" href="/work/eyoun/"><span class="bp-next__img"><img src="/assets/work/img/eyoun-cover.webp" width="720" height="900" alt="عيون — تطبيق ومتجر النظارات" loading="lazy" decoding="async"></span><span class="bp-next__lab mono"><span>01</span> عيون — تطبيق ومتجر النظارات</span></a></li><li><a class="bp-next__card" href="/work/tasko/"><span class="bp-next__img"><img src="/assets/work/img/tasko-cover.webp" width="720" height="900" alt="تاسكو — منصة الصيانة المنزلية" loading="lazy" decoding="async"></span><span class="bp-next__lab mono"><span>02</span> تاسكو — منصة الصيانة المنزلية</span></a></li><li><a class="bp-next__card" href="/work/qamar/"><span class="bp-next__img"><img src="/assets/work/img/qamar-copertina-720.webp" width="720" height="900" alt="قمر الدين (Quartier)" loading="lazy" decoding="async"></span><span class="bp-next__lab mono"><span>03</span> قمر الدين (Quartier)</span></a></li><li><a class="bp-next__card" href="/work/nasj/"><span class="bp-next__img"><img src="/assets/work/img/nasj-coming-soon.webp" width="720" height="900" alt="نسج كوتور (FORMA)" loading="lazy" decoding="async"></span><span class="bp-next__lab mono"><span>04</span> نسج كوتور (FORMA)</span></a></li></ul>
     </section>
   </article>
   <footer class="wk-coda">
-    <a class="btn" href="/start/?lang=ar" data-start><span>ابدأ مشروعك</span></a>
-    <p class="wk-coda__links mono"><a class="gr" href="/work/?lang=ar" data-t="جميع الأعمال">جميع الأعمال</a><a class="gr" href="https://wa.me/962788088024" target="_blank" rel="noopener" data-wa data-t="واتساب">واتساب</a></p>
+    <a class="btn" href="/start/" data-start><span>ابدأ مشروعك</span></a>
+    <p class="wk-coda__links mono"><a class="gr" href="/work/" data-t="جميع الأعمال">جميع الأعمال</a><a class="gr" href="https://wa.me/962788088024" target="_blank" rel="noopener" data-wa data-t="واتساب">واتساب</a></p>
   </footer>
 </template>
 
@@ -940,20 +954,33 @@ document.documentElement.classList.add('js');
     var t = document.querySelector('template[data-lang="ar"]'), s = document.querySelector('[data-wk]');
     if(t && s){ s.innerHTML = t.innerHTML; }
     if(navEl){
-      navEl.innerHTML = '<a href="/?lang=ar#vision">رؤيتنا ومنجزاتنا</a><a href="/?lang=ar#disciplines">ماذا نقدم</a><a href="/?lang=ar#methodology">منهجية عملنا</a><div class="bar__menu" data-menu><button type="button" class="bar__work" aria-expanded="false" aria-controls="bar-lavori" data-menu-work>معرض المشاريع<span class="bar__piu" aria-hidden="true"><i></i><i></i></span></button><div class="bar__drop" id="bar-lavori"><ul><li><a href="/work/?lang=ar">الهويات التجارية</a></li><li><a href="/work/motion-design/?lang=ar">تصميم الحركة</a></li></ul></div></div><a href="/profile/?lang=ar">الملف التعريفي</a><a href="/?lang=ar#contact">تواصل معنا</a><a class="bar__lavora" href="/start/?lang=ar" data-start>ابدأ مشروعك معنا</a><p class="bar__lang" role="group" aria-label="اللغة"><a class="gr" data-t="ENGLISH" href="?lang=en" lang="en" data-lang-go="en">ENGLISH</a><a class="gr" data-t="العربية" href="?lang=ar" lang="ar" aria-current="page" data-lang-go="ar">العربية</a></p>';
+      navEl.innerHTML = '<a href="/#vision">رؤيتنا ومنجزاتنا</a><a href="/#disciplines">ماذا نقدم</a><a href="/#methodology">منهجية عملنا</a><div class="bar__menu" data-menu><button type="button" class="bar__work" aria-expanded="false" aria-controls="bar-lavori" data-menu-work>معرض المشاريع<span class="bar__piu" aria-hidden="true"><i></i><i></i></span></button><div class="bar__drop" id="bar-lavori"><ul><li><a href="/work/">الهويات التجارية</a></li><li><a href="/work/motion-design/">تصميم الحركة</a></li></ul></div></div><a href="/profile/">الملف التعريفي</a><a href="/#contact">تواصل معنا</a><a class="bar__lavora" href="/start/" data-start>ابدأ مشروعك معنا</a><p class="bar__lang" role="group" aria-label="اللغة"><a class="gr" data-t="ENGLISH" href="/work/sukkar/" lang="en" data-lang-go="en">ENGLISH</a><a class="gr" data-t="العربية" href="/ar/work/sukkar/" lang="ar" aria-current="page" data-lang-go="ar">العربية</a></p>';
     }
     var xBtn = document.querySelector('[data-wk-x] .wk-x__t');
     if(xBtn) xBtn.textContent = "إغلاق";
     document.querySelector('.skip')&&(document.querySelector('.skip').textContent='تخطي إلى المحتوى');
-    var hm=document.querySelector('.bar__name'); if(hm){hm.setAttribute('href','/?lang=ar');hm.setAttribute('aria-label','وكالة جسر');}
+    var hm=document.querySelector('.bar__name'); if(hm){hm.setAttribute('href','/');hm.setAttribute('aria-label','وكالة جسر');}
     var sn=document.querySelector('.bar__sound'); if(sn){sn.setAttribute('data-on','كتم الصوت');sn.setAttribute('data-off','تشغيل الصوت');sn.dataset.soundLocalized='1';}
     var snt=document.querySelector('.bar__sound-t'); if(snt) snt.textContent='تشغيل الصوت';
     var bg=document.querySelector('.bar__burger'); if(bg){bg.setAttribute('aria-label','القائمة');bg.setAttribute('data-open','القائمة');bg.setAttribute('data-close','إغلاق القائمة');}
-    var wx=document.querySelector('[data-wk-x]'); if(wx&&wx.getAttribute('href')==='/') wx.setAttribute('href','/?lang=ar'); if(wx&&wx.getAttribute('href')==='/work/') wx.setAttribute('href','/work/?lang=ar');
+    var wx=document.querySelector('[data-wk-x]'); // wk-x clean href handled below
     var lbP=document.querySelector('[data-lb-go="-1"]'), lbN=document.querySelector('[data-lb-go="1"]'); if(lbP)lbP.setAttribute('aria-label','السابق'); if(lbN)lbN.setAttribute('aria-label','التالي');
     var lbX = document.querySelector('[data-lb-x]');
     if(lbX) lbX.textContent = 'إغلاق';
   }
+  if (window.__jisrArPath) {
+    document.querySelectorAll('a[href^="/"]').forEach(function(a){
+      var raw = a.getAttribute('href');
+      if (!raw || /^\/(ar|assets|favicon|projects\.data\.js)(\/|$)/i.test(raw)) return;
+      a.setAttribute('href', raw === '/' ? '/ar' : '/ar' + raw);
+    });
+  }
+  document.querySelectorAll('[data-lang-go]').forEach(function(a){
+    var tgt = a.getAttribute('data-lang-go');
+    if (!tgt) return;
+    var cleanP = location.pathname.replace(/^\/ar(?=\/|$)/i, '') || '/';
+    a.setAttribute('href', tgt === 'ar' ? (cleanP === '/' ? '/ar' : '/ar' + cleanP) : cleanP);
+  });
   document.addEventListener('click', function(e){
     var a = e.target.closest('[data-lang-go]');
     if(!a) return;
@@ -961,7 +988,9 @@ document.documentElement.classList.add('js');
     var target = a.getAttribute('data-lang-go');
     try{ localStorage.setItem('radez-lang', target); }catch(err){}
     var u = new URL(location.href);
-    u.searchParams.set('lang', target);
+    u.searchParams.delete('lang');
+    var p = u.pathname.replace(/^\/ar(?=\/|$)/i, '') || '/';
+    u.pathname = (target === 'ar') ? (p === '/' ? '/ar' : '/ar' + p) : p;
     location.href = u.toString();
   });
 })();
