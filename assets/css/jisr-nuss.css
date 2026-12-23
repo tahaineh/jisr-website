@@ -40,7 +40,7 @@
   top: 0;
   height: calc(100 * var(--svh, 1vh));
   min-height: 540px;
-  padding: calc(74px + env(safe-area-inset-top, 0px)) var(--M, clamp(20px, 5vw, 72px)) calc(32px + env(safe-area-inset-bottom, 0px));
+  padding: calc(74px + env(safe-area-inset-top, 0px)) var(--M, clamp(20px, 5vw, 72px)) calc(58px + env(safe-area-inset-bottom, 0px));
   box-sizing: border-box;
   display: grid;
   grid-template-rows: auto 1fr auto;
@@ -298,7 +298,7 @@
 .jn-h2 .b { font-weight: 700; }
 
 [dir="rtl"] .jn-h2 {
-  font-family: var(--font-arabic, "IBM Plex Sans Arabic"), sans-serif !important;
+  font-family: var(--font-ar-display, "Amiri"), serif !important;
   letter-spacing: 0 !important;
   line-height: 1.28;
 }
@@ -312,7 +312,7 @@
 }
 
 [dir="rtl"] .jn-lead-c {
-  font-family: var(--font-arabic, "IBM Plex Sans Arabic"), sans-serif !important;
+  font-family: var(--font-ar-editorial, "Noto Naskh Arabic"), serif !important;
 }
 
 .jn-metrics-kinetic {
@@ -413,7 +413,7 @@
 }
 
 [dir="rtl"] .jn-drum-hero {
-  font-family: var(--font-arabic, "IBM Plex Sans Arabic"), sans-serif !important;
+  font-family: var(--font-ar-display, "Amiri"), serif !important;
   letter-spacing: 0 !important;
 }
 
@@ -530,7 +530,7 @@ html.js[dir="rtl"] .drum__lab--tl {
 }
 
 [dir="rtl"] .jn-mstep__title {
-  font-family: var(--font-arabic, "IBM Plex Sans Arabic"), sans-serif !important;
+  font-family: var(--font-ar-display, "Amiri"), serif !important;
   letter-spacing: 0 !important;
 }
 
@@ -699,9 +699,12 @@ html[dir="rtl"] .chi__label {
   opacity: 0.9;
 }
 
-html[dir="rtl"] .contact__motto,
+html[dir="rtl"] .contact__motto {
+  font-family: var(--font-ar-editorial, "Noto Naskh Arabic"), serif !important;
+  letter-spacing: 0 !important;
+}
 html[dir="rtl"] .contact__label {
-  font-family: var(--font-arabic, "IBM Plex Sans Arabic"), sans-serif !important;
+  font-family: var(--font-ar-body, "Tajawal"), sans-serif !important;
   letter-spacing: 0 !important;
 }
 
@@ -962,7 +965,7 @@ html:not([dir="rtl"]) .bar.is-open .bar__nav > * {
 }
 
 html[dir="rtl"] .jn-scroll-cue {
-  font-family: var(--font-arabic, "IBM Plex Sans Arabic"), sans-serif;
+  font-family: var(--font-ar-body, "Tajawal"), sans-serif;
   letter-spacing: 0;
   font-size: 12.5px;
 }
@@ -1016,7 +1019,7 @@ html[dir="rtl"] .jn-scroll-cue {
 }
 
 html[dir="rtl"] .jn-drum-hint {
-  font-family: var(--font-arabic, "IBM Plex Sans Arabic"), sans-serif;
+  font-family: var(--font-ar-body, "Tajawal"), sans-serif;
   letter-spacing: 0;
   font-size: 12px;
 }
@@ -1069,7 +1072,7 @@ html.jn-has-sub-bottom .jn-dock {
 }
 
 html[dir="rtl"] .jn-dock__btn {
-  font-family: var(--font-arabic, "IBM Plex Sans Arabic"), sans-serif;
+  font-family: var(--font-ar-body, "Tajawal"), sans-serif;
   letter-spacing: 0;
   font-size: 12.5px;
 }
@@ -1123,7 +1126,7 @@ html[dir="rtl"] .jn-dock__btn {
 
 html[dir="rtl"] .jn-guide {
   transform-origin: bottom left;
-  font-family: var(--font-arabic, "IBM Plex Sans Arabic"), sans-serif;
+  font-family: var(--font-ar-body, "Tajawal"), sans-serif;
 }
 
 .jn-guide.is-rendered {
