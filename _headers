@@ -1,0 +1,16 @@
+/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: SAMEORIGIN
+  Referrer-Policy: strict-origin-when-cross-origin
+
+/assets/*
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
+
+/*.html
+  Cache-Control: public, max-age=0, must-revalidate
+
+/projects.data.js
+  Cache-Control: public, max-age=300, must-revalidate
+
+/manage-projects.html
+  X-Robots-Tag: noindex, nofollow

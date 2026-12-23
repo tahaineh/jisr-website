@@ -1,0 +1,557 @@
+@import url('arabic-font.css');
+
+/* Global Responsive & Overflow Protection */
+body {
+  max-width: 100vw;
+  overflow-x: clip;
+}
+/* ========================================================
+   JISR Agency - Complete RTL & Arabic Typography Engine
+   Font: IBM Plex Sans Arabic (Self-hosted 100% Offline WOFF2/TTF)
+   ======================================================== */
+
+
+
+:root {
+  --font-arabic: 'IBM Plex Sans Arabic', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+html[dir="rtl"],
+html[lang="ar"],
+body[dir="rtl"] {
+  direction: rtl;
+  text-align: right;
+  font-family: var(--font-arabic);
+  letter-spacing: 0 !important;
+  word-spacing: normal;
+}
+
+/* Typography Hierarchy in RTL */
+html[dir="rtl"] .mono,
+html[dir="rtl"] .gate__go .mono,
+html[dir="rtl"] .dp__fly,
+html[dir="rtl"] .drum__t,
+html[dir="rtl"] .drum__link,
+html[dir="rtl"] .dc__does,
+html[dir="rtl"] [data-corner],
+html[dir="rtl"] .bar__sub,
+html[dir="rtl"] .intro__num,
+html[dir="rtl"] .drum__lab,
+html[dir="rtl"] .roles__count,
+html[dir="rtl"] .contact__motto,
+html[dir="rtl"] .foot,
+html[dir="rtl"] .skip,
+html[dir="rtl"] .gl__count,
+html[dir="rtl"] .gl__lab,
+html[dir="rtl"] .dp__by,
+html[dir="rtl"] .dc__meta {
+  font-family: var(--font-arabic), var(--font-mono), monospace !important;
+  letter-spacing: 0 !important;
+}
+
+html[dir="rtl"] h1,
+html[dir="rtl"] h2,
+html[dir="rtl"] h3,
+html[dir="rtl"] .chi__name,
+html[dir="rtl"] .chi__label,
+html[dir="rtl"] .gl__h,
+html[dir="rtl"] .dp__title,
+html[dir="rtl"] .contact__name,
+html[dir="rtl"] .bar__nav > a,
+html[dir="rtl"] .bar__work,
+html[dir="rtl"] .dc__text,
+html[dir="rtl"] .roles__ln,
+html[dir="rtl"] .btn {
+  font-family: var(--font-arabic) !important;
+  letter-spacing: 0 !important;
+}
+
+/* Top Bar in RTL */
+html[dir="rtl"] .bar {
+  direction: rtl;
+}
+
+html[dir="rtl"] .bar__name { text-align: right; display: flex; align-items: center; }
+
+html[dir="rtl"] .bar__tools {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 14px;
+}
+
+/* Nav Drawer in RTL */
+html[dir="rtl"] .bar__nav {
+  right: auto !important;
+  left: 0 !important;
+  border-left: none !important;
+  border-right: 1px solid color-mix(in srgb, var(--color-carta) 14%, transparent) !important;
+  transform: translateX(-100%) !important;
+  text-align: right !important;
+  padding: calc(140px + env(safe-area-inset-top, 0px)) clamp(40px, 3.4vw, 56px) calc(28px + env(safe-area-inset-bottom, 0px)) var(--M) !important;
+}
+
+html[dir="rtl"] .bar.is-open .bar__nav {
+  transform: none !important;
+  visibility: visible !important;
+}
+
+html[dir="rtl"] .bar__nav > * {
+  transform: translateX(-24px);
+  text-align: right;
+}
+
+html[dir="rtl"] .bar.is-open .bar__nav > * {
+  transform: none !important;
+}
+
+html[dir="rtl"] .bar__nav > a,
+html[dir="rtl"] .bar__work {
+  text-align: right !important;
+  direction: rtl;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+html[dir="rtl"] .bar__drop {
+  text-align: right !important;
+}
+
+html[dir="rtl"] .bar__sub {
+  text-align: right !important;
+  display: flex;
+  gap: 16px;
+}
+
+/* Intro Gate in RTL */
+html[dir="rtl"] .intro__c--tl {
+  top: calc(28px + env(safe-area-inset-top, 0px)) !important;
+  right: var(--M) !important;
+  left: auto !important;
+  text-align: right !important;
+}
+
+html[dir="rtl"] .intro__c--tr {
+  top: calc(28px + env(safe-area-inset-top, 0px)) !important;
+  left: var(--M) !important;
+  right: auto !important;
+  text-align: left !important;
+}
+
+html[dir="rtl"] .intro__c--bl {
+  bottom: calc(28px + env(safe-area-inset-bottom, 0px)) !important;
+  right: var(--M) !important;
+  left: auto !important;
+  text-align: right !important;
+}
+
+html[dir="rtl"] .intro__c--br {
+  bottom: calc(28px + env(safe-area-inset-bottom, 0px)) !important;
+  left: var(--M) !important;
+  right: auto !important;
+  text-align: left !important;
+}
+
+/* Hero Section */
+html[dir="rtl"] .chi__stage {
+  direction: rtl;
+}
+
+html[dir="rtl"] .sil {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: min(62vw, 680px);
+  aspect-ratio: 1024 / 298;
+  height: auto;
+  transform: translate(-50%, 18%);
+  pointer-events: none;
+}
+
+html[dir="rtl"] .chi__im {
+  direction: rtl;
+  text-align: center;
+  font-family: var(--font-arabic) !important;
+}
+
+/* Contact Section */
+html[dir="rtl"] .contact {
+  direction: rtl;
+}
+
+html[dir="rtl"] .contact__motto {
+  text-align: center;
+  line-height: 1.55;
+  font-family: var(--font-arabic) !important;
+}
+
+html[dir="rtl"] .contact__name {
+  direction: rtl;
+  display: inline-block;
+  text-align: center;
+}
+
+html[dir="rtl"] .contact__label {
+  text-align: center;
+  font-family: var(--font-arabic) !important;
+}
+
+html[dir="rtl"] .contact__links {
+  direction: rtl;
+  display: flex;
+  justify-content: center;
+  gap: 12px 34px;
+}
+
+html[dir="rtl"] .foot {
+  direction: rtl;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+html[dir="rtl"] .foot a {
+  direction: rtl;
+}
+
+/* Language buttons styling */
+.bar__lang button {
+  font-size: calc(13px / var(--tz, 1));
+  cursor: pointer;
+  padding: 4px 6px;
+}
+
+.bar__lang button[data-lang-set="ar"] {
+  font-family: var(--font-arabic) !important;
+  font-weight: 500;
+}
+
+html[dir="rtl"] .bar__logo {
+  display: inline-block;
+  height: 24px;
+  aspect-ratio: 1024 / 298;
+  background-color: currentColor;
+  -webkit-mask: url(../img/sagoma.webp) center / contain no-repeat;
+  mask: url(../img/sagoma.webp) center / contain no-repeat;
+  vertical-align: middle;
+}
+@media (max-width: 768px) {
+  html[dir="rtl"] .bar__logo {
+    height: 19px;
+  }
+}
+
+
+/* ========================================================
+   Mobile & Touchscreen Enhancements (Smartphones 320px - 768px)
+   ======================================================== */
+@media (max-width: 768px) {
+  html[dir="rtl"] {
+    --M: clamp(16px, 5vw, 24px);
+  }
+
+  html[dir="rtl"] .chi__name {
+    font-size: clamp(38px, 9.5vw, 64px) !important;
+    line-height: 1.15;
+  }
+
+  html[dir="rtl"] .chi__label {
+    font-size: 13px !important;
+    margin-top: 6px;
+  }
+
+  html[dir="rtl"] .roles {
+    margin-top: 18px;
+  }
+
+  html[dir="rtl"] .roles__ln {
+    font-size: clamp(20px, 5.2vw, 28px) !important;
+  }
+
+  html[dir="rtl"] .sil {
+    width: min(88vw, 440px) !important;
+    bottom: 0 !important;
+    transform: translate(-50%, 18%) !important;
+  }
+
+  html[dir="rtl"] .bar {
+    padding-top: calc(16px + env(safe-area-inset-top, 0px)) !important;
+  }
+
+  html[dir="rtl"] .bar__logo {
+    height: 20px !important;
+  }
+
+  html[dir="rtl"] .bar__nav {
+    width: 100% !important;
+    padding: calc(90px + env(safe-area-inset-top, 0px)) var(--M) calc(24px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+
+  html[dir="rtl"] .bar__nav > a,
+  html[dir="rtl"] .bar__work {
+    font-size: 18px !important; line-height: 1.45 !important;
+    padding: 14px 0 !important;
+  }
+
+  html[dir="rtl"] .gl__h {
+    font-size: clamp(28px, 7vw, 42px) !important;
+  }
+
+  html[dir="rtl"] .contact__motto {
+    font-size: clamp(24px, 6.2vw, 36px) !important;
+    padding: 0 var(--M);
+  }
+
+  html[dir="rtl"] .contact__links {
+    flex-direction: column;
+    align-items: center;
+    gap: 14px !important;
+  }
+
+  html[dir="rtl"] .foot {
+    flex-direction: column;
+    gap: 12px;
+    text-align: center;
+    padding-bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+/* ========================================================
+   Start Questionnaire (.st) in RTL
+   ======================================================== */
+html[dir="rtl"] .st {
+  direction: rtl;
+  text-align: right;
+  font-family: var(--font-arabic) !important;
+}
+
+html[dir="rtl"] .st__barra i {
+  transform-origin: 100% 50% !important;
+}
+
+html[dir="rtl"] .st__back {
+  flex-direction: row-reverse;
+}
+
+html[dir="rtl"] .st__back:hover .st__freccia {
+  transform: translate(4px) !important;
+}
+
+html[dir="rtl"] .st__back + .st__label {
+  padding-left: 0 !important;
+  padding-right: 22px !important;
+  border-left: none !important;
+  border-right: 1px solid var(--rule) !important;
+}
+
+html[dir="rtl"] .st__q,
+html[dir="rtl"] .st__sub,
+html[dir="rtl"] .st__label {
+  text-align: right !important;
+  font-family: var(--font-arabic) !important;
+}
+
+html[dir="rtl"] .st__opt {
+  text-align: right !important;
+  flex-direction: row !important;
+  justify-content: flex-start !important;
+}
+
+html[dir="rtl"] .st__service-badge {
+  font-family: var(--font-arabic) !important;
+  letter-spacing: 0 !important;
+}
+
+html[dir="rtl"] .st__x {
+  margin-right: 0 !important;
+  margin-left: -8px !important;
+}
+
+html[dir="rtl"] .st__dopo .btn {
+  font-family: var(--font-arabic) !important;
+  letter-spacing: 0 !important;
+}
+
+html[dir="rtl"] .st__opt-l,
+html[dir="rtl"] .st__opt-h {
+  text-align: right !important;
+  font-family: var(--font-arabic) !important;
+}
+
+html[dir="rtl"] .st__fields,
+html[dir="rtl"] .st__field,
+html[dir="rtl"] .st__input {
+  text-align: right !important;
+  direction: rtl;
+  font-family: var(--font-arabic) !important;
+}
+
+html[dir="rtl"] .st__check {
+  left: auto !important;
+  right: 0 !important;
+}
+
+/* ========================================================
+   Work & Portfolio Pages (.wk, .sz) in RTL
+   ======================================================== */
+html[dir="rtl"] .wk-main,
+html[dir="rtl"] .wk-head,
+html[dir="rtl"] .wk-lead,
+html[dir="rtl"] .wk-proj {
+  direction: rtl;
+  text-align: right;
+  font-family: var(--font-arabic) !important;
+}
+
+html[dir="rtl"] .wk-chips {
+  flex-direction: row;
+  justify-content: flex-start;
+}
+
+html[dir="rtl"] .wk-card {
+  text-align: right !important;
+}
+
+html[dir="rtl"] .wk-card__id {
+  flex-direction: row-reverse;
+  justify-content: space-between;
+}
+
+html[dir="rtl"] .wk-card__t,
+html[dir="rtl"] .wk-sub,
+html[dir="rtl"] .wk-name,
+html[dir="rtl"] .wk-eyebrow {
+  text-align: right !important;
+  font-family: var(--font-arabic) !important;
+}
+
+html[dir="rtl"] .sz-dida {
+  text-align: right !important;
+  font-family: var(--font-arabic) !important;
+}
+
+/* Brand Project Case Studies (.bp) in RTL */
+html[dir="rtl"] .bp,
+html[dir="rtl"] .bp-head,
+html[dir="rtl"] .bp-meta,
+html[dir="rtl"] .bp-lead {
+  direction: rtl;
+  text-align: right !important;
+  font-family: var(--font-arabic) !important;
+}
+
+html[dir="rtl"] .bp-meta ul {
+  padding-left: 0 !important;
+  padding-right: 1.1em !important;
+}
+
+
+
+
+/* RTL Arabic Font for .btn + directional helpers */
+html[dir="rtl"] .btn {
+  font-family: var(--font-arabic) !important;
+  font-weight: 600 !important;
+  letter-spacing: 0 !important;
+}
+
+html[dir="rtl"] .nowrap {
+  direction: ltr;
+  unicode-bidi: isolate;
+  display: inline-block;
+}
+
+html[dir="rtl"] .guides__labels {
+  direction: ltr;
+}
+
+/* Arrow flips in drum */
+html[dir="rtl"] .drum__go {
+  transform: scaleX(-1) !important;
+}
+
+/* Bar Tools spacing in RTL */
+html[dir="rtl"] .bar__tools {
+  margin-right: 0 !important;
+  margin-left: -11px !important;
+}
+
+/* Hide floor silhouette logo completely in RTL */
+html[dir="rtl"] .sil, .sil { display: none !important; }
+
+
+/* Gate CTA in Arabic (clean architectural typography) */
+html[dir="rtl"] .gate__go {
+  padding: 15px 34px;
+}
+html[dir="rtl"] .gate__go .mono {
+  font-family: var(--font-arabic), sans-serif !important;
+  font-size: calc((15px) / var(--tz, 1)) !important;
+  font-weight: 500 !important;
+  letter-spacing: 0 !important;
+}
+
+/* Fix Hero & Roles Arabic line-height and prevent descender dots clipping */
+html[dir="rtl"] .chi__name {
+  line-height: 1.18;
+  letter-spacing: 0 !important;
+}
+html[dir="rtl"] .nm {
+  letter-spacing: 0 !important;
+}
+html[dir="rtl"] .roles__win {
+  height: calc(var(--rs, 120px) * 1.52) !important;
+  margin-top: calc(var(--rs, 120px) * -.76) !important;
+}
+html[dir="rtl"] .roles__ln {
+  line-height: 1.5 !important;
+  letter-spacing: 0 !important;
+}
+html[dir="rtl"] .roles__ln .a,
+html[dir="rtl"] .roles__ln .b,
+html[dir="rtl"] .roles__ln .im2,
+html[dir="rtl"] .roles__ln .y {
+  letter-spacing: 0 !important;
+  line-height: 1.5 !important;
+}
+html[dir="rtl"] [data-role-n],
+html[dir="rtl"] [data-drum-n],
+html[dir="rtl"] .dp__count {
+  direction: ltr;
+  unicode-bidi: isolate;
+  display: inline-block;
+}
+
+/* Nav dropdown legibility in RTL — harmonized cleanly to English burger menu proportions */
+html[dir="rtl"] .bar__drop a {
+  font-size: calc((13.5px) / var(--tz, 1)) !important;
+  line-height: 1.45;
+  padding: 9px 0 !important;
+}
+html[dir="rtl"] .bar__nav > a,
+html[dir="rtl"] .bar__work {
+  font-size: clamp(18px, 1.45vw, 22px) !important;
+  line-height: 1.4;
+  letter-spacing: 0 !important;
+}
+
+/* Language buttons clear active/inactive indicator */
+.bar__lang button,
+.bar__lang a {
+  opacity: 0.58;
+  transition: opacity .25s ease, color .25s ease;
+}
+.bar__lang button[aria-current],
+.bar__lang a[aria-current],
+.bar__lang button:hover,
+.bar__lang a:hover {
+  opacity: 1;
+  font-weight: 600;
+}
+.bar__lang button[aria-current],
+.bar__lang a[aria-current] {
+  box-shadow: inset 0 -2px 0 var(--color-accent-72, #00b4d8);
+}
+
+html[dir="rtl"] .wk-lb__nav { direction: ltr; }

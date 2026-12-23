@@ -1,0 +1,63 @@
+/**
+ * JISR Agency Design Tokens - Modern Tech Marine Palette
+ * Primary: #04223a (JISR Logo Navy)
+ * Accent:  #00b4d8 (Electric Cyan)
+ * Canvas:  #f6f9fc (Crisp Canvas)
+ */
+
+:root {
+  --color-primary-41: #0a4c7c; /** brand fill */
+  --color-secondary-8: #04223a; /** JISR deep logo navy */
+  --color-accent-72: #00b4d8; /** electric cyan */
+  --color-neutral-10: #04223a; /** text / ink */
+  --color-neutral-40: #7b94a8;
+  --color-neutral-90: #e2e8f0;
+  --color-neutral-99: #f8fafc;
+  --color-carta: #e8eef4; /** crisp cool-tinted paper */
+  --color-inchiostro: #04223a; /** JISR Logo Deep Navy */
+  --color-arancio: #00b4d8; /** electric cyan accent */
+  --color-cobalto: #0a4c7c; /** refined brand blue */
+  --color-grafite: #132a3d; /** deep navy graphite */
+  --color-acciaio: #7b94a8; /** steel cyan */
+  --color-sabbia: #dbe7f2; /** soft marine sky */
+  --color-notte: #021424; /** nocturnal midnight navy */
+  --color-foglio: #f6f9fc; /** clean crisp modern parchment */
+  --duration-fast: 150ms;
+  --duration-base: 300ms;
+  --duration-slow: 498ms;
+  --easing-standard: cubic-bezier(0.2, 0, 0, 1);
+  --easing-emphasized: cubic-bezier(0.2, 0, 0, 1);
+  --space-xs: clamp(0.5rem, 0.46rem + 0.2vw, 0.625rem);
+  --space-s: clamp(0.75rem, 0.69rem + 0.3vw, 0.938rem);
+  --space-m: clamp(1rem, 0.91rem + 0.43vw, 1.25rem);
+  --space-l: clamp(1.5rem, 1.37rem + 0.65vw, 1.875rem);
+  --space-xl: clamp(2rem, 1.83rem + 0.87vw, 2.5rem);
+  --space-2xl: clamp(3rem, 2.74rem + 1.3vw, 3.75rem);
+  --radius-brand: 0 — square fields; circles only as construction nodes;
+  --grid-container: 64rem;
+  --grid-gutter: 1.5rem;
+  --grid-columns: 12;
+  --font-display: Geist, sans-serif;
+  --font-body: Geist, sans-serif;
+  --scale-0: clamp(1rem, 0.912rem + 0.376vw, 1.25rem);
+  --scale-1: clamp(1.2rem, 1rem + 0.853vw, 1.767rem);
+  --scale-2: clamp(1.44rem, 1.067rem + 1.591vw, 2.499rem);
+  --scale-3: clamp(1.728rem, 1.092rem + 2.713vw, 3.534rem);
+  --scale-4: clamp(2.074rem, 1.044rem + 4.392vw, 4.997rem);
+  --scale-5: clamp(2.488rem, 0.877rem + 6.877vw, 7.066rem);
+  --scale-6: clamp(2.986rem, 0.519rem + 10.524vw, 9.991rem);
+  --scale-n2: clamp(0.694rem, 0.719rem + -0.104vw, 0.625rem);
+  --scale-n1: clamp(0.833rem, 0.815rem + 0.076vw, 0.884rem);
+  --scale-display: clamp(2.6rem, 8vw, 5.6rem);
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-bold: 600;
+  --leading-tight: 1.1;
+  --leading-body: 1.5;
+  --semantic-bg: var(--color-neutral-99);
+  --semantic-fg: var(--color-neutral-10);
+  --semantic-brand: var(--color-primary-41);
+  --semantic-brand-text: var(--color-neutral-99);
+  --semantic-secondary: var(--color-secondary-8);
+  --semantic-accent: var(--color-accent-72);
+}

@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /manage-projects.html
+
+Sitemap: https://jisrjo.com/sitemap.xml

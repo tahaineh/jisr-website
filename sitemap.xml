@@ -1,0 +1,223 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <!-- Main Site Pages (5) -->
+  <url>
+    <loc>https://jisrjo.com/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://jisrjo.com/?lang=ar" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://jisrjo.com/?lang=en" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jisrjo.com/" />
+  </url>
+  <url>
+    <loc>https://jisrjo.com/profile/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://jisrjo.com/profile/?lang=ar" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://jisrjo.com/profile/?lang=en" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jisrjo.com/profile/" />
+  </url>
+  <url>
+    <loc>https://jisrjo.com/start/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://jisrjo.com/start/?lang=ar" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://jisrjo.com/start/?lang=en" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jisrjo.com/start/" />
+  </url>
+  <url>
+    <loc>https://jisrjo.com/work/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://jisrjo.com/work/?lang=ar" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://jisrjo.com/work/?lang=en" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jisrjo.com/work/" />
+  </url>
+  <url>
+    <loc>https://jisrjo.com/work/motion-design/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://jisrjo.com/work/motion-design/?lang=ar" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://jisrjo.com/work/motion-design/?lang=en" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jisrjo.com/work/motion-design/" />
+  </url>
+
+  <!-- Brand Identities, Campaigns & Platforms (/work/<slug>/) — 15 Case Studies -->
+  <url>
+    <loc>https://jisrjo.com/work/jisr-identity/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://jisrjo.com/work/jisr-identity/?lang=ar" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://jisrjo.com/work/jisr-identity/?lang=en" />
+  </url>
+  <url>
+    <loc>https://jisrjo.com/work/watad-agro/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://jisrjo.com/work/watad-agro/?lang=ar" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://jisrjo.com/work/watad-agro/?lang=en" />
+  </url>
+  <url>
+    <loc>https://jisrjo.com/work/adrenaline/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://jisrjo.com/work/adrenaline/?lang=ar" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://jisrjo.com/work/adrenaline/?lang=en" />
+  </url>
+  <url>
+    <loc>https://jisrjo.com/work/iman-dental/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://jisrjo.com/work/iman-dental/?lang=ar" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://jisrjo.com/work/iman-dental/?lang=en" />
+  </url>
+  <url>
+    <loc>https://jisrjo.com/work/red-velvet/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://jisrjo.com/work/red-velvet/?lang=ar" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://jisrjo.com/work/red-velvet/?lang=en" />
+  </url>
+  <url>
+    <loc>https://jisrjo.com/work/bag-app/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://jisrjo.com/work/bag-app/?lang=ar" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://jisrjo.com/work/bag-app/?lang=en" />
+  </url>
+  <url>
+    <loc>https://jisrjo.com/work/kaffa-saas/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://jisrjo.com/work/kaffa-saas/?lang=ar" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://jisrjo.com/work/kaffa-saas/?lang=en" />
+  </url>
+  <url>
+    <loc>https://jisrjo.com/work/pearl-dental/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://jisrjo.com/work/pearl-dental/?lang=ar" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://jisrjo.com/work/pearl-dental/?lang=en" />
+  </url>
+  <url>
+    <loc>https://jisrjo.com/work/qamar/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://jisrjo.com/work/qamar/?lang=ar" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://jisrjo.com/work/qamar/?lang=en" />
+  </url>
+  <url>
+    <loc>https://jisrjo.com/work/watad-booth/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://jisrjo.com/work/watad-booth/?lang=ar" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://jisrjo.com/work/watad-booth/?lang=en" />
+  </url>
+  <url>
+    <loc>https://jisrjo.com/work/ur-destination/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://jisrjo.com/work/ur-destination/?lang=ar" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://jisrjo.com/work/ur-destination/?lang=en" />
+  </url>
+  <url>
+    <loc>https://jisrjo.com/work/flyadeal/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://jisrjo.com/work/flyadeal/?lang=ar" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://jisrjo.com/work/flyadeal/?lang=en" />
+  </url>
+  <url>
+    <loc>https://jisrjo.com/work/sukkar/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://jisrjo.com/work/sukkar/?lang=ar" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://jisrjo.com/work/sukkar/?lang=en" />
+  </url>
+  <url>
+    <loc>https://jisrjo.com/work/eyoun/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://jisrjo.com/work/eyoun/?lang=ar" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://jisrjo.com/work/eyoun/?lang=en" />
+  </url>
+  <url>
+    <loc>https://jisrjo.com/work/tasko/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://jisrjo.com/work/tasko/?lang=ar" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://jisrjo.com/work/tasko/?lang=en" />
+  </url>
+
+  <!-- Motion Design Case Studies — 6 Case Studies -->
+  <url>
+    <loc>https://jisrjo.com/work/watad-films/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://jisrjo.com/work/watad-films/?lang=ar" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://jisrjo.com/work/watad-films/?lang=en" />
+  </url>
+  <url>
+    <loc>https://jisrjo.com/work/watad-reels/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://jisrjo.com/work/watad-reels/?lang=ar" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://jisrjo.com/work/watad-reels/?lang=en" />
+  </url>
+  <url>
+    <loc>https://jisrjo.com/work/nasj/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://jisrjo.com/work/nasj/?lang=ar" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://jisrjo.com/work/nasj/?lang=en" />
+  </url>
+  <url>
+    <loc>https://jisrjo.com/work/tiraz/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://jisrjo.com/work/tiraz/?lang=ar" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://jisrjo.com/work/tiraz/?lang=en" />
+  </url>
+  <url>
+    <loc>https://jisrjo.com/work/qantara/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://jisrjo.com/work/qantara/?lang=ar" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://jisrjo.com/work/qantara/?lang=en" />
+  </url>
+  <url>
+    <loc>https://jisrjo.com/work/madar/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://jisrjo.com/work/madar/?lang=ar" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://jisrjo.com/work/madar/?lang=en" />
+  </url>
+
+</urlset>
