@@ -66,29 +66,22 @@ html[dir="rtl"] .btn {
   letter-spacing: 0 !important;
 }
 
-/* Top Bar in RTL */
+/* Top Bar in RTL — Burger & Tools at Right (start), Logo at Left (end) */
 html[dir="rtl"] .bar {
   direction: rtl;
 }
 
-html[dir="rtl"] .bar__name { text-align: right; display: flex; align-items: center; }
+html[dir="rtl"] .bar__name { text-align: left; display: flex; align-items: center; }
 
-html[dir="rtl"] .bar__tools {
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  gap: 14px;
-}
-
-/* Nav Drawer in RTL */
+/* Nav Drawer in RTL opens from RIGHT (where Burger sits) */
 html[dir="rtl"] .bar__nav {
-  right: auto !important;
-  left: 0 !important;
-  border-left: none !important;
-  border-right: 1px solid color-mix(in srgb, var(--color-carta) 14%, transparent) !important;
-  transform: translateX(-100%) !important;
+  left: auto !important;
+  right: 0 !important;
+  border-right: none !important;
+  border-left: 1px solid color-mix(in srgb, var(--color-carta) 14%, transparent) !important;
+  transform: translateX(100%) !important;
   text-align: right !important;
-  padding: calc(140px + env(safe-area-inset-top, 0px)) clamp(40px, 3.4vw, 56px) calc(28px + env(safe-area-inset-bottom, 0px)) var(--M) !important;
+  padding: calc(120px + env(safe-area-inset-top, 0px)) var(--M) calc(28px + env(safe-area-inset-bottom, 0px)) clamp(40px, 3.4vw, 56px) !important;
 }
 
 html[dir="rtl"] .bar.is-open .bar__nav {
@@ -97,7 +90,7 @@ html[dir="rtl"] .bar.is-open .bar__nav {
 }
 
 html[dir="rtl"] .bar__nav > * {
-  transform: translateX(-24px);
+  transform: translateX(24px);
   text-align: right;
 }
 
@@ -471,10 +464,10 @@ html[dir="rtl"] .drum__go {
   transform: scaleX(-1) !important;
 }
 
-/* Bar Tools spacing in RTL */
+/* Bar Tools spacing in RTL (Burger on outer RIGHT edge) */
 html[dir="rtl"] .bar__tools {
-  margin-right: 0 !important;
-  margin-left: -11px !important;
+  margin-left: 0 !important;
+  margin-right: -11px !important;
 }
 
 /* Hide floor silhouette logo completely in RTL */
