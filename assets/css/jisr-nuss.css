@@ -946,9 +946,7 @@ html:not([dir="rtl"]) .bar.is-open .bar__nav > * {
   padding: 7px 14px;
   border-radius: 999px;
   border: 1px solid rgba(232, 238, 244, 0.24);
-  background: rgba(4, 34, 58, 0.88);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  background: rgba(4, 34, 58, 0.96);
   color: #f6f9fc;
   font-family: "Space Grotesk", "Manrope", sans-serif;
   font-size: 12px;
@@ -1060,9 +1058,7 @@ html.jn-has-sub-bottom .jn-dock {
   padding: 0 12px;
   border-radius: 999px;
   border: 1px solid rgba(232, 238, 244, 0.24);
-  background: rgba(4, 34, 58, 0.90);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  background: rgba(4, 34, 58, 0.96);
   color: #f6f9fc;
   font-family: "Space Grotesk", "Manrope", sans-serif;
   font-size: 12px;
@@ -1109,22 +1105,23 @@ html[dir="rtl"] .jn-dock__btn {
 
 /* Compact 3-Step Quick Guide Popover */
 .jn-guide {
+  position: absolute;
+  inset-inline-end: 0;
+  bottom: calc(100% + 10px);
   width: min(336px, calc(100vw - 28px));
   padding: 15px 16px;
   border-radius: 4px;
   border: 1px solid rgba(232, 238, 244, 0.24);
-  background: rgba(2, 20, 36, 0.96);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+  background: rgba(2, 20, 36, 0.98);
   color: #f6f9fc;
   font-family: "Manrope", sans-serif;
   box-shadow: 0 18px 44px rgba(2, 20, 36, 0.44);
   pointer-events: none;
+  visibility: hidden;
   opacity: 0;
-  transform: translateY(10px) scale(0.97);
+  transform: translateY(8px);
   transform-origin: bottom right;
-  transition: opacity 0.28s ease, transform 0.28s cubic-bezier(0.2, 0, 0, 1);
-  display: none;
+  transition: opacity 0.24s ease, transform 0.24s cubic-bezier(0.2, 0, 0, 1), visibility 0s linear 0.24s;
 }
 
 html[dir="rtl"] .jn-guide {
@@ -1132,14 +1129,12 @@ html[dir="rtl"] .jn-guide {
   font-family: "Tajawal", "Cairo", sans-serif;
 }
 
-.jn-guide.is-rendered {
-  display: block;
-}
-
 .jn-guide.is-open {
+  visibility: visible;
   opacity: 1;
-  transform: translateY(0) scale(1);
+  transform: translateY(0);
   pointer-events: auto;
+  transition: opacity 0.24s ease, transform 0.24s cubic-bezier(0.2, 0, 0, 1), visibility 0s;
 }
 
 .jn-guide__head {

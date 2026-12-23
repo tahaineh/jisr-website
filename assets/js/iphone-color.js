@@ -125,7 +125,8 @@
    */
   function initSiteGuideAndScrollCue() {
     var path = (window.location.pathname || '/').toLowerCase();
-    if (path.indexOf('/start') === 0 || document.body && document.body.classList.contains('start')) {
+    var isStratoFrame = window.parent !== window || /[?&]strato\b/i.test(window.location.search || '');
+    if (isStratoFrame || path.indexOf('/start') === 0 || (document.body && document.body.classList.contains('start'))) {
       return;
     }
 
@@ -136,20 +137,24 @@
       ((navigator.maxTouchPoints || 0) > 0) ||
       window.innerWidth <= 900;
     var isHome = !!document.getElementById('disciplines') || !!document.querySelector('[data-scene="chi"]');
-    var isProfile = document.body && document.body.classList.contains('pr-page');
+    var isProfile = !!(document.body && document.body.classList.contains('pr-page'));
     var hasIntro = !!document.querySelector('[data-intro]');
 
     function lenisScrollTo(target) {
-      var lenis = window.__radez && typeof window.__radez.lenis === 'function' ? window.__radez.lenis() : null;
-      if (lenis && typeof lenis.scrollTo === 'function') {
-        lenis.scrollTo(target, { duration: 1.0 });
-        return;
-      }
-      if (typeof target === 'number') {
-        window.scrollTo({ top: target, behavior: reduced ? 'auto' : 'smooth' });
-      } else if (target && target.scrollIntoView) {
-        target.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' });
-      }
+      try {
+        var maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+        var safeTarget = typeof target === 'number' ? Math.max(0, Math.min(target, maxScroll)) : target;
+        var lenis = window.__radez && typeof window.__radez.lenis === 'function' ? window.__radez.lenis() : null;
+        if (lenis && typeof lenis.scrollTo === 'function') {
+          lenis.scrollTo(safeTarget, { duration: 0.9 });
+          return;
+        }
+        if (typeof safeTarget === 'number') {
+          window.scrollTo({ top: safeTarget, behavior: reduced ? 'auto' : 'smooth' });
+        } else if (safeTarget && safeTarget.scrollIntoView) {
+          safeTarget.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' });
+        }
+      } catch (e) {}
     }
 
     /* 1) Smart center-bottom scroll / swipe cue on homepage hero */
@@ -300,19 +305,7 @@
       openedByAutoPeek = guideOpen ? !!isAuto : false;
       helpBtn.setAttribute('aria-expanded', guideOpen ? 'true' : 'false');
       guideCard.setAttribute('aria-hidden', guideOpen ? 'false' : 'true');
-      if (guideOpen) {
-        guideCard.classList.add('is-rendered');
-        requestAnimationFrame(function () {
-          requestAnimationFrame(function () {
-            if (guideOpen) guideCard.classList.add('is-open');
-          });
-        });
-      } else {
-        guideCard.classList.remove('is-open');
-        setTimeout(function () {
-          if (!guideOpen) guideCard.classList.remove('is-rendered');
-        }, 280);
-      }
+      guideCard.classList.toggle('is-open', guideOpen);
       if (markSeen) {
         try { localStorage.setItem(seenKey, '1'); } catch (e) {}
       }
@@ -331,62 +324,110 @@
       lenisScrollTo(0);
     });
 
-    function syncVisibility() {
-      var introReady = !hasIntro || root.classList.contains('entered') || root.classList.contains('salvo');
+    var isSyncingVisibility = false;
+    var subElCache = null;
+    var subCanShow = false;
+    function refreshSubCheck() {
       var bar = document.querySelector('.bar');
-      var overlayOpen = (bar && bar.classList.contains('is-open')) ||
-        root.classList.contains('dp-lock') ||
-        (document.body && document.body.classList.contains('nav-open'));
+      subElCache = bar ? bar.querySelector('.bar__sub') : null;
+      subCanShow = !!(isHome && subElCache && getComputedStyle(subElCache).display !== 'none');
+    }
+    refreshSubCheck();
 
-      root.classList.toggle('jn-is-overlay-open', !introReady || !!overlayOpen);
+    function syncVisibility() {
+      if (isSyncingVisibility) return;
+      isSyncingVisibility = true;
+      try {
+        var introReady = !hasIntro || root.classList.contains('entered') || root.classList.contains('salvo');
+        var bar = document.querySelector('.bar');
+        var overlayOpen = (bar && bar.classList.contains('is-open')) ||
+          root.classList.contains('dp-lock') ||
+          root.classList.contains('in-strato') ||
+          (document.body && document.body.classList.contains('nav-open'));
 
-      var y = window.scrollY || window.pageYOffset || 0;
-      var subEl = bar ? bar.querySelector('.bar__sub') : null;
-      var subVisible = !!(isHome && introReady && !overlayOpen && y < 75 && subEl && getComputedStyle(subEl).display !== 'none');
-      root.classList.toggle('jn-has-sub-bottom', subVisible);
-      if (cueEl) {
-        var showCue = introReady && !overlayOpen && y < 75;
-        cueEl.classList.toggle('is-visible', showCue);
-      }
+        var wantOverlayHidden = !introReady || !!overlayOpen;
+        if (root.classList.contains('jn-is-overlay-open') !== wantOverlayHidden) {
+          root.classList.toggle('jn-is-overlay-open', wantOverlayHidden);
+        }
 
-      var footerEl = document.querySelector('.foot');
-      var footerNear = false;
-      if (footerEl) {
-        var fr = footerEl.getBoundingClientRect();
-        footerNear = fr.top < (window.innerHeight || 800) - 18 && fr.bottom > 0;
-      }
-      topBtn.classList.toggle('is-visible', introReady && !overlayOpen && y >= 280 && !footerNear);
+        var y = window.scrollY || window.pageYOffset || 0;
+        var subVisible = !!(subCanShow && introReady && !overlayOpen && y < 75);
+        if (root.classList.contains('jn-has-sub-bottom') !== subVisible) {
+          root.classList.toggle('jn-has-sub-bottom', subVisible);
+        }
 
-      if (guideOpen && openedByAutoPeek && y > 160 && !guideCard.matches(':hover')) {
-        /* Dismiss first-visit auto-peek smoothly once the visitor scrolls intentionally */
-        setGuideOpen(false, true, false);
+        if (cueEl) {
+          var showCue = introReady && !overlayOpen && y < 75;
+          if (cueEl.classList.contains('is-visible') !== showCue) {
+            cueEl.classList.toggle('is-visible', showCue);
+          }
+        }
+
+        var footerEl = document.querySelector('.foot');
+        var footerNear = false;
+        if (footerEl) {
+          var fr = footerEl.getBoundingClientRect();
+          footerNear = fr.top < (window.innerHeight || 800) - 18 && fr.bottom > 0;
+        }
+        var wantTop = introReady && !overlayOpen && y >= 280 && !footerNear;
+        if (topBtn.classList.contains('is-visible') !== wantTop) {
+          topBtn.classList.toggle('is-visible', wantTop);
+        }
+
+        if (guideOpen && openedByAutoPeek && y > 160) {
+          var hovering = !isTouch && guideCard.matches && guideCard.matches(':hover');
+          if (!hovering) {
+            /* Dismiss first-visit auto-peek smoothly once the visitor scrolls intentionally */
+            setGuideOpen(false, true, false);
+          }
+        }
+      } finally {
+        isSyncingVisibility = false;
       }
     }
 
+    document.addEventListener('click', function (ev) {
+      if (guideOpen && dock && !dock.contains(ev.target)) {
+        setGuideOpen(false, true, false);
+      }
+    });
+    document.addEventListener('keydown', function (ev) {
+      if (guideOpen && ev.key === 'Escape') {
+        setGuideOpen(false, true, false);
+      }
+    });
+
     var guideScrollTick = false;
     function scheduleSync() {
-      if (guideScrollTick) return;
+      if (guideScrollTick || isSyncingVisibility) return;
       guideScrollTick = true;
       requestAnimationFrame(function () {
         guideScrollTick = false;
         syncVisibility();
+        maybeAutoPeek();
       });
     }
 
     window.addEventListener('scroll', scheduleSync, { passive: true });
-    window.addEventListener('resize', scheduleSync, { passive: true });
+    window.addEventListener('resize', function () {
+      refreshSubCheck();
+      scheduleSync();
+    }, { passive: true });
     if ('MutationObserver' in window) {
-      new MutationObserver(scheduleSync).observe(root, { attributes: true, attributeFilter: ['class'] });
+      new MutationObserver(function () {
+        if (!isSyncingVisibility) scheduleSync();
+      }).observe(root, { attributes: true, attributeFilter: ['class'] });
       var barEl = document.querySelector('.bar');
       if (barEl) {
         new MutationObserver(scheduleSync).observe(barEl, { attributes: true, attributeFilter: ['class'] });
       }
     }
 
-    /* Gentle auto-peek on first homepage visit once intro finishes */
+    /* Gentle auto-peek ONLY on spacious desktop first visit so mobile heroes never get covered */
     var autoPeekScheduled = false;
     function maybeAutoPeek() {
       if (!isHome || autoPeekScheduled) return;
+      if (window.innerWidth < 900 || window.innerHeight < 760) return;
       var ready = !hasIntro || root.classList.contains('entered') || root.classList.contains('salvo');
       if (!ready) return;
       autoPeekScheduled = true;
@@ -397,17 +438,11 @@
         if ((window.scrollY || 0) < 90 && !root.classList.contains('jn-is-overlay-open')) {
           setGuideOpen(true, true, true);
           guideAutoTimer = setTimeout(function () {
-            if (!guideCard.matches(':hover')) setGuideOpen(false, true, false);
+            var hovering = !isTouch && guideCard.matches && guideCard.matches(':hover');
+            if (!hovering) setGuideOpen(false, true, false);
           }, 9000);
         }
       }, 950);
-    }
-
-    if ('MutationObserver' in window && hasIntro) {
-      new MutationObserver(function () {
-        syncVisibility();
-        maybeAutoPeek();
-      }).observe(root, { attributes: true, attributeFilter: ['class'] });
     }
 
     syncVisibility();
