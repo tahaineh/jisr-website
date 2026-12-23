@@ -1,0 +1,5 @@
+# Case-insensitive fallback for hidden DADSTERS link (Windows NTFS cannot store both cases in git)
+/profile/dadsters /profile/DADSTERS 301
+/profile/dadsters/ /profile/DADSTERS 301
+/ar/profile/dadsters /ar/profile/DADSTERS 301
+/ar/profile/dadsters/ /ar/profile/DADSTERS 301
