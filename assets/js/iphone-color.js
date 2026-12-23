@@ -167,6 +167,13 @@
       cueEl.setAttribute('aria-label', cueText);
       cueEl.innerHTML = '<span>' + cueText + '</span>' + cueArrowSvg;
       cueEl.addEventListener('click', function () {
+        var homeEl = document.getElementById('home');
+        if (homeEl && homeEl.offsetHeight > window.innerHeight * 1.4) {
+          /* Land gently on Role 01/04 (~35% of hero pin travel) instead of skipping the entire hero to #vision */
+          var heroTravel = homeEl.offsetHeight - window.innerHeight;
+          lenisScrollTo(Math.round(homeEl.offsetTop + heroTravel * 0.35));
+          return;
+        }
         var nextSec = document.getElementById('vision') || document.getElementById('disciplines');
         if (nextSec) lenisScrollTo(nextSec);
       });
