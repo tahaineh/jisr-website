@@ -37,8 +37,8 @@
   --grid-container: 64rem;
   --grid-gutter: 1.5rem;
   --grid-columns: 12;
-  --font-display: 'Playfair Display', 'Cormorant Garamond', Georgia, serif;
-  --font-body: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-display: Geist, sans-serif;
+  --font-body: Geist, sans-serif;
   --scale-0: clamp(1rem, 0.912rem + 0.376vw, 1.25rem);
   --scale-1: clamp(1.2rem, 1rem + 0.853vw, 1.767rem);
   --scale-2: clamp(1.44rem, 1.067rem + 1.591vw, 2.499rem);

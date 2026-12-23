@@ -6,92 +6,31 @@ body {
   overflow-x: clip;
 }
 /* ========================================================
-   JISR Agency - Curated Editorial Typography Engine
-   Arabic Display: Amiri | Arabic Editorial: Noto Naskh Arabic | Arabic UI: Tajawal
-   English Display: Playfair Display | Editorial: Cormorant Garamond | UI: Manrope
-   (Self-hosted 100% Offline WOFF2 via curated-fonts.css)
+   JISR Agency - Complete RTL & Arabic Typography Engine
+   Font: IBM Plex Sans Arabic (Self-hosted 100% Offline WOFF2/TTF)
    ======================================================== */
 
+
+
 :root {
-  --font-display: 'Playfair Display', 'Cormorant Garamond', Georgia, serif;
-  --font-editorial: 'Cormorant Garamond', Georgia, serif;
-  --font-body: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
-  --mono: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-ar-display: 'Amiri', 'Noto Naskh Arabic', serif;
-  --font-ar-editorial: 'Noto Naskh Arabic', 'Tajawal', serif;
-  --font-ar-body: 'Tajawal', 'Noto Naskh Arabic', sans-serif;
-  --font-arabic: var(--font-ar-body);
-}
-
-html[dir="ltr"],
-html:not([dir="rtl"]) {
-  font-family: var(--font-body);
-}
-
-html:not([dir="rtl"]) body,
-html:not([dir="rtl"]) .st,
-html:not([dir="rtl"]) .st__freccia {
-  font-family: var(--font-body) !important;
-}
-
-/* English Luxury Editorial Headings (Playfair Display) */
-html:not([dir="rtl"]) h1,
-html:not([dir="rtl"]) h2,
-html:not([dir="rtl"]) h3,
-html:not([dir="rtl"]) .intro__hello,
-html:not([dir="rtl"]) .chi__name,
-html:not([dir="rtl"]) .roles__ln,
-html:not([dir="rtl"]) .drum__item,
-html:not([dir="rtl"]) .drum__t,
-html:not([dir="rtl"]) .jn-h2,
-html:not([dir="rtl"]) .jn-drum-hero,
-html:not([dir="rtl"]) .jn-mstep__title,
-html:not([dir="rtl"]) .pr-hero__t,
-html:not([dir="rtl"]) .pr-sec__title,
-html:not([dir="rtl"]) .pr-card__title,
-html:not([dir="rtl"]) .wk-titolo,
-html:not([dir="rtl"]) .wk-hero h1,
-html:not([dir="rtl"]) .wk-card__t,
-html:not([dir="rtl"]) .dc__name,
-html:not([dir="rtl"]) .dp__title,
-html:not([dir="rtl"]) .contact__name,
-html:not([dir="rtl"]) .st__q {
-  font-family: var(--font-display) !important;
-  letter-spacing: -0.015em;
-}
-
-html:not([dir="rtl"]) .contact__motto,
-html:not([dir="rtl"]) .jn-lead-c,
-html:not([dir="rtl"]) .pr-hero__desc,
-html:not([dir="rtl"]) .pr-hero__lead,
-html:not([dir="rtl"]) .bp-lead {
-  font-family: var(--font-editorial) !important;
-  letter-spacing: 0;
-}
-
-html:not([dir="rtl"]) .jn-lead-c,
-html:not([dir="rtl"]) .pr-hero__desc,
-html:not([dir="rtl"]) .pr-hero__lead {
-  font-size: clamp(19px, 1.75vw, 25px);
-  font-weight: 500;
-  line-height: 1.55;
+  --font-arabic: 'IBM Plex Sans Arabic', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
 }
 
 html[dir="rtl"],
 html[lang="ar"],
-html[dir="rtl"] body,
 body[dir="rtl"] {
   direction: rtl;
   text-align: right;
-  font-family: var(--font-ar-body) !important;
+  font-family: var(--font-arabic);
   letter-spacing: 0 !important;
   word-spacing: normal;
 }
 
-/* Typography Hierarchy in RTL: UI & Micro-copy in Tajawal */
+/* Typography Hierarchy in RTL */
 html[dir="rtl"] .mono,
 html[dir="rtl"] .gate__go .mono,
 html[dir="rtl"] .dp__fly,
+html[dir="rtl"] .drum__t,
 html[dir="rtl"] .drum__link,
 html[dir="rtl"] .dc__does,
 html[dir="rtl"] [data-corner],
@@ -99,71 +38,32 @@ html[dir="rtl"] .bar__sub,
 html[dir="rtl"] .intro__num,
 html[dir="rtl"] .drum__lab,
 html[dir="rtl"] .roles__count,
+html[dir="rtl"] .contact__motto,
 html[dir="rtl"] .foot,
 html[dir="rtl"] .skip,
 html[dir="rtl"] .gl__count,
 html[dir="rtl"] .gl__lab,
 html[dir="rtl"] .dp__by,
-html[dir="rtl"] .dc__meta,
-html[dir="rtl"] .bar__nav > a,
-html[dir="rtl"] .bar__work,
-html[dir="rtl"] .btn,
-html[dir="rtl"] .chi__label {
-  font-family: var(--font-ar-body) !important;
+html[dir="rtl"] .dc__meta {
+  font-family: var(--font-arabic), var(--font-mono), monospace !important;
   letter-spacing: 0 !important;
 }
 
-/* Arabic Editorial Prose (Noto Naskh Arabic) */
-html[dir="rtl"] .dc__text,
-html[dir="rtl"] .jn-lead-c,
-html[dir="rtl"] .jn-mstep__desc,
-html[dir="rtl"] .pr-hero__desc,
-html[dir="rtl"] .pr-hero__lead,
-html[dir="rtl"] .contact__motto,
-html[dir="rtl"] .wk-testo,
-html[dir="rtl"] .bp-lead {
-  font-family: var(--font-ar-editorial) !important;
-  letter-spacing: 0 !important;
-}
-
-/* Arabic Luxury Editorial Headings (Amiri) */
 html[dir="rtl"] h1,
 html[dir="rtl"] h2,
 html[dir="rtl"] h3,
-html[dir="rtl"] .intro__hello,
 html[dir="rtl"] .chi__name,
+html[dir="rtl"] .chi__label,
 html[dir="rtl"] .gl__h,
 html[dir="rtl"] .dp__title,
 html[dir="rtl"] .contact__name,
+html[dir="rtl"] .bar__nav > a,
+html[dir="rtl"] .bar__work,
+html[dir="rtl"] .dc__text,
 html[dir="rtl"] .roles__ln,
-html[dir="rtl"] .drum__item,
-html[dir="rtl"] .drum__t,
-html[dir="rtl"] .jn-h2,
-html[dir="rtl"] .jn-drum-hero,
-html[dir="rtl"] .jn-mstep__title,
-html[dir="rtl"] .pr-hero__t,
-html[dir="rtl"] .pr-hero__title,
-html[dir="rtl"] .pr-sec__title,
-html[dir="rtl"] .pr-sec__h,
-html[dir="rtl"] .pr-card__title,
-html[dir="rtl"] .wk-titolo,
-html[dir="rtl"] .wk-hero h1,
-html[dir="rtl"] .wk-card__t,
-html[dir="rtl"] .dc__name,
-html[dir="rtl"] .st__q {
-  font-family: var(--font-ar-display) !important;
+html[dir="rtl"] .btn {
+  font-family: var(--font-arabic) !important;
   letter-spacing: 0 !important;
-}
-
-/* Refined vertical metrics for Amiri / Playfair Display in kinetic hero & 3D cylinder */
-.drum__item {
-  font-size: calc((var(--is, 58px)) * 0.88 / var(--tz, 1)) !important;
-}
-html[dir="rtl"] .chi__name {
-  line-height: 1.24 !important;
-}
-html:not([dir="rtl"]) .chi__name {
-  line-height: 1.08 !important;
 }
 
 /* Top Bar in RTL — Burger & Tools at Right (start), Logo at Left (end) */
@@ -438,16 +338,11 @@ html[dir="rtl"] .st__back + .st__label {
   border-right: 1px solid var(--rule) !important;
 }
 
-html[dir="rtl"] .st__q {
-  text-align: right !important;
-  font-family: var(--font-ar-display) !important;
-  line-height: 1.24 !important;
-}
-
+html[dir="rtl"] .st__q,
 html[dir="rtl"] .st__sub,
 html[dir="rtl"] .st__label {
   text-align: right !important;
-  font-family: var(--font-ar-body) !important;
+  font-family: var(--font-arabic) !important;
 }
 
 html[dir="rtl"] .st__opt {
@@ -517,15 +412,11 @@ html[dir="rtl"] .wk-card__id {
 }
 
 html[dir="rtl"] .wk-card__t,
-html[dir="rtl"] .wk-name {
-  text-align: right !important;
-  font-family: var(--font-ar-display) !important;
-}
-
 html[dir="rtl"] .wk-sub,
+html[dir="rtl"] .wk-name,
 html[dir="rtl"] .wk-eyebrow {
   text-align: right !important;
-  font-family: var(--font-ar-body) !important;
+  font-family: var(--font-arabic) !important;
 }
 
 html[dir="rtl"] .sz-dida {
@@ -536,16 +427,11 @@ html[dir="rtl"] .sz-dida {
 /* Brand Project Case Studies (.bp) in RTL */
 html[dir="rtl"] .bp,
 html[dir="rtl"] .bp-head,
-html[dir="rtl"] .bp-meta {
-  direction: rtl;
-  text-align: right !important;
-  font-family: var(--font-ar-body) !important;
-}
-
+html[dir="rtl"] .bp-meta,
 html[dir="rtl"] .bp-lead {
   direction: rtl;
   text-align: right !important;
-  font-family: var(--font-ar-editorial) !important;
+  font-family: var(--font-arabic) !important;
 }
 
 html[dir="rtl"] .bp-meta ul {

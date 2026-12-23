@@ -200,11 +200,10 @@ html[dir="rtl"] .pr-rail__fill {
 
 .pr-hero__title {
   margin: 0;
-  font-family: var(--font-display);
   font-size: calc(clamp(34px, 6.2vw, 96px) / var(--tz, 1));
-  line-height: 1.08;
+  line-height: 1.06;
   font-weight: 400;
-  letter-spacing: -0.015em;
+  letter-spacing: -0.04em;
   color: #ffffff;
 }
 
@@ -214,7 +213,7 @@ html[dir="rtl"] .pr-rail__fill {
 }
 
 html[dir="rtl"] .pr-hero__title {
-  font-family: var(--font-ar-display) !important;
+  font-family: var(--font-arabic) !important;
   letter-spacing: 0 !important;
   line-height: 1.24;
   font-size: calc(clamp(32px, 5.4vw, 84px) / var(--tz, 1));
@@ -247,7 +246,7 @@ html[dir="rtl"] .pr-hero .wk-misura {
 }
 
 html[dir="rtl"] .pr-hero__lead {
-  font-family: var(--font-ar-editorial) !important;
+  font-family: var(--font-arabic) !important;
   line-height: 1.75;
 }
 
@@ -405,7 +404,7 @@ html[dir="rtl"] .pr-btn-ghost {
 }
 
 html[dir="rtl"] .pr-sec__h {
-  font-family: var(--font-ar-display) !important;
+  font-family: var(--font-arabic) !important;
   letter-spacing: 0 !important;
   line-height: 1.26;
 }
@@ -515,7 +514,7 @@ html[dir="rtl"] .pr-sec__sub {
 }
 
 html[dir="rtl"] .pr-card__title {
-  font-family: var(--font-ar-display) !important;
+  font-family: var(--font-arabic) !important;
   letter-spacing: 0 !important;
   line-height: 1.32;
 }
@@ -528,7 +527,7 @@ html[dir="rtl"] .pr-card__title {
 }
 
 html[dir="rtl"] .pr-card__desc {
-  font-family: var(--font-ar-editorial) !important;
+  font-family: var(--font-arabic) !important;
   line-height: 1.72;
 }
 
