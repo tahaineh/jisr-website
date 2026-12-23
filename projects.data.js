@@ -115,8 +115,8 @@ window.JISR_PROJECTS = [
       "reports"
     ],
     "year": "2026",
-    "cover": "/assets/work/img/jisr-id-01.webp",
-    "coverHome": "/assets/work/img/jisr-id-01.webp",
+    "cover": "/assets/work/img/jisr-identity-cover-4x5.webp",
+    "coverHome": "/assets/work/img/jisr-identity-cover-4x5.webp",
     "coverPosition": "50% 50%",
     "customUrl": "/work/jisr-identity/",
     "ar": {
@@ -206,8 +206,8 @@ window.JISR_PROJECTS = [
       "reports"
     ],
     "year": "2026",
-    "cover": "/assets/work/img/watad-01.webp",
-    "coverHome": "/assets/work/img/watad-01.webp",
+    "cover": "/assets/work/img/watad-agro-cover-4x5.webp",
+    "coverHome": "/assets/work/img/watad-agro-cover-4x5.webp",
     "coverPosition": "50% 50%",
     "customUrl": "/work/watad-agro/",
     "ar": {
@@ -304,8 +304,8 @@ window.JISR_PROJECTS = [
       "profiles"
     ],
     "year": "2026",
-    "cover": "/assets/work/img/adren-01.webp",
-    "coverHome": "/assets/work/img/adren-01.webp",
+    "cover": "/assets/work/img/adrenaline-cover-4x5.webp",
+    "coverHome": "/assets/work/img/adrenaline-cover-4x5.webp",
     "coverPosition": "50% 50%",
     "customUrl": "/work/adrenaline/",
     "ar": {
@@ -402,8 +402,8 @@ window.JISR_PROJECTS = [
       "profiles"
     ],
     "year": "2026",
-    "cover": "/assets/work/img/iman-01.webp",
-    "coverHome": "/assets/work/img/iman-01.webp",
+    "cover": "/assets/work/img/iman-dental-cover-4x5.webp",
+    "coverHome": "/assets/work/img/iman-dental-cover-4x5.webp",
     "coverPosition": "50% 50%",
     "customUrl": "/work/iman-dental/",
     "ar": {
@@ -486,8 +486,8 @@ window.JISR_PROJECTS = [
       "profiles"
     ],
     "year": "2026",
-    "cover": "/assets/work/img/rv-01.webp",
-    "coverHome": "/assets/work/img/rv-01.webp",
+    "cover": "/assets/work/img/red-velvet-cover-4x5.webp",
+    "coverHome": "/assets/work/img/red-velvet-cover-4x5.webp",
     "coverPosition": "50% 50%",
     "customUrl": "/work/red-velvet/",
     "ar": {
@@ -569,8 +569,8 @@ window.JISR_PROJECTS = [
       "web"
     ],
     "year": "2026",
-    "cover": "/assets/work/img/bag-01.webp",
-    "coverHome": "/assets/work/img/bag-01.webp",
+    "cover": "/assets/work/img/bag-app-cover-4x5.webp",
+    "coverHome": "/assets/work/img/bag-app-cover-4x5.webp",
     "coverPosition": "50% 50%",
     "customUrl": "/work/bag-app/",
     "ar": {
@@ -664,8 +664,8 @@ window.JISR_PROJECTS = [
       "web"
     ],
     "year": "2026",
-    "cover": "/assets/work/img/kaffa-01.webp",
-    "coverHome": "/assets/work/img/kaffa-01.webp",
+    "cover": "/assets/work/img/kaffa-saas-cover-4x5.webp",
+    "coverHome": "/assets/work/img/kaffa-saas-cover-4x5.webp",
     "coverPosition": "50% 50%",
     "customUrl": "/work/kaffa-saas/",
     "ar": {
@@ -759,8 +759,8 @@ window.JISR_PROJECTS = [
       "profiles"
     ],
     "year": "2026",
-    "cover": "/assets/work/img/pearl-id-01.webp",
-    "coverHome": "/assets/work/img/pearl-id-01.webp",
+    "cover": "/assets/work/img/pearl-dental-cover-4x5.webp",
+    "coverHome": "/assets/work/img/pearl-dental-cover-4x5.webp",
     "coverPosition": "50% 50%",
     "customUrl": "/work/pearl-dental/",
     "ar": {
@@ -864,8 +864,8 @@ window.JISR_PROJECTS = [
       "profiles"
     ],
     "year": "2026",
-    "cover": "/assets/work/img/watad-booth-01.webp",
-    "coverHome": "/assets/work/img/watad-booth-01.webp",
+    "cover": "/assets/work/img/watad-booth-cover-4x5.webp",
+    "coverHome": "/assets/work/img/watad-booth-cover-4x5.webp",
     "coverPosition": "50% 50%",
     "customUrl": "/work/watad-booth/",
     "ar": {
@@ -1216,8 +1216,8 @@ window.JISR_PROJECTS = [
       "web"
     ],
     "year": "2026",
-    "cover": "/assets/work/img/sukkar-cover.webp",
-    "coverHome": "/assets/work/img/sukkar-cover.webp",
+    "cover": "/assets/work/img/sukkar-cover-4x5.webp",
+    "coverHome": "/assets/work/img/sukkar-cover-4x5.webp",
     "coverPosition": "50% 50%",
     "customUrl": "/work/sukkar/",
     "ar": {
@@ -1417,8 +1417,8 @@ window.JISR_PROJECTS = [
       "profiles"
     ],
     "year": "2026",
-    "cover": "/assets/work/img/eyoun-cover.webp",
-    "coverHome": "/assets/work/img/eyoun-cover.webp",
+    "cover": "/assets/work/img/eyoun-cover-4x5.webp",
+    "coverHome": "/assets/work/img/eyoun-cover-4x5.webp",
     "coverPosition": "50% 50%",
     "customUrl": "/work/eyoun/",
     "ar": {
@@ -1688,8 +1688,8 @@ window.JISR_PROJECTS = [
       "profiles"
     ],
     "year": "2026",
-    "cover": "/assets/work/img/tasko-cover.webp",
-    "coverHome": "/assets/work/img/tasko-cover.webp",
+    "cover": "/assets/work/img/tasko-cover-4x5.webp",
+    "coverHome": "/assets/work/img/tasko-cover-4x5.webp",
     "coverPosition": "50% 50%",
     "customUrl": "/work/tasko/",
     "ar": {

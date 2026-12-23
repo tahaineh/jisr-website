@@ -1235,7 +1235,7 @@
     });
     document.title = `${txt(UI.titolo)} — JISR Agency`;
     const footEl = document.querySelector('[data-foot]');
-    if (footEl) footEl.textContent = lang() === 'ar' ? 'عمّان · الدوحة · الرياض' : 'Amman · Doha · Riyadh';
+    if (footEl) footEl.textContent = 'jisrjo.com';
   }
 
   function init() {

@@ -131,35 +131,13 @@
 .jn-scene:not(.jn-scene--dark) .jn-kicker { color: var(--color-inchiostro, #04223a); }
 .jn-scene--dark .jn-kicker { color: #ffffff; }
 
-/* Vision Header Grid: "عمّان · الدوحة · الرياض" centered on the horizontal line */
 #vision .jn-corners {
-  display: grid !important;
-  grid-template-columns: 1fr auto 1fr !important;
-  align-items: center !important;
-  gap: 8px 16px;
-  padding-bottom: 18px;
-  border-bottom: 0 !important;
+  display: flex !important;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--jn-line) !important;
   position: relative;
-}
-
-#vision .jn-corners::before,
-#vision .jn-corners::after {
-  content: "";
-  position: absolute;
-  bottom: 0;
-  height: 1px;
-  background: var(--jn-line);
-  pointer-events: none;
-}
-
-#vision .jn-corners::before {
-  left: 0;
-  right: calc(50% + var(--jn-hub-half, 92px));
-}
-
-#vision .jn-corners::after {
-  left: calc(50% + var(--jn-hub-half, 92px));
-  right: 0;
 }
 
 #vision .jn-kicker {
@@ -168,16 +146,6 @@
 
 #vision .jn-counter {
   justify-self: end;
-}
-
-#vision .jn-hubs {
-  justify-self: center;
-  align-self: end;
-  transform: translateY(calc(50% + 18px));
-  text-align: center;
-  white-space: nowrap;
-  font-weight: 500;
-  color: var(--color-inchiostro, #04223a);
 }
 
 .jn-counter {
@@ -317,7 +285,7 @@
 
 .jn-metrics-kinetic {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   border-top: 1px solid var(--jn-line);
   border-bottom: 1px solid var(--jn-line);
   margin-top: 24px;
@@ -753,9 +721,9 @@ html[dir="rtl"] .contact__label {
     font-size: clamp(14.5px, 3.8vw, 18px);
     margin-top: 14px;
   }
-  /* Keep 3-col metrics horizontal cleanly on tablets & phones */
+  /* Keep 2-col metrics horizontal cleanly on tablets & phones */
   .jn-metrics-kinetic {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     margin-top: 18px;
   }
   .jn-mk {
