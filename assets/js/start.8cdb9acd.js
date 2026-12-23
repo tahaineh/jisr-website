@@ -201,7 +201,7 @@
       titolo: bi('Last step. Where do we send your proposal?', 'الخطوة الأخيرة: أين نتواصل معكم ونرسل العرض الفني؟'),
       campi: [
         { id: 'nome', obbligatorio: true, min: 2, max: 80, tipo: 'text', auto: 'name', label: bi('Your name', 'الاسم الكامل') },
-        { id: 'whatsapp', obbligatorio: true, min: 6, max: 30, tipo: 'tel', auto: 'tel', label: bi('WhatsApp number', 'رقم الواتساب'), esempio: bi('e.g. +962 78 000 0000', 'مثال: 0780000000') },
+        { id: 'whatsapp', obbligatorio: true, min: 6, max: 30, tipo: 'tel', auto: 'tel', label: bi('Phone number', 'رقم الهاتف') },
         { id: 'email', obbligatorio: false, max: 254, tipo: 'email', auto: 'email', label: bi('Email address (optional)', 'البريد الإلكتروني (اختياري)') }
       ],
       consenso: bi('I agree that JISR Agency uses these answers to reply and prepare a tailored proposal.', 'أوافق على استخدام وكالة جسر لهذه الإجابات للتواصل وإعداد العرض الفني والمقترح.'),
@@ -245,8 +245,8 @@
     troppi: bi('Too many requests. Write directly to info@jisrjo.com.', 'طلبات كثيرة متزامنة. راسلنا على info@jisrjo.com.'),
     nomeReq: bi('Please enter your name.', 'يرجى إدخال الاسم الكامل.'),
     email: bi('Check the email address.', 'يرجى التحقق من صيغة البريد الإلكتروني.'),
-    whatsappReq: bi('Please enter your WhatsApp number.', 'يرجى إدخال رقم الواتساب للتواصل.'),
-    whatsapp: bi('Check the WhatsApp number format.', 'يرجى التحقق من صيغة رقم الواتساب (6 أرقام على الأقل).'),
+    whatsappReq: bi('Please enter your phone number.', 'يرجى إدخال رقم الهاتف للتواصل.'),
+    whatsapp: bi('Check the phone number format.', 'يرجى التحقق من صيغة رقم الهاتف (6 أرقام على الأقل).'),
     consenso: bi('Please tick the box to continue.', 'يرجى الموافقة على الشرط للمتابعة.'),
     lingua: bi('Language', 'اللغة'),
     premi: bi('press Enter', 'اضغط Enter'),
@@ -488,7 +488,7 @@
     if (stateObj.testi?.messaggio) lines.push((isAr ? '• ملاحظات إضافية: ' : '• Notes: ') + stateObj.testi.messaggio);
     lines.push('');
     if (stateObj.contatti?.nome) lines.push((isAr ? 'الاسم: ' : 'Name: ') + stateObj.contatti.nome);
-    if (stateObj.contatti?.whatsapp) lines.push((isAr ? 'واتساب: ' : 'WhatsApp: ') + stateObj.contatti.whatsapp);
+    if (stateObj.contatti?.whatsapp) lines.push((isAr ? 'رقم الهاتف: ' : 'Phone: ') + stateObj.contatti.whatsapp);
     if (stateObj.contatti?.email) lines.push((isAr ? 'البريد: ' : 'Email: ') + stateObj.contatti.email);
     return lines.join('\n');
   }
@@ -1097,7 +1097,7 @@
         _subject: (lang() === 'ar' ? 'استبيان مشروع جديد — ' : 'New Project Brief — ') + (v.pulito.contatti.nome || ''),
         _replyto: v.pulito.contatti.email || '',
         Name: v.pulito.contatti.nome || '',
-        WhatsApp: v.pulito.contatti.whatsapp || '—',
+        Phone: v.pulito.contatti.whatsapp || '—',
         Email: v.pulito.contatti.email || '—',
         Language: lang() === 'ar' ? 'العربية' : 'English',
         Discipline: state.serviceSlug || '',
