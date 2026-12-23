@@ -118,10 +118,300 @@
     }, { passive: true });
   }
 
+  /**
+   * Initialize JISR's lightweight site guide, contextual scroll/swipe cue,
+   * disciplines wheel hint, and floating Back-to-Top dock across public pages.
+   * Automatically skips the /start brief wizard to keep form completion focused.
+   */
+  function initSiteGuideAndScrollCue() {
+    var path = (window.location.pathname || '/').toLowerCase();
+    if (path.indexOf('/start') === 0 || document.body && document.body.classList.contains('start')) {
+      return;
+    }
+
+    var lang = (window.__radezLang || root.lang || 'ar').toLowerCase() === 'en' ? 'en' : 'ar';
+    var isEn = lang === 'en';
+    var isTouch = (window.matchMedia && window.matchMedia('(pointer: coarse)').matches) ||
+      ('ontouchstart' in window) ||
+      ((navigator.maxTouchPoints || 0) > 0) ||
+      window.innerWidth <= 900;
+    var isHome = !!document.getElementById('disciplines') || !!document.querySelector('[data-scene="chi"]');
+    var isProfile = document.body && document.body.classList.contains('pr-page');
+    var hasIntro = !!document.querySelector('[data-intro]');
+
+    function lenisScrollTo(target) {
+      var lenis = window.__radez && typeof window.__radez.lenis === 'function' ? window.__radez.lenis() : null;
+      if (lenis && typeof lenis.scrollTo === 'function') {
+        lenis.scrollTo(target, { duration: 1.0 });
+        return;
+      }
+      if (typeof target === 'number') {
+        window.scrollTo({ top: target, behavior: reduced ? 'auto' : 'smooth' });
+      } else if (target && target.scrollIntoView) {
+        target.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' });
+      }
+    }
+
+    /* 1) Smart center-bottom scroll / swipe cue on homepage hero */
+    var cueEl = null;
+    if (isHome) {
+      cueEl = document.createElement('button');
+      cueEl.type = 'button';
+      cueEl.className = 'jn-scroll-cue' + (isTouch ? ' is-touch' : '');
+      var cueText = isTouch
+        ? (isEn ? 'Swipe up to explore' : 'اسحب للأعلى للاستكشاف')
+        : (isEn ? 'Scroll down to explore' : 'مرر للأسفل للاستكشاف');
+      var cueArrowSvg = isTouch
+        ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="m6 11 6-6 6 6"/></svg>'
+        : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="m6 13 6 6 6-6"/></svg>';
+      cueEl.setAttribute('aria-label', cueText);
+      cueEl.innerHTML = '<span>' + cueText + '</span>' + cueArrowSvg;
+      cueEl.addEventListener('click', function () {
+        var nextSec = document.getElementById('vision') || document.getElementById('disciplines');
+        if (nextSec) lenisScrollTo(nextSec);
+      });
+      document.body.appendChild(cueEl);
+
+      /* Subtle contextual instruction inside the 3D disciplines drum */
+      var playStage = document.querySelector('#disciplines .play__stage');
+      if (playStage && !playStage.querySelector('.jn-drum-hint')) {
+        var drumHint = document.createElement('p');
+        drumHint.className = 'jn-drum-hint';
+        drumHint.textContent = isEn
+          ? 'Scroll to spin through 12 capabilities, or tap any item for details'
+          : 'مرر للتبديل بين ١٢ تخصصاً، أو اضغط على أي تخصص لفتح التفاصيل';
+        playStage.appendChild(drumHint);
+      }
+    }
+
+    /* 2) Floating bottom dock (? Quick Guide toggle + ↑ Back to Top) */
+    var dock = document.createElement('div');
+    dock.className = 'jn-dock';
+
+    var GUIDE_COPY = isProfile
+      ? {
+          title: isEn ? 'Agency Profile Guide' : 'دليل الملف التعريفي',
+          steps: isEn
+            ? [
+                ['01', 'Filter Disciplines:', 'Switch tabs across Brand, Production & Web/AI to browse all 12 services.'],
+                ['02', 'Start Project Brief:', 'Click “Start Project Brief” on any card for its tailored questionnaire.'],
+                ['03', 'Work & Contact:', 'Preview selected case studies below or message us on WhatsApp directly.']
+              ]
+            : [
+                ['01', 'تصفية الخدمات:', 'بدّل الفئات (الهوية، الإنتاج، الويب وAI) لاستعراض التخصصات الـ ١٢.'],
+                ['02', 'استبيان ابدأ مشروعك:', 'اضغط الزر داخل أي خدمة لفتح مسار الأسئلة المخصص لها مباشرة.'],
+                ['03', 'الأعمال والتواصل:', 'تصفح مختارات أعمالنا بالأسفل أو تواصل معنا عبر واتساب بضغطة واحدة.']
+              ],
+          ok: isEn ? 'Got it' : 'فهمت'
+        }
+      : !isHome
+      ? {
+          title: isEn ? 'Portfolio Guide' : 'دليل معرض الأعمال',
+          steps: isEn
+            ? [
+                ['01', 'Filter Categories:', 'Use category tabs in Work to focus on identities, apps, websites or motion.'],
+                ['02', 'Open Any Case Study:', 'Tap a project card to explore strategy, visuals, video reels and impact.'],
+                ['03', 'Quick Actions:', 'Tap ↑ to jump back to top, or open Menu (☰) to start your project.']
+              ]
+            : [
+                ['01', 'تصفية التصنيفات:', 'استخدم الفئات في معرض الأعمال لفرز الهويات والتطبيقات والموشن جرافيك.'],
+                ['02', 'عرض المشروع كاملاً:', 'اضغط على أي بطاقة لمشاهدة التفاصيل والصور والفيديو والنتائج.'],
+                ['03', 'تنقل سريع:', 'استخدم سهم ↑ للصعود للأعلى، أو افتح القائمة (☰) لبدء مشروع مماثل.']
+              ],
+          ok: isEn ? 'Got it' : 'فهمت'
+        }
+      : {
+          title: isEn ? 'How to navigate JISR' : 'كيف تتصفح موقع جسر؟',
+          steps: isEn
+            ? [
+                ['01', 'Scroll or Swipe:', 'Swipe up on mobile (or scroll down on desktop) to move through Vision & Approach.'],
+                ['02', '3D Deliverables Wheel:', 'Scroll to switch between 12 capabilities, or click any item for full details.'],
+                ['03', 'Menu (☰):', 'Jump directly to Work Portfolio, Agency Profile, or Start a Project.']
+              ]
+            : [
+                ['01', 'تصفح بالسحب أو التمرير:', 'اسحب للأعلى على الجوال (أو مرّر للأسفل على الكمبيوتر) للتنقل بين الرؤية والمنهجية.'],
+                ['02', 'أسطوانة التخصصات:', 'مرّر للتبديل بين ١٢ خدمة، واضغط على أي تخصص لفتح بطاقة التفاصيل.'],
+                ['03', 'القائمة (☰):', 'للانتقال الفوري إلى معرض المشاريع، الملف التعريفي، أو استبيان «ابدأ مشروعك».']
+              ],
+          ok: isEn ? 'Got it' : 'فهمت'
+        };
+
+    var guideCard = document.createElement('section');
+    guideCard.className = 'jn-guide';
+    guideCard.id = 'jn-site-guide';
+    guideCard.setAttribute('aria-label', GUIDE_COPY.title);
+    guideCard.setAttribute('aria-hidden', 'true');
+    guideCard.innerHTML =
+      '<div class="jn-guide__head">' +
+        '<h3 class="jn-guide__title">' + GUIDE_COPY.title + '</h3>' +
+        '<button type="button" class="jn-guide__close" aria-label="' + (isEn ? 'Close guide' : 'إغلاق الدليل') + '">✕</button>' +
+      '</div>' +
+      '<ol class="jn-guide__list">' +
+        GUIDE_COPY.steps.map(function (st) {
+          return '<li class="jn-guide__item"><span class="jn-guide__num mono">' + st[0] + '</span><div><strong>' + st[1] + '</strong> ' + st[2] + '</div></li>';
+        }).join('') +
+      '</ol>' +
+      '<div class="jn-guide__foot"><button type="button" class="jn-guide__ok">' + GUIDE_COPY.ok + '</button></div>';
+
+    var dockRow = document.createElement('div');
+    dockRow.className = 'jn-dock__row';
+
+    var helpBtn = document.createElement('button');
+    helpBtn.type = 'button';
+    helpBtn.className = 'jn-dock__btn jn-dock__help';
+    helpBtn.setAttribute('aria-expanded', 'false');
+    helpBtn.setAttribute('aria-controls', 'jn-site-guide');
+    helpBtn.setAttribute('aria-label', isEn ? 'How to navigate' : 'دليل استخدام الموقع');
+    helpBtn.innerHTML =
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg>' +
+      '<span class="jn-dock__help-label">' + (isEn ? 'Guide' : 'دليل التصفح') + '</span>';
+
+    var topBtn = document.createElement('button');
+    topBtn.type = 'button';
+    topBtn.className = 'jn-dock__btn jn-dock__top';
+    topBtn.setAttribute('aria-label', isEn ? 'Back to top' : 'العودة لأعلى الصفحة');
+    topBtn.innerHTML =
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg>';
+
+    dockRow.appendChild(helpBtn);
+    dockRow.appendChild(topBtn);
+    dock.appendChild(guideCard);
+    dock.appendChild(dockRow);
+    document.body.appendChild(dock);
+
+    var guideOpen = false;
+    var openedByAutoPeek = false;
+    var guideAutoTimer = 0;
+    var seenKey = 'jisr-guide-v1-seen';
+
+    function setGuideOpen(open, markSeen, isAuto) {
+      if (guideAutoTimer) {
+        clearTimeout(guideAutoTimer);
+        guideAutoTimer = 0;
+      }
+      guideOpen = !!open;
+      openedByAutoPeek = guideOpen ? !!isAuto : false;
+      helpBtn.setAttribute('aria-expanded', guideOpen ? 'true' : 'false');
+      guideCard.setAttribute('aria-hidden', guideOpen ? 'false' : 'true');
+      if (guideOpen) {
+        guideCard.classList.add('is-rendered');
+        requestAnimationFrame(function () {
+          requestAnimationFrame(function () {
+            if (guideOpen) guideCard.classList.add('is-open');
+          });
+        });
+      } else {
+        guideCard.classList.remove('is-open');
+        setTimeout(function () {
+          if (!guideOpen) guideCard.classList.remove('is-rendered');
+        }, 280);
+      }
+      if (markSeen) {
+        try { localStorage.setItem(seenKey, '1'); } catch (e) {}
+      }
+    }
+
+    helpBtn.addEventListener('click', function () {
+      setGuideOpen(!guideOpen, true, false);
+    });
+    guideCard.querySelector('.jn-guide__close').addEventListener('click', function () {
+      setGuideOpen(false, true, false);
+    });
+    guideCard.querySelector('.jn-guide__ok').addEventListener('click', function () {
+      setGuideOpen(false, true, false);
+    });
+    topBtn.addEventListener('click', function () {
+      lenisScrollTo(0);
+    });
+
+    function syncVisibility() {
+      var introReady = !hasIntro || root.classList.contains('entered') || root.classList.contains('salvo');
+      var bar = document.querySelector('.bar');
+      var overlayOpen = (bar && bar.classList.contains('is-open')) ||
+        root.classList.contains('dp-lock') ||
+        (document.body && document.body.classList.contains('nav-open'));
+
+      root.classList.toggle('jn-is-overlay-open', !introReady || !!overlayOpen);
+
+      var y = window.scrollY || window.pageYOffset || 0;
+      var subEl = bar ? bar.querySelector('.bar__sub') : null;
+      var subVisible = !!(isHome && introReady && !overlayOpen && y < 75 && subEl && getComputedStyle(subEl).display !== 'none');
+      root.classList.toggle('jn-has-sub-bottom', subVisible);
+      if (cueEl) {
+        var showCue = introReady && !overlayOpen && y < 75;
+        cueEl.classList.toggle('is-visible', showCue);
+      }
+
+      var footerEl = document.querySelector('.foot');
+      var footerNear = false;
+      if (footerEl) {
+        var fr = footerEl.getBoundingClientRect();
+        footerNear = fr.top < (window.innerHeight || 800) - 18 && fr.bottom > 0;
+      }
+      topBtn.classList.toggle('is-visible', introReady && !overlayOpen && y >= 280 && !footerNear);
+
+      if (guideOpen && openedByAutoPeek && y > 160 && !guideCard.matches(':hover')) {
+        /* Dismiss first-visit auto-peek smoothly once the visitor scrolls intentionally */
+        setGuideOpen(false, true, false);
+      }
+    }
+
+    var guideScrollTick = false;
+    function scheduleSync() {
+      if (guideScrollTick) return;
+      guideScrollTick = true;
+      requestAnimationFrame(function () {
+        guideScrollTick = false;
+        syncVisibility();
+      });
+    }
+
+    window.addEventListener('scroll', scheduleSync, { passive: true });
+    window.addEventListener('resize', scheduleSync, { passive: true });
+    if ('MutationObserver' in window) {
+      new MutationObserver(scheduleSync).observe(root, { attributes: true, attributeFilter: ['class'] });
+      var barEl = document.querySelector('.bar');
+      if (barEl) {
+        new MutationObserver(scheduleSync).observe(barEl, { attributes: true, attributeFilter: ['class'] });
+      }
+    }
+
+    /* Gentle auto-peek on first homepage visit once intro finishes */
+    var autoPeekScheduled = false;
+    function maybeAutoPeek() {
+      if (!isHome || autoPeekScheduled) return;
+      var ready = !hasIntro || root.classList.contains('entered') || root.classList.contains('salvo');
+      if (!ready) return;
+      autoPeekScheduled = true;
+      var alreadySeen = false;
+      try { alreadySeen = localStorage.getItem(seenKey) === '1'; } catch (e) {}
+      if (alreadySeen) return;
+      setTimeout(function () {
+        if ((window.scrollY || 0) < 90 && !root.classList.contains('jn-is-overlay-open')) {
+          setGuideOpen(true, true, true);
+          guideAutoTimer = setTimeout(function () {
+            if (!guideCard.matches(':hover')) setGuideOpen(false, true, false);
+          }, 9000);
+        }
+      }, 950);
+    }
+
+    if ('MutationObserver' in window && hasIntro) {
+      new MutationObserver(function () {
+        syncVisibility();
+        maybeAutoPeek();
+      }).observe(root, { attributes: true, attributeFilter: ['class'] });
+    }
+
+    syncVisibility();
+    maybeAutoPeek();
+  }
+
   function init() {
     observeHero();
     detectCampoMode();
     startParallax();
+    initSiteGuideAndScrollCue();
 
     var scrollScheduled = false;
     function onScrollOrResize() {
