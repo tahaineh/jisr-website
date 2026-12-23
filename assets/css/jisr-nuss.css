@@ -187,7 +187,7 @@
   unicode-bidi: isolate;
 }
 .jn-scene--dark .jn-counter {
-  color: var(--jn-accent);
+  color: var(--color-carta, #e8eef4);
 }
 
 /* Footer Progress Rail & Navigation Dots */
@@ -418,7 +418,7 @@
 }
 
 .jn-drum-hero .b {
-  color: var(--jn-accent, #00b4d8);
+  color: #ffffff;
 }
 
 html.js .drum__wrap {

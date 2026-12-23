@@ -39,8 +39,8 @@ body.pr-page {
 
 .pr-bar-lang:hover,
 .pr-bar-lang:focus-visible {
-  border-color: var(--color-accent-72);
-  color: var(--color-accent-72);
+  border-color: var(--color-carta);
+  color: #ffffff;
 }
 
 html[dir="rtl"] .pr-bar-lang {
@@ -209,7 +209,7 @@ html[dir="rtl"] .pr-rail__fill {
 
 .pr-hero__title .b {
   font-weight: 700;
-  color: var(--color-accent-72);
+  color: #ffffff;
 }
 
 html[dir="rtl"] .pr-hero__title {
@@ -341,7 +341,7 @@ html[dir="rtl"] .pr-btn-ghost {
 }
 
 .pr-metrics .jn-mk__lbl {
-  color: var(--color-accent-72);
+  color: #c8dced;
 }
 
 .pr-metrics .jn-mk__sub {
@@ -797,7 +797,7 @@ html[dir="rtl"] .pr-work-strip__link {
 }
 
 .pr-approach .jn-counter {
-  color: var(--color-accent-72, #00b4d8);
+  color: var(--color-carta, #e8eef4);
 }
 
 .pr-approach .jn-meth-viewport {
