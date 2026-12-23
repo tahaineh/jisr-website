@@ -442,12 +442,17 @@ html.js[dir="rtl"] .drum__lab--tl {
 /* ==========================================================================
    SCENE 3: #methodology — Pinned 100svh Dark Midnight Stage (After the Drum)
    ========================================================================== */
+#methodology .jn-guides {
+  display: none;
+}
+
 .jn-meth-viewport {
   position: relative;
   z-index: 2;
   width: min(100%, 960px);
-  min-height: clamp(260px, 44vh, 380px);
+  min-height: clamp(270px, 44vh, 400px);
   margin-inline: auto;
+  padding-block: 16px;
   display: grid;
   place-items: center;
   text-align: center;
@@ -460,33 +465,47 @@ html.js[dir="rtl"] .drum__lab--tl {
   flex-direction: column;
   align-items: center;
   opacity: 0;
-  transform: translate3d(0, 48px, 0);
+  transform: translate3d(0, 28px, 0);
   pointer-events: none;
-  transition: opacity 0.55s cubic-bezier(0.16, 1, 0.3, 1),
-              transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: opacity 0.25s ease,
+              transform 0.38s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .jn-mstep.is-active {
   opacity: 1;
   transform: translate3d(0, 0, 0);
   pointer-events: auto;
+  transition-delay: 0.08s;
 }
 
 .jn-mstep.is-past {
   opacity: 0;
-  transform: translate3d(0, -48px, 0);
+  transform: translate3d(0, -28px, 0);
 }
 
 .jn-mstep__num {
-  display: block;
-  font-size: clamp(36px, 5vw, 72px);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 56px;
+  height: 36px;
+  padding: 0 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(0, 180, 216, 0.45);
+  background: rgba(0, 180, 216, 0.12);
+  font-size: 16px;
   font-weight: 700;
   line-height: 1;
-  color: rgba(232, 238, 244, 0.24);
-  letter-spacing: -0.04em;
+  color: #8ce6f8;
+  letter-spacing: 0.08em;
   direction: ltr;
-  margin-bottom: clamp(12px, 2vh, 22px);
+  margin-bottom: clamp(18px, 2.8vh, 28px);
   user-select: none;
+}
+
+html[dir="rtl"] .jn-mstep__num {
+  font-family: "Geist", var(--font-arabic), sans-serif !important;
+  letter-spacing: 0.06em !important;
 }
 
 .jn-mstep__title {
@@ -685,8 +704,9 @@ html[dir="rtl"] .contact__label {
     min-height: 200px;
   }
   .jn-mstep__num {
-    font-size: clamp(34px, 4.5vw, 60px);
-    margin-bottom: 12px;
+    height: 32px;
+    font-size: 14px;
+    margin-bottom: 14px;
   }
   .jn-mk {
     padding: 16px 12px;
