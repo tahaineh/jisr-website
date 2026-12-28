@@ -221,16 +221,21 @@ html[dir="rtl"] .foot a {
 }
 
 html[dir="rtl"] .bar__logo {
-  display: inline-block;
+  display: block;
+  flex: 0 0 auto;
+  width: calc(24px * 1024 / 298);
   height: 24px;
   aspect-ratio: 1024 / 298;
   background-color: currentColor;
   -webkit-mask: url(../img/sagoma.webp) center / contain no-repeat;
   mask: url(../img/sagoma.webp) center / contain no-repeat;
+  -webkit-mask-size: contain;
+  mask-size: contain;
   vertical-align: middle;
 }
 @media (max-width: 768px) {
   html[dir="rtl"] .bar__logo {
+    width: calc(19px * 1024 / 298);
     height: 19px;
   }
 }
@@ -273,6 +278,7 @@ html[dir="rtl"] .bar__logo {
   }
 
   html[dir="rtl"] .bar__logo {
+    width: calc(20px * 1024 / 298) !important;
     height: 20px !important;
   }
 
@@ -548,3 +554,8 @@ html[dir="rtl"] .bar__work {
 }
 
 html[dir="rtl"] .wk-lb__nav { direction: ltr; }
+
+html[dir="rtl"] .st__caret {
+  margin-left: 0;
+  margin-right: 0.14em;
+}

@@ -240,8 +240,9 @@
   const UI = {
     avanti: bi('Next', 'التالي'),
     indietro: bi('Back', 'السابق'),
-    invio: bi('Preparing…', 'جارٍ التجهيز…'),
-    errore: bi('Could not send right now. You can retry or review your connection.', 'تعذر الإرسال الآن. يرجى المحاولة مرة أخرى.'),
+    invio: bi('Sending brief…', 'جارٍ إرسال الاستبيان…'),
+    errore: bi('Direct submission timed out or failed — you can retry or send directly via WhatsApp below.', 'تعذر الإرسال التلقائي الآن — يمكنك إعادة المحاولة أو إرسال الملخص مباشرة عبر واتساب بالأسفل.'),
+    continueDirect: bi('View full brief & WhatsApp link →', 'عرض الملخص وإرساله عبر واتساب ←'),
     troppi: bi('Too many requests. Write directly to info@jisrjo.com.', 'طلبات كثيرة متزامنة. راسلنا على info@jisrjo.com.'),
     nomeReq: bi('Please enter your name.', 'يرجى إدخال الاسم الكامل.'),
     email: bi('Check the email address.', 'يرجى التحقق من صيغة البريد الإلكتروني.'),
@@ -361,6 +362,7 @@
   const EMAIL_RE = /^[^\s@<>"'(),;:]{1,64}@[^\s@<>"'(),;:]{1,190}\.[a-z]{2,24}$/i;
   const TEL_RE = /^\+?[0-9 ().-]{6,30}$/;
   const cleanStr = (v) => String(v ?? '')
+    .replace(/[\u200B-\u200F\u202A-\u202E\u2060-\u206F\uFEFF\u00A0]/g, '')
     .replace(/[\u0660-\u0669]/g, (d) => String(d.charCodeAt(0) - 0x0660))
     .replace(/[\u06F0-\u06F9]/g, (d) => String(d.charCodeAt(0) - 0x06F0))
     .replace(/[\u0000-\u001f\u007f]/g, ' ')
@@ -523,7 +525,7 @@
 
   let state = emptyState();
   let currentForm = null;
-  let animChain = Promise.resolve();
+  let screenToken = 0;
   let submitting = false;
 
   const lang = () => (LANGS.includes(window.__radezLang) ? window.__radezLang : 'ar');
@@ -700,6 +702,9 @@
         autocomplete: 'off',
         oninput: (ev) => {
           state[bucket][field.id] = ev.target.value;
+          ev.target.closest('.st__field')?.classList.remove('is-err');
+          const errEl = currentForm?.querySelector('[data-errore]');
+          if (errEl) errEl.textContent = '';
           saveState();
           syncButtonState();
         }
@@ -727,6 +732,9 @@
       enterkeyhint: 'next',
       oninput: (ev) => {
         state[bucket][field.id] = ev.target.value;
+        ev.target.closest('.st__field')?.classList.remove('is-err');
+        const errEl = currentForm?.querySelector('[data-errore]');
+        if (errEl) errEl.textContent = '';
         saveState();
         syncButtonState();
       }
@@ -760,6 +768,9 @@
       checked: state.consenso,
       onchange: (ev) => {
         state.consenso = ev.target.checked;
+        currentForm?.querySelector('.st__consenso')?.classList.remove('is-err');
+        const errEl = currentForm?.querySelector('[data-errore]');
+        if (errEl) errEl.textContent = '';
         saveState();
         syncButtonState();
       }
@@ -781,6 +792,7 @@
       ),
       el('p', { class: 'st__nota', text: txt(screen.nota) }),
       el('p', { class: 'st__errore', role: 'alert', 'data-errore': true }),
+      el('div', { class: 'st__err-actions', 'data-errore-actions': true, hidden: true }),
       el('div', { class: 'st__azioni' },
         el('button', { type: 'submit', class: 'btn st__avanti', 'data-avanti': true, 'data-invia': true },
           el('span', { text: txt(screen.tasto) })
@@ -896,10 +908,11 @@
     fine: renderDoneScreen
   };
 
-  function showScreen(screenId, direction = 1, { historyMode = 'push', animate = true } = {}) {
+  async function showScreen(screenId, direction = 1, { historyMode = 'push', animate = true } = {}) {
     const screen = SCREEN_MAP[screenId];
     if (!screen) return;
 
+    const myToken = ++screenToken;
     state.at = screenId;
     saveState();
     updateProgress(screenId);
@@ -912,6 +925,7 @@
       try { history.replaceState({ st: screenId, n: curN }, '', location.href); } catch {}
     }
 
+    const oldForms = [...mainEl.querySelectorAll('.st__screen')];
     const nextForm = el('form', {
       class: `st__screen st__screen--${screen.tipo}`,
       'data-screen': screenId,
@@ -919,49 +933,58 @@
       onsubmit: (ev) => { ev.preventDefault(); handleSubmit(screen); }
     }, RENDERERS[screen.tipo](screen));
 
-    const oldForm = currentForm;
     currentForm = nextForm;
 
-    animChain = animChain.then(async () => {
-      if (oldForm && oldForm.isConnected) {
-        if (animate && !prefersReduced.matches && oldForm.animate) {
-          await oldForm.animate(
-            [{ opacity: 1, transform: 'none' }, { opacity: 0, transform: `translateY(${-14 * direction}px)` }],
-            { duration: 160, easing: 'cubic-bezier(0.4, 0, 1, 1)', fill: 'forwards' }
-          ).finished.catch(() => {});
-        }
-        oldForm.remove();
-      }
-      mainEl.querySelectorAll('noscript').forEach((n) => n.remove());
-      mainEl.append(nextForm);
-      window.scrollTo(0, 0);
-
-      if (animate && nextForm.animate) {
-        const targets = nextForm.querySelectorAll(
-          '.st__service-badge, .st__top, .st__q, .st__sub, .st__opt, .st__field, .st__consenso, .st__nota, .st__azioni, .st__riassunto, .st__fasi li, .st__promessa, .st__firma, .st__dopo'
+    if (oldForms.length) {
+      oldForms.forEach((of) => {
+        try { of.getAnimations?.().forEach((a) => a.cancel()); } catch {}
+      });
+      if (animate && !prefersReduced.matches && oldForms[0].animate && screenId !== 'fine') {
+        const exitAnim = oldForms[0].animate(
+          [{ opacity: 1, transform: 'none' }, { opacity: 0, transform: `translateY(${-8 * direction}px)` }],
+          { duration: 55, easing: 'ease-in', fill: 'forwards' }
         );
-        [...targets].forEach((node, i) => {
-          node.animate(
-            prefersReduced.matches
-              ? [{ opacity: 0 }, { opacity: 1 }]
-              : [{ opacity: 0, transform: `translateY(${26 * direction}px)` }, { opacity: 1, transform: 'none' }],
-            {
-              duration: prefersReduced.matches ? 160 : 680,
-              delay: prefersReduced.matches ? 0 : Math.min(i, 12) * 28,
-              easing: 'cubic-bezier(0.16, 1, 0.3, 1)',
-              fill: 'backwards'
-            }
-          );
-        });
+        await Promise.race([
+          exitAnim.finished.catch(() => {}),
+          new Promise((r) => setTimeout(r, 75))
+        ]);
+        if (myToken !== screenToken) {
+          oldForms.forEach((of) => of.remove());
+          return;
+        }
       }
+      oldForms.forEach((of) => of.remove());
+    }
 
-      const qHeading = nextForm.querySelector('.st__q');
-      const firstIn = nextForm.querySelector('.st__input');
-      if (firstIn && hasHover.matches) firstIn.focus({ preventScroll: true });
-      else qHeading?.focus({ preventScroll: true });
+    mainEl.querySelectorAll('noscript, .st__screen').forEach((n) => n.remove());
+    mainEl.append(nextForm);
+    window.scrollTo(0, 0);
 
-      syncButtonState();
-    });
+    if (animate && nextForm.animate) {
+      const targets = nextForm.querySelectorAll(
+        '.st__service-badge, .st__top, .st__q, .st__sub, .st__opt, .st__field, .st__consenso, .st__nota, .st__azioni, .st__riassunto, .st__fasi li, .st__promessa, .st__firma, .st__dopo'
+      );
+      [...targets].forEach((node, i) => {
+        node.animate(
+          prefersReduced.matches
+            ? [{ opacity: 0 }, { opacity: 1 }]
+            : [{ opacity: 0, transform: `translateY(${12 * direction}px)` }, { opacity: 1, transform: 'none' }],
+          {
+            duration: prefersReduced.matches ? 80 : 140,
+            delay: prefersReduced.matches ? 0 : Math.min(i, 4) * 10,
+            easing: 'cubic-bezier(0.16, 1, 0.3, 1)',
+            fill: 'backwards'
+          }
+        );
+      });
+    }
+
+    const qHeading = nextForm.querySelector('.st__q');
+    const firstIn = nextForm.querySelector('.st__input');
+    if (firstIn && hasHover.matches) firstIn.focus({ preventScroll: true });
+    else qHeading?.focus({ preventScroll: true });
+
+    syncButtonState();
   }
 
   function pickOption(screen, optId) {
@@ -975,7 +998,7 @@
         btn.setAttribute('aria-pressed', isOn ? 'true' : 'false');
       });
       clearTimeout(pickOption._t);
-      pickOption._t = setTimeout(() => goForward(screen.id), prefersReduced.matches ? 50 : 200);
+      pickOption._t = setTimeout(() => goForward(screen.id), prefersReduced.matches ? 40 : 120);
       return;
     }
 
@@ -1033,7 +1056,10 @@
       const v = validateSubmission({ risposte: {}, testi: state.testi, contatti: {}, consenso: false });
       if (v.errori.includes('riga') || v.errori.includes('link') || v.errori.includes('messaggio')) {
         const bad = ['riga', 'link', 'messaggio'].find((k) => v.errori.includes(k));
-        currentForm.querySelector(`#f-${bad}`)?.focus();
+        const badEl = currentForm.querySelector(`#f-${bad}`);
+        badEl?.closest('.st__field')?.classList.add('is-err');
+        badEl?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        badEl?.focus();
         return;
       }
       goForward(screen.id);
@@ -1043,6 +1069,12 @@
     if (screen.tipo !== 'contatti' || submitting) return;
 
     const errBox = currentForm.querySelector('[data-errore]');
+    const errActions = currentForm.querySelector('[data-errore-actions]');
+    if (errActions) {
+      errActions.hidden = true;
+      errActions.innerHTML = '';
+    }
+
     const payload = {
       risposte: sanitizeAnswers(state.r),
       testi: state.testi,
@@ -1057,7 +1089,8 @@
       const nm = fEl.querySelector('input, textarea')?.name;
       fEl.classList.toggle('is-err', contactErrs.includes(nm));
     });
-    currentForm.querySelector('.st__consenso')?.classList.toggle('is-err', v.errori.includes('consenso'));
+    const consensoWrap = currentForm.querySelector('.st__consenso');
+    consensoWrap?.classList.toggle('is-err', v.errori.includes('consenso'));
 
     if (contactErrs.length) {
       if (contactErrs[0] === 'nome') {
@@ -1070,13 +1103,16 @@
       } else {
         errBox.textContent = '';
       }
-      currentForm.querySelector(`#f-${contactErrs[0]}`)?.focus();
+      const badEl = currentForm.querySelector(`#f-${contactErrs[0]}`);
+      badEl?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      badEl?.focus();
       return;
     }
 
     if (v.errori.includes('consenso')) {
       errBox.textContent = txt(UI.consenso);
-      currentForm.querySelector('#f-consenso')?.focus();
+      consensoWrap?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      currentForm.querySelector('#f-consenso')?.focus({ preventScroll: true });
       return;
     }
 
@@ -1088,8 +1124,12 @@
     submitting = true;
     const sendBtn = currentForm.querySelector('[data-invia]');
     sendBtn.disabled = true;
+    sendBtn.setAttribute('data-loading', 'true');
     sendBtn.firstChild.textContent = txt(UI.invio);
     errBox.textContent = '';
+
+    const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+    const timeoutId = controller ? setTimeout(() => controller.abort(), 8000) : 0;
 
     let backendSent = false;
     try {
@@ -1118,7 +1158,8 @@
       const res = await fetch(config.api || '/api/contact', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify(mailPayload)
+        body: JSON.stringify(mailPayload),
+        signal: controller ? controller.signal : undefined
       });
 
       if (res.status === 429) throw Object.assign(new Error('rate_limit'), { troppi: true });
@@ -1142,9 +1183,45 @@
       showScreen('fine', 1, { historyMode: 'replace' });
     } catch (err) {
       errBox.textContent = txt(err.troppi ? UI.troppi : UI.errore);
+      if (errActions && !err.troppi) {
+        const waBody = buildWhatsAppText({
+          r: v.pulito.risposte,
+          testi: v.pulito.testi,
+          contatti: v.pulito.contatti,
+          serviceSlug: state.serviceSlug,
+          ref: state.ref
+        }, lang());
+        const waFallbackHref = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(waBody)}`;
+        errActions.append(
+          el('a', { href: waFallbackHref, target: '_blank', rel: 'noopener', class: 'st__copy-btn', text: txt(UI.waSend) }),
+          el('button', {
+            type: 'button',
+            class: 'st__copy-btn',
+            text: txt(UI.continueDirect),
+            onclick: () => {
+              state.fatto = {
+                nome: v.pulito.contatti.nome,
+                r: v.pulito.risposte,
+                testi: { ...v.pulito.testi },
+                contatti: { ...v.pulito.contatti },
+                serviceSlug: state.serviceSlug,
+                ref: state.ref,
+                backendSent: false,
+                quando: Date.now()
+              };
+              saveState();
+              showScreen('fine', 1, { historyMode: 'replace' });
+            }
+          })
+        );
+        errActions.hidden = false;
+      }
       sendBtn.disabled = false;
+      sendBtn.removeAttribute('data-loading');
       sendBtn.firstChild.textContent = txt(screen.tasto);
+      errBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     } finally {
+      if (timeoutId) clearTimeout(timeoutId);
       submitting = false;
     }
   }

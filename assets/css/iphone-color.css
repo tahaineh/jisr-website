@@ -1,15 +1,11 @@
 /* ==========================================================================
    JISR Agency — iPhone "Color" Wallpaper Atmospheric Gradient System
-   Emulates Apple iOS Lock Screen "Color" styles (Deep / Tone / Vibrant / Vapor)
-   using multi-axis radial atmospheric domes, OLED-smooth blending, gentle
-   ambient breathing, and GPU-composited pointer parallax.
+   Renders Apple iOS Lock Screen "Color" styles (Deep / Tone / Vibrant / Vapor)
+   with crisp static multi-axis radial domes and smooth cross-fades — tuned for
+   zero idle GPU animation overhead and buttery 60fps scroll on mobile & desktop.
    ========================================================================== */
 
 :root {
-  --ic-mx: 0;
-  --ic-my: 0;
-  --ic-sx: 0;
-  --ic-sy: 0;
   --ic-ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -28,9 +24,8 @@ html.js .intro::before,
 html.js .intro::after {
   content: "";
   position: absolute;
-  inset: -16%;
+  inset: -6%;
   pointer-events: none;
-  will-change: transform, opacity;
 }
 
 html.js .intro::before {
@@ -38,15 +33,11 @@ html.js .intro::before {
     radial-gradient(56% 48% at 52% 40%, rgba(144, 224, 239, 0.34) 0%, rgba(0, 180, 216, 0.12) 44%, rgba(0, 180, 216, 0.03) 68%, transparent 100%),
     radial-gradient(46% 42% at 18% 22%, rgba(0, 119, 182, 0.10) 0%, rgba(144, 224, 239, 0.06) 56%, transparent 100%),
     radial-gradient(50% 46% at 84% 78%, rgba(72, 202, 228, 0.22) 0%, rgba(202, 240, 248, 0.12) 55%, transparent 100%);
-  transform: translate3d(calc(var(--ic-mx) * -22px), calc(var(--ic-my) * -18px), 0) scale(1.02);
-  animation: ic-breathe-a 24s ease-in-out infinite;
 }
 
 html.js .intro::after {
   background:
     radial-gradient(42% 38% at 50% 54%, rgba(255, 255, 255, 0.55) 0%, rgba(255, 255, 255, 0.18) 52%, transparent 100%);
-  transform: translate3d(calc(var(--ic-mx) * 16px), calc(var(--ic-my) * 14px), 0);
-  animation: ic-breathe-b 30s ease-in-out infinite;
 }
 
 /* ==========================================================================
@@ -64,7 +55,7 @@ html.js .intro::after {
 .intro__paper::after {
   content: "";
   position: absolute;
-  inset: -14%;
+  inset: -6%;
   pointer-events: none;
 }
 
@@ -95,10 +86,9 @@ html.js .intro::after {
 .chi__ground::after {
   content: "";
   position: absolute;
-  inset: -18%;
+  inset: -6%;
   pointer-events: none;
-  will-change: transform, opacity;
-  transition: opacity 1.15s var(--ic-ease);
+  transition: opacity 0.6s var(--ic-ease);
 }
 
 /* Primary Spherical Glow Layer (Deep / Default Role 0: notte-alba) */
@@ -118,8 +108,6 @@ html.js .intro::after {
       rgba(144, 224, 239, 0.30) 0%,
       rgba(0, 180, 216, 0.16) 52%,
       transparent 100%);
-  transform: translate3d(calc(var(--ic-mx) * -28px), calc(var(--ic-my) * -22px), 0) scale(1.03);
-  animation: ic-breathe-a 22s ease-in-out infinite;
 }
 
 /* Secondary Vignette & Horizon Rim Layer (Deep / Default Role 0) */
@@ -132,8 +120,6 @@ html.js .intro::after {
     radial-gradient(118% 105% at 50% 52%,
       rgba(2, 20, 36, 0) 46%,
       rgba(1, 8, 16, 0.56) 100%);
-  transform: translate3d(calc(var(--ic-mx) * 20px), calc(var(--ic-my) * 16px), 0);
-  animation: ic-breathe-b 28s ease-in-out infinite;
 }
 
 /* Role 1: Vapor (brace-luce — Airy Sky & White Mist) */
@@ -219,7 +205,7 @@ html.campo-on.campo-via .chi__ground::after {
 /* ==========================================================================
    4. SCROLLING BACKDROP (.campo) — Continuous iPhone Color Atmosphere
       Cross-fades smoothly between Light Vapor (#vision / #contact) and
-      Dark Deep/Tone (#disciplines / #methodology)
+      Dark Deep/Tone (#disciplines / #methodology) without continuous keyframes
    ========================================================================== */
 html.campo-on .campo {
   overflow: hidden;
@@ -229,11 +215,10 @@ html.campo-on .campo::before,
 html.campo-on .campo::after {
   content: "";
   position: absolute;
-  inset: -16%;
+  inset: 0;
   z-index: 2;
   pointer-events: none;
-  will-change: transform, opacity;
-  transition: opacity 0.9s var(--ic-ease);
+  transition: opacity 0.65s var(--ic-ease);
 }
 
 /* Vapor Atmosphere Overlay for Light Scroll Sections (#vision, #contact) */
@@ -253,8 +238,6 @@ html.campo-on .campo::before {
       rgba(255, 255, 255, 0.65) 0%,
       rgba(246, 249, 252, 0.25) 56%,
       transparent 100%);
-  transform: translate3d(calc(var(--ic-mx) * -24px), calc(var(--ic-my) * -18px), 0) scale(1.02);
-  animation: ic-breathe-a 25s ease-in-out infinite;
 }
 
 /* Deep / Tone Atmosphere Overlay for Dark Scroll Sections (#disciplines, #methodology) */
@@ -272,8 +255,6 @@ html.campo-on .campo::after {
     radial-gradient(115% 100% at 50% 50%,
       rgba(1, 10, 18, 0) 44%,
       rgba(1, 8, 16, 0.54) 100%);
-  transform: translate3d(calc(var(--ic-mx) * 22px), calc(var(--ic-my) * 18px), 0) scale(1.02);
-  animation: ic-breathe-b 28s ease-in-out infinite;
 }
 
 html.campo-on[data-ic-campo="dark"] .campo::before {
@@ -284,7 +265,7 @@ html.campo-on[data-ic-campo="dark"] .campo::after {
   opacity: 1;
 }
 
-/* Contact fallback when campo is inactive (e.g. non-JS or direct fallback) */
+/* Contact fallback when campo is inactive */
 html:not(.campo-on) .contact {
   background:
     url(../img/grana-velo.webp) 0 0 / var(--gs),
@@ -297,7 +278,6 @@ html:not(.campo-on) .contact {
 /* ==========================================================================
    5. SUBPAGES SUPPORT (/profile/, /work/, /start/)
    ========================================================================== */
-/* /profile/ */
 body.pr-page {
   background:
     url(../img/fondo-notte.webp) 0 0 / var(--gs),
@@ -325,7 +305,6 @@ body.pr-page {
   border: 1px solid rgba(86, 207, 225, 0.24) !important;
 }
 
-/* /work/ dark gallery — use ::before for glass bar so fixed .bar__tenda drawer never gets clipped */
 body.wk:not(.wk--marchio):before {
   background:
     url(../img/grana-velo.webp) 0 0 / var(--gs),
@@ -349,9 +328,7 @@ body.pr-page .wk-bar.is-scrolled::before {
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: rgba(1, 12, 22, 0.78);
-  backdrop-filter: blur(18px) saturate(140%);
-  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  background: rgba(2, 20, 36, 0.94);
   border-bottom: 1px solid rgba(144, 224, 239, 0.12);
   pointer-events: none;
 }
@@ -366,40 +343,15 @@ body.pr-page .wk-bar.is-scrolled::before {
 body:has(> .st) {
   background:
     url(../img/fondo-pagina.webp) 0 0 / var(--gs),
-    radial-gradient(66% 56% at 50% 34%, rgba(144, 224, 239, 0.28) 0%, rgba(0, 180, 216, 0.10) 44%, rgba(246, 249, 252, 0.96) 80%, #ffffff 100%);
+    radial-gradient(66% 56% at 50% 34%, rgba(144, 224, 239, 0.22) 0%, rgba(0, 180, 216, 0.07) 44%, rgba(246, 249, 252, 0.97) 80%, #ffffff 100%);
   background-blend-mode: overlay, normal;
 }
 
-/* ==========================================================================
-   6. AMBIENT KEYFRAMES & REDUCED MOTION
-   ========================================================================== */
-@keyframes ic-breathe-a {
-  0%, 100% {
-    transform: translate3d(calc(var(--ic-mx) * -26px), calc(var(--ic-my) * -20px), 0) scale(1.02) rotate(0deg);
-  }
-  50% {
-    transform: translate3d(calc(var(--ic-mx) * -26px + 14px), calc(var(--ic-my) * -20px - 12px), 0) scale(1.06) rotate(1.2deg);
-  }
-}
-
-@keyframes ic-breathe-b {
-  0%, 100% {
-    transform: translate3d(calc(var(--ic-mx) * 20px), calc(var(--ic-my) * 16px), 0) scale(1);
-  }
-  50% {
-    transform: translate3d(calc(var(--ic-mx) * 20px - 12px), calc(var(--ic-my) * 16px + 14px), 0) scale(1.045);
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
-  html.js .intro::before,
-  html.js .intro::after,
   .chi__ground::before,
   .chi__ground::after,
   html.campo-on .campo::before,
   html.campo-on .campo::after {
-    animation: none !important;
-    transform: none !important;
     transition: none !important;
   }
 }

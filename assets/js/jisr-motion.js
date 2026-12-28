@@ -1,9 +1,8 @@
 /**
  * JISR Agency — Pinned 100svh Kinetic Scene Engine & Audio Choreography
  * (#vision & #methodology)
- * Synchronizes #vision and #methodology 1:1 with page scroll,
- * preserves clean exit visibility as #contact transitions, and triggers
- * contextual Web Audio cues via window.__radezSound.
+ * Event-driven RAF updates on scroll & resize (0% idle CPU/layout overhead),
+ * avoids redundant CSS variable writes, and triggers Web Audio cues via window.__radezSound.
  */
 (function () {
   var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -32,15 +31,6 @@
     } else {
       window.scrollTo({ top: y, behavior: 'smooth' });
     }
-  }
-
-  function getStickyP(scene, stage) {
-    var rect = scene.getBoundingClientRect();
-    var sh = stage ? stage.offsetHeight : window.innerHeight;
-    var travel = Math.max(1, rect.height - sh);
-    if (rect.top >= 0) return 0;
-    if (-rect.top >= travel) return 1;
-    return (-rect.top) / travel;
   }
 
   function animateCounters(container) {
@@ -116,15 +106,56 @@
       scenes.forEach(function (s) { io.observe(s); });
     }
 
+    var metrics = {
+      vh: window.innerHeight || 900,
+      visionTop: 0,
+      visionTravel: 1,
+      methTop: 0,
+      methBottom: 0,
+      methTravel: 1
+    };
+
+    function measureGeometry() {
+      var sy = window.scrollY || window.pageYOffset || 0;
+      metrics.vh = window.innerHeight || 900;
+      if (visionSec) {
+        var vr = visionSec.getBoundingClientRect();
+        metrics.visionTop = vr.top + sy;
+        var vStageH = visionStage ? visionStage.offsetHeight : metrics.vh;
+        metrics.visionTravel = Math.max(1, vr.height - vStageH);
+      }
+      if (methSec) {
+        var mr = methSec.getBoundingClientRect();
+        metrics.methTop = mr.top + sy;
+        metrics.methBottom = mr.bottom + sy;
+        var mStageH = methStage ? methStage.offsetHeight : metrics.vh;
+        metrics.methTravel = Math.max(1, mr.height - mStageH);
+      }
+    }
+
+    function progressFromTop(sy, secTop, travel) {
+      var scrolled = sy - secTop;
+      if (scrolled <= 0) return 0;
+      if (scrolled >= travel) return 1;
+      return scrolled / travel;
+    }
+
     var lastVisionBeat = -1;
     var lastMethStep = -1;
+    var lastVisionP = '';
+    var lastMethP = '';
+    var lastMethOp = '';
     var visionPitch = [0, 4, 7];
     var methPitch = [0, 2, 4, 7, 9, 12];
 
-    function updateVision() {
+    function updateVision(sy) {
       if (!visionSec || !visionBeats.length) return;
-      var p = reduced ? 0 : getStickyP(visionSec, visionStage);
-      visionSec.style.setProperty('--jn-p', p.toFixed(4));
+      var p = reduced ? 0 : progressFromTop(sy, metrics.visionTop, metrics.visionTravel);
+      var pStr = p.toFixed(3);
+      if (pStr !== lastVisionP) {
+        lastVisionP = pStr;
+        visionSec.style.setProperty('--jn-p', pStr);
+      }
       var active = p < 0.35 ? 0 : (p < 0.70 ? 1 : 2);
       if (active !== lastVisionBeat) {
         if (lastVisionBeat >= 0) {
@@ -142,10 +173,14 @@
       }
     }
 
-    function updateMethodology() {
+    function updateMethodology(sy) {
       if (!methSec || !methSteps.length) return;
-      var p = reduced ? 0 : getStickyP(methSec, methStage);
-      methSec.style.setProperty('--jn-p', p.toFixed(4));
+      var p = reduced ? 0 : progressFromTop(sy, metrics.methTop, metrics.methTravel);
+      var pStr = p.toFixed(3);
+      if (pStr !== lastMethP) {
+        lastMethP = pStr;
+        methSec.style.setProperty('--jn-p', pStr);
+      }
       var active = Math.min(methSteps.length - 1, Math.floor(p * methSteps.length * 0.999));
       if (active !== lastMethStep) {
         if (lastMethStep >= 0) {
@@ -166,22 +201,45 @@
       }
 
       if (methStage && !reduced) {
-        var rect = methSec.getBoundingClientRect();
-        var vh = window.innerHeight || 900;
-        if (rect.bottom < vh) {
-          var op = Math.max(0, Math.min(1, (rect.bottom - vh * 0.35) / (vh * 0.55)));
-          methStage.style.opacity = op.toFixed(3);
-        } else {
-          methStage.style.opacity = '1';
+        var bottomInView = metrics.methBottom - sy;
+        var opStr = bottomInView < metrics.vh
+          ? Math.max(0, Math.min(1, (bottomInView - metrics.vh * 0.35) / (metrics.vh * 0.55))).toFixed(2)
+          : '1';
+        if (opStr !== lastMethOp) {
+          lastMethOp = opStr;
+          methStage.style.opacity = opStr;
         }
       }
     }
 
-    function loop() {
-      updateVision();
-      updateMethodology();
-      if (!reduced) requestAnimationFrame(loop);
+    function updateAll() {
+      var sy = window.scrollY || window.pageYOffset || 0;
+      if (visionSec) updateVision(sy);
+      if (methSec) updateMethodology(sy);
     }
+
+    var rafPending = false;
+    function scheduleUpdate() {
+      if (rafPending || reduced) return;
+      rafPending = true;
+      requestAnimationFrame(function () {
+        rafPending = false;
+        updateAll();
+      });
+    }
+
+    measureGeometry();
+    updateAll();
+
+    window.addEventListener('scroll', scheduleUpdate, { passive: true });
+    window.addEventListener('resize', function () {
+      measureGeometry();
+      updateAll();
+    }, { passive: true });
+    window.addEventListener('load', function () {
+      measureGeometry();
+      updateAll();
+    }, { passive: true });
 
     document.addEventListener('pointerover', function (e) {
       if (e.pointerType !== 'mouse') return;
@@ -206,11 +264,10 @@
     document.addEventListener('click', function (e) {
       var vDot = e.target.closest('[data-jn-vdot]');
       if (vDot && visionSec && visionStage) {
+        measureGeometry();
         var idx = parseInt(vDot.getAttribute('data-jn-vdot'), 10) || 0;
         var stops = [0.08, 0.50, 0.86];
-        var travel = Math.max(0, visionSec.offsetHeight - visionStage.offsetHeight);
-        var topY = visionSec.getBoundingClientRect().top + window.scrollY;
-        scrollToTargetY(topY + stops[Math.min(2, idx)] * travel);
+        scrollToTargetY(metrics.visionTop + stops[Math.min(2, idx)] * metrics.visionTravel);
         playSound('scatto', { db: 0, force: true }, true);
         playSound('bip', { db: 0, pitch: visionPitch[idx] || 0, force: true }, true);
         return;
@@ -218,19 +275,14 @@
 
       var mPill = e.target.closest('[data-jn-m]');
       if (mPill && methSec && methStage) {
+        measureGeometry();
         var mIdx = parseInt(mPill.getAttribute('data-jn-m'), 10) || 0;
         var ratio = (mIdx + 0.35) / Math.max(1, methSteps.length);
-        var mTravel = Math.max(0, methSec.offsetHeight - methStage.offsetHeight);
-        var mTopY = methSec.getBoundingClientRect().top + window.scrollY;
-        scrollToTargetY(mTopY + Math.min(0.95, ratio) * mTravel);
+        scrollToTargetY(metrics.methTop + Math.min(0.95, ratio) * metrics.methTravel);
         playSound('scatto', { db: 1, force: true }, true);
         playSound('bip', { db: 1, pitch: methPitch[mIdx] || 0, force: true }, true);
       }
     });
-
-    if (visionSec) updateVision();
-    if (methSec) updateMethodology();
-    if (!reduced) requestAnimationFrame(loop);
   }
 
   if (document.readyState === 'loading') {

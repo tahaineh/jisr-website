@@ -18,6 +18,46 @@
   var manualTone = null;
   var lastHeroTone = '';
   var lastCampoMode = '';
+  var bandMetrics = {
+    vh: window.innerHeight || 800,
+    contactTop: Infinity,
+    discTop: Infinity,
+    methTop: Infinity,
+    methBottom: -Infinity,
+    footerTop: Infinity,
+    footerBottom: -Infinity
+  };
+
+  function measureBands() {
+    var sy = window.scrollY || window.pageYOffset || 0;
+    bandMetrics.vh = window.innerHeight || 800;
+    var disc = document.getElementById('disciplines');
+    var meth = document.getElementById('methodology');
+    var contact = document.getElementById('contact');
+    var footer = document.querySelector('.foot');
+
+    if (contact) {
+      var cr = contact.getBoundingClientRect();
+      bandMetrics.contactTop = cr.top + sy;
+    }
+    if (disc) {
+      var dr = disc.getBoundingClientRect();
+      bandMetrics.discTop = dr.top + sy;
+    }
+    if (meth) {
+      var mr = meth.getBoundingClientRect();
+      bandMetrics.methTop = mr.top + sy;
+      bandMetrics.methBottom = mr.bottom + sy;
+    }
+    if (footer) {
+      var fr = footer.getBoundingClientRect();
+      bandMetrics.footerTop = fr.top + sy;
+      bandMetrics.footerBottom = fr.bottom + sy;
+    } else {
+      bandMetrics.footerTop = Infinity;
+      bandMetrics.footerBottom = -Infinity;
+    }
+  }
 
   function setHeroTone(tone) {
     if (!tone || tone === lastHeroTone) return;
@@ -50,26 +90,25 @@
 
   function detectCampoMode() {
     if (!root.classList.contains('campo-on')) return;
-    var disc = document.getElementById('disciplines');
-    var meth = document.getElementById('methodology');
-    var contact = document.getElementById('contact');
-    var vh = window.innerHeight || 800;
+    var sy = window.scrollY || window.pageYOffset || 0;
+    var vh = bandMetrics.vh;
     var mid = vh * 0.52;
 
-    if (contact) {
-      var cr = contact.getBoundingClientRect();
-      if (cr.top <= vh * 0.68) {
-        setCampoMode('light');
-        return;
-      }
+    if (bandMetrics.contactTop - sy <= vh * 0.68) {
+      setCampoMode('light');
+      return;
     }
-    if (disc || meth) {
-      var dr = disc ? disc.getBoundingClientRect() : null;
-      var mr = meth ? meth.getBoundingClientRect() : null;
+    var discTopInView = bandMetrics.discTop - sy;
+    var methTopInView = bandMetrics.methTop - sy;
+    var methBottomInView = bandMetrics.methBottom - sy;
+    var hasDisc = bandMetrics.discTop !== Infinity;
+    var hasMeth = bandMetrics.methTop !== Infinity;
+
+    if (hasDisc || hasMeth) {
       var inDarkBand = false;
-      if (dr && dr.top <= vh * 0.64 && (!mr || mr.bottom >= mid)) {
+      if (hasDisc && discTopInView <= vh * 0.64 && (!hasMeth || methBottomInView >= mid)) {
         inDarkBand = true;
-      } else if (mr && mr.top <= vh * 0.64 && mr.bottom >= vh * 0.25) {
+      } else if (hasMeth && methTopInView <= vh * 0.64 && methBottomInView >= vh * 0.25) {
         inDarkBand = true;
       }
       setCampoMode(inDarkBand ? 'dark' : 'light');
@@ -89,33 +128,8 @@
     detectHeroTone();
   }
 
-  /* Smooth pointer parallax with idle sleep */
-  var targetX = 0, targetY = 0;
-  var curX = 0, curY = 0;
-  var rafId = 0;
-
-  function tickParallax() {
-    curX += (targetX - curX) * 0.065;
-    curY += (targetY - curY) * 0.065;
-    root.style.setProperty('--ic-mx', curX.toFixed(4));
-    root.style.setProperty('--ic-my', curY.toFixed(4));
-
-    if (Math.abs(targetX - curX) > 0.0015 || Math.abs(targetY - curY) > 0.0015) {
-      rafId = requestAnimationFrame(tickParallax);
-    } else {
-      rafId = 0;
-    }
-  }
-
   function startParallax() {
-    if (reduced) return;
-    window.addEventListener('pointermove', function (e) {
-      var w = window.innerWidth || 1;
-      var h = window.innerHeight || 1;
-      targetX = Math.max(-1, Math.min(1, (e.clientX / w) * 2 - 1));
-      targetY = Math.max(-1, Math.min(1, (e.clientY / h) * 2 - 1));
-      if (!rafId) rafId = requestAnimationFrame(tickParallax);
-    }, { passive: true });
+    /* Pointer-driven :root CSS variable updates disabled for zero main-thread/style churn */
   }
 
   /**
@@ -363,11 +377,11 @@
           }
         }
 
-        var footerEl = document.querySelector('.foot');
         var footerNear = false;
-        if (footerEl) {
-          var fr = footerEl.getBoundingClientRect();
-          footerNear = fr.top < (window.innerHeight || 800) - 18 && fr.bottom > 0;
+        if (bandMetrics.footerTop !== Infinity) {
+          var frTop = bandMetrics.footerTop - y;
+          var frBottom = bandMetrics.footerBottom - y;
+          footerNear = frTop < bandMetrics.vh - 18 && frBottom > 0;
         }
         var wantTop = introReady && !overlayOpen && y >= 280 && !footerNear;
         if (topBtn.classList.contains('is-visible') !== wantTop) {
@@ -410,6 +424,12 @@
 
     window.addEventListener('scroll', scheduleSync, { passive: true });
     window.addEventListener('resize', function () {
+      measureBands();
+      refreshSubCheck();
+      scheduleSync();
+    }, { passive: true });
+    window.addEventListener('load', function () {
+      measureBands();
       refreshSubCheck();
       scheduleSync();
     }, { passive: true });
@@ -450,13 +470,14 @@
   }
 
   function init() {
+    measureBands();
     observeHero();
     detectCampoMode();
     startParallax();
     initSiteGuideAndScrollCue();
 
     var scrollScheduled = false;
-    function onScrollOrResize() {
+    function onScroll() {
       if (scrollScheduled) return;
       scrollScheduled = true;
       requestAnimationFrame(function () {
@@ -465,14 +486,15 @@
       });
     }
 
-    window.addEventListener('scroll', onScrollOrResize, { passive: true });
-    window.addEventListener('resize', onScrollOrResize, { passive: true });
-    if ('MutationObserver' in window) {
-      new MutationObserver(detectCampoMode).observe(root, {
-        attributes: true,
-        attributeFilter: ['class']
-      });
-    }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', function () {
+      measureBands();
+      detectCampoMode();
+    }, { passive: true });
+    window.addEventListener('load', function () {
+      measureBands();
+      detectCampoMode();
+    }, { passive: true });
   }
 
   window.__jisrColor = {
